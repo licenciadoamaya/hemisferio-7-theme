@@ -21,9 +21,9 @@
 {%- if offer != blank and in_cart == false -%}
   <section class="flex flex-col gap-5" {{ block.shopify_attributes }}>
     <div class="flex flex-wrap items-baseline justify-between gap-2">
-      <h2 class="m-0 font-display text-[22px] leading-[30px] font-medium text-quinta-umber">
+      <h2 class="m-0 font-display text-[22px] leading-[30px] font-medium text-brand-ink">
         {{ block.settings.heading | escape }}
-        {%- if block.settings.heading_accent != blank %} <span class="text-quinta-teal">· {{ block.settings.heading_accent | escape }}</span>{% endif -%}
+        {%- if block.settings.heading_accent != blank %} <span class="text-brand-primary">· {{ block.settings.heading_accent | escape }}</span>{% endif -%}
       </h2>
     </div>
 

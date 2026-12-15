@@ -15,12 +15,12 @@
 <div class="flex flex-col gap-3">
   <div class="flex flex-wrap items-center justify-between gap-2">
     {%- if eyebrow != blank -%}
-      <p class="m-0 text-[11px] font-semibold tracking-[0.14em] text-quinta-teal uppercase">{{ eyebrow | escape }}</p>
+      <p class="m-0 text-[11px] font-semibold tracking-[0.14em] text-brand-primary uppercase">{{ eyebrow | escape }}</p>
     {%- endif -%}
     {%- if rating != blank -%}
-      <p class="m-0 flex items-center gap-1.5 text-[11px] text-quinta-umber/70" aria-label="{{ 'product_page.rating_label' | t: rating: rating }}">
-        <span class="tracking-[0.1em] text-quinta-gold" aria-hidden="true">★★★★★</span>
-        <span class="font-semibold text-quinta-umber">{{ rating | escape }}</span>
+      <p class="m-0 flex items-center gap-1.5 text-[11px] text-brand-ink/70" aria-label="{{ 'product_page.rating_label' | t: rating: rating }}">
+        <span class="tracking-[0.1em] text-brand-accent" aria-hidden="true">★★★★★</span>
+        <span class="font-semibold text-brand-ink">{{ rating | escape }}</span>
         {%- if reviews_count != blank -%}
           <span>{{ 'product_page.reviews' | t: count: reviews_count }}</span>
         {%- endif -%}
@@ -28,11 +28,11 @@
     {%- endif -%}
   </div>
 
-  <h1 class="m-0 font-display text-[28px] leading-9 font-medium tracking-[-0.01em] text-quinta-umber md:text-[40px] md:leading-12">
+  <h1 class="m-0 font-display text-[28px] leading-9 font-medium tracking-[-0.01em] text-brand-ink md:text-[40px] md:leading-12">
     {{ product.title | escape }}
   </h1>
 
   {%- if variant.sku != blank -%}
-    <p class="m-0 text-[11px] text-quinta-umber/50">{{ 'product_page.sku' | t: sku: variant.sku }}</p>
+    <p class="m-0 text-[11px] text-brand-ink/50">{{ 'product_page.sku' | t: sku: variant.sku }}</p>
   {%- endif -%}
 </div>

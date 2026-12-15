@@ -11,10 +11,10 @@
     {%- assign parts = item | split: ':' -%}
     {%- assign title_key = 'product_page.benefits.' | append: parts[1] | append: '_title' -%}
     <li class="flex flex-col items-center gap-1">
-      <span class="grid size-9 place-items-center rounded-full bg-quinta-sand/60 text-quinta-teal">
+      <span class="grid size-9 place-items-center rounded-full bg-brand-surface/60 text-brand-primary">
         {% render 'product-icon', name: parts[0], class: 'size-4' %}
       </span>
-      <span class="text-[11px] leading-4 font-semibold text-quinta-umber">{{ title_key | t }}</span>
+      <span class="text-[11px] leading-4 font-semibold text-brand-ink">{{ title_key | t }}</span>
     </li>
   {%- endfor -%}
 </ul>

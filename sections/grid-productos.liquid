@@ -40,14 +40,14 @@
     {% if section.settings.eyebrow != blank or section.settings.heading != blank %}
       <header class="flex flex-col items-start gap-3">
         {% if section.settings.eyebrow != blank %}
-          <p class="m-0 text-[11px] font-semibold tracking-[0.14em] text-quinta-teal uppercase">
+          <p class="m-0 text-[11px] font-semibold tracking-[0.14em] text-brand-primary uppercase">
             {{ section.settings.eyebrow | escape }}
           </p>
         {% endif %}
         {% if section.settings.heading != blank %}
           <h2
             id="grid-productos-titulo-{{ section.id }}"
-            class="m-0 font-display text-[28px] leading-9 font-medium tracking-[-0.01em] text-quinta-umber md:text-[40px] md:leading-12"
+            class="m-0 font-display text-[28px] leading-9 font-medium tracking-[-0.01em] text-brand-ink md:text-[40px] md:leading-12"
           >
             {{ section.settings.heading | escape }}
           </h2>
@@ -73,7 +73,7 @@
               %}
             </li>
           {% else %}
-            <li class="col-span-full py-12 text-center text-sm text-quinta-umber/60">
+            <li class="col-span-full py-12 text-center text-sm text-brand-ink/60">
               {{ 'grid_productos.empty' | t }}
             </li>
           {% endfor %}

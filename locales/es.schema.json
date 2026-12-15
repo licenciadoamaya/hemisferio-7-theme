@@ -51,6 +51,16 @@
     "typography": "Tipografía"
   },
   "labels": {
+    "brand_colors": "Colores de marca",
+    "color_brand_primary": "Principal (botones y enlaces)",
+    "color_brand_primary_hover": "Principal al pasar el cursor",
+    "color_brand_accent": "Acento (valoraciones, insignias, detalles)",
+    "color_brand_ink": "Texto y fondos oscuros",
+    "color_brand_muted": "Texto secundario",
+    "color_brand_surface": "Superficies",
+    "color_brand_cream": "Footer y campos",
+    "color_brand_line": "Bordes",
+    "color_brand_canvas": "Fondo de página",
     "alignment": "Alineación",
     "background": "Fondo",
     "favicon": "Favicon",

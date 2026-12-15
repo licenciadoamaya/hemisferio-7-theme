@@ -17,8 +17,8 @@
 -%}
 
 {%- if threshold_cents > 0 -%}
-  <div class="flex shrink-0 flex-col gap-2 bg-quinta-sand/40 px-5 py-3">
-    <p class="m-0 text-[12px] leading-4 font-semibold text-quinta-umber">
+  <div class="flex shrink-0 flex-col gap-2 bg-brand-surface/40 px-5 py-3">
+    <p class="m-0 text-[12px] leading-4 font-semibold text-brand-ink">
       {%- if percent >= 100 -%}
         {{ 'cart_page.shipping.reached_title' | t }}
       {%- else -%}
@@ -32,7 +32,7 @@
       aria-valuemax="100"
       aria-valuenow="{{ percent }}"
     >
-      <div class="h-full rounded-full bg-quinta-teal transition-[width] duration-500" style="width: {{ percent }}%"></div>
+      <div class="h-full rounded-full bg-brand-primary transition-[width] duration-500" style="width: {{ percent }}%"></div>
     </div>
   </div>
 {%- endif -%}

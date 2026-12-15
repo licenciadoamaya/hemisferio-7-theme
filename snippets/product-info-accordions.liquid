@@ -20,25 +20,25 @@
     assign shipping_content = 'product_page.accordions.shipping_text' | t
   endif
   assign wash_metafield = product.metafields.custom.instrucciones_de_lavado
-  assign contenido_class = 'px-5 pb-5 text-[14px] leading-6 text-quinta-umber/80 [&_p]:m-0 [&_p+p]:mt-3 [&_a]:text-quinta-umber [&_a]:underline [&_a:hover]:text-quinta-teal'
+  assign contenido_class = 'px-5 pb-5 text-[14px] leading-6 text-brand-ink/80 [&_p]:m-0 [&_p+p]:mt-3 [&_a]:text-brand-ink [&_a]:underline [&_a:hover]:text-brand-primary'
 -%}
 
 <div class="flex flex-col gap-3">
   {%- if product.description != blank -%}
-    <details class="group rounded-xl bg-white shadow-[0_2px_6px_-1px_rgba(78,54,41,0.05)]" open>
-      <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-[11px] font-semibold tracking-[0.08em] text-quinta-umber uppercase outline-hidden [&::-webkit-details-marker]:hidden">
+    <details class="group rounded-xl bg-white shadow-[0_2px_6px_-1px_rgba(28,23,18,0.05)]" open>
+      <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-[11px] font-semibold tracking-[0.08em] text-brand-ink uppercase outline-hidden [&::-webkit-details-marker]:hidden">
         {{ 'product_page.accordions.description' | t }}
-        <span class="transition-transform group-open:rotate-45">{% render 'product-icon', name: 'plus', class: 'size-4 text-quinta-teal' %}</span>
+        <span class="transition-transform group-open:rotate-45">{% render 'product-icon', name: 'plus', class: 'size-4 text-brand-primary' %}</span>
       </summary>
       <div class="{{ contenido_class }}">{{ product.description }}</div>
     </details>
   {%- endif -%}
 
   {%- if wash_metafield != blank -%}
-    <details class="group rounded-xl bg-white shadow-[0_2px_6px_-1px_rgba(78,54,41,0.05)]">
-      <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-[11px] font-semibold tracking-[0.08em] text-quinta-umber uppercase outline-hidden [&::-webkit-details-marker]:hidden">
+    <details class="group rounded-xl bg-white shadow-[0_2px_6px_-1px_rgba(28,23,18,0.05)]">
+      <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-[11px] font-semibold tracking-[0.08em] text-brand-ink uppercase outline-hidden [&::-webkit-details-marker]:hidden">
         {{ 'product_page.accordions.wash' | t }}
-        <span class="transition-transform group-open:rotate-45">{% render 'product-icon', name: 'plus', class: 'size-4 text-quinta-teal' %}</span>
+        <span class="transition-transform group-open:rotate-45">{% render 'product-icon', name: 'plus', class: 'size-4 text-brand-primary' %}</span>
       </summary>
       <div class="{{ contenido_class }}">
         {{ wash_metafield | metafield_tag }}
@@ -48,19 +48,19 @@
 
   {%- comment -%} Guía de cuidados oculta: no se usa por ahora. {%- endcomment -%}
   {%- comment -%}
-  <details class="group rounded-xl bg-white shadow-[0_2px_6px_-1px_rgba(78,54,41,0.05)]">
-    <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-[11px] font-semibold tracking-[0.08em] text-quinta-umber uppercase outline-hidden [&::-webkit-details-marker]:hidden">
+  <details class="group rounded-xl bg-white shadow-[0_2px_6px_-1px_rgba(28,23,18,0.05)]">
+    <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-[11px] font-semibold tracking-[0.08em] text-brand-ink uppercase outline-hidden [&::-webkit-details-marker]:hidden">
       {{ 'product_page.accordions.care' | t }}
-      <span class="transition-transform group-open:rotate-45">{% render 'product-icon', name: 'plus', class: 'size-4 text-quinta-teal' %}</span>
+      <span class="transition-transform group-open:rotate-45">{% render 'product-icon', name: 'plus', class: 'size-4 text-brand-primary' %}</span>
     </summary>
     <div class="{{ contenido_class }}">{{ care_content }}</div>
   </details>
   {%- endcomment -%}
 
-  <details class="group rounded-xl bg-white shadow-[0_2px_6px_-1px_rgba(78,54,41,0.05)]">
-    <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-[11px] font-semibold tracking-[0.08em] text-quinta-umber uppercase outline-hidden [&::-webkit-details-marker]:hidden">
+  <details class="group rounded-xl bg-white shadow-[0_2px_6px_-1px_rgba(28,23,18,0.05)]">
+    <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-[11px] font-semibold tracking-[0.08em] text-brand-ink uppercase outline-hidden [&::-webkit-details-marker]:hidden">
       {{ 'product_page.accordions.shipping' | t }}
-      <span class="transition-transform group-open:rotate-45">{% render 'product-icon', name: 'plus', class: 'size-4 text-quinta-teal' %}</span>
+      <span class="transition-transform group-open:rotate-45">{% render 'product-icon', name: 'plus', class: 'size-4 text-brand-primary' %}</span>
     </summary>
     <div class="{{ contenido_class }}">{{ shipping_content }}</div>
   </details>

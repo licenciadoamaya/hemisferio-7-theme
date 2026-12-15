@@ -16,17 +16,17 @@
 -%}
 
 <nav aria-label="{{ 'product_page.breadcrumb_label' | t }}">
-  <ol class="m-0 flex list-none flex-wrap items-center gap-x-2 gap-y-1 p-0 text-[11px] leading-4 text-quinta-umber/60">
+  <ol class="m-0 flex list-none flex-wrap items-center gap-x-2 gap-y-1 p-0 text-[11px] leading-4 text-brand-ink/60">
     <li>
-      <a href="{{ routes.root_url }}" class="text-quinta-umber/60 no-underline hover:text-quinta-teal">{{ 'product_page.home' | t }}</a>
+      <a href="{{ routes.root_url }}" class="text-brand-ink/60 no-underline hover:text-brand-primary">{{ 'product_page.home' | t }}</a>
     </li>
     {%- if crumb_collection != blank -%}
       <li aria-hidden="true">/</li>
       <li>
-        <a href="{{ crumb_collection.url }}" class="text-quinta-umber/60 no-underline hover:text-quinta-teal">{{ crumb_collection.title | escape }}</a>
+        <a href="{{ crumb_collection.url }}" class="text-brand-ink/60 no-underline hover:text-brand-primary">{{ crumb_collection.title | escape }}</a>
       </li>
     {%- endif -%}
     <li aria-hidden="true">/</li>
-    <li aria-current="page" class="font-medium text-quinta-umber">{{ product.title | escape }}</li>
+    <li aria-current="page" class="font-medium text-brand-ink">{{ product.title | escape }}</li>
   </ol>
 </nav>

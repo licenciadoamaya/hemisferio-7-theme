@@ -51,6 +51,16 @@
     "typography": "Typography"
   },
   "labels": {
+    "brand_colors": "Brand colors",
+    "color_brand_primary": "Primary (buttons and links)",
+    "color_brand_primary_hover": "Primary hover",
+    "color_brand_accent": "Accent (ratings, badges, details)",
+    "color_brand_ink": "Text and dark backgrounds",
+    "color_brand_muted": "Secondary text",
+    "color_brand_surface": "Surfaces",
+    "color_brand_cream": "Footer and fields",
+    "color_brand_line": "Borders",
+    "color_brand_canvas": "Page background",
     "alignment": "Alignment",
     "background": "Background",
     "favicon": "Favicon",

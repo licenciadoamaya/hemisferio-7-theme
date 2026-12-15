@@ -29,13 +29,13 @@
 
   case level
     when 1
-      assign link_class = 'min-w-0 flex-1 py-3.5 text-[13px] font-semibold uppercase tracking-[0.1em] text-[#4e3629] no-underline transition-colors duration-200 hover:text-[#009f9e] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#009f9e] aria-[current=page]:text-[#009f9e]'
+      assign link_class = 'min-w-0 flex-1 py-3.5 text-[13px] font-semibold uppercase tracking-[0.1em] text-brand-ink no-underline transition-colors duration-200 hover:text-brand-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary aria-[current=page]:text-brand-primary'
       assign child_list_class = 'm-0 list-none p-0 pl-3'
     when 2
-      assign link_class = 'min-w-0 flex-1 py-2.5 text-[14px] font-medium tracking-[0.02em] text-[#4e3629] no-underline transition-colors duration-200 hover:text-[#009f9e] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#009f9e] aria-[current=page]:text-[#009f9e]'
+      assign link_class = 'min-w-0 flex-1 py-2.5 text-[14px] font-medium tracking-[0.02em] text-brand-ink no-underline transition-colors duration-200 hover:text-brand-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary aria-[current=page]:text-brand-primary'
       assign child_list_class = 'm-0 list-none p-0 pl-3'
     else
-      assign link_class = 'block py-2 text-[13px] tracking-[0.02em] text-[#4e3629]/80 no-underline transition-colors duration-200 hover:text-[#009f9e] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#009f9e] aria-[current=page]:text-[#009f9e]'
+      assign link_class = 'block py-2 text-[13px] tracking-[0.02em] text-brand-ink/80 no-underline transition-colors duration-200 hover:text-brand-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary aria-[current=page]:text-brand-primary'
       assign child_list_class = 'm-0 list-none p-0'
   endcase
 %}
@@ -55,7 +55,7 @@
     {% if has_children %}
       <button
         type="button"
-        class="inline-flex h-10 w-10 shrink-0 items-center justify-center border-0 bg-transparent p-0 text-[#4e3629] shadow-none transition-transform duration-200 hover:text-[#009f9e] focus-visible:outline-none motion-reduce:transition-none{% if submenu_open %} rotate-180{% endif %}"
+        class="inline-flex h-10 w-10 shrink-0 items-center justify-center border-0 bg-transparent p-0 text-brand-ink shadow-none transition-transform duration-200 hover:text-brand-primary focus-visible:outline-none motion-reduce:transition-none{% if submenu_open %} rotate-180{% endif %}"
         data-submenu-toggle
         data-label-expand="{{ 'encabezado.menu.expand' | t: title: link.title | escape }}"
         data-label-collapse="{{ 'encabezado.menu.collapse' | t: title: link.title | escape }}"

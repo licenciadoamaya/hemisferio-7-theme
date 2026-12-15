@@ -9,28 +9,28 @@
 <section class="container flex justify-center py-12 md:py-20" aria-labelledby="error-404-titulo-{{ section.id }}">
   <div class="flex w-full max-w-xl flex-col items-center gap-6 text-center">
     <div class="flex flex-col items-center gap-3">
-      <p class="m-0 font-display text-[72px] leading-none font-medium tracking-[-0.02em] text-quinta-gold md:text-[112px]" aria-hidden="true">
+      <p class="m-0 font-display text-[72px] leading-none font-medium tracking-[-0.02em] text-brand-accent md:text-[112px]" aria-hidden="true">
         {{ '404.title' | t }}
       </p>
       <h1
         id="error-404-titulo-{{ section.id }}"
-        class="m-0 font-display text-[28px] leading-9 font-medium tracking-[-0.01em] text-quinta-umber md:text-[40px] md:leading-12"
+        class="m-0 font-display text-[28px] leading-9 font-medium tracking-[-0.01em] text-brand-ink md:text-[40px] md:leading-12"
       >
         {{ '404.not_found' | t }}
       </h1>
-      <p class="m-0 text-[15px] leading-6 text-quinta-umber/70">{{ '404.description' | t }}</p>
+      <p class="m-0 text-[15px] leading-6 text-brand-ink/70">{{ '404.description' | t }}</p>
     </div>
 
     <div class="flex w-full flex-col gap-3 sm:flex-row sm:justify-center">
       <a
         href="{{ routes.all_products_collection_url }}"
-        class="inline-flex h-11 items-center justify-center rounded-full border border-quinta-teal bg-quinta-teal px-6 text-[12px] font-semibold tracking-[0.1em] whitespace-nowrap text-white uppercase no-underline transition-colors duration-200 hover:border-quinta-teal-hover hover:bg-quinta-teal-hover focus-visible:ring-2 focus-visible:ring-quinta-umber motion-reduce:transition-none"
+        class="inline-flex h-11 items-center justify-center rounded-full border border-brand-primary bg-brand-primary px-6 text-[12px] font-semibold tracking-[0.1em] whitespace-nowrap text-white uppercase no-underline transition-colors duration-200 hover:border-brand-primary-hover hover:bg-brand-primary-hover focus-visible:ring-2 focus-visible:ring-brand-ink motion-reduce:transition-none"
       >
         {{ '404.back_to_shopping' | t }}
       </a>
       <a
         href="{{ routes.root_url }}"
-        class="inline-flex h-11 items-center justify-center rounded-full border border-quinta-umber bg-transparent px-6 text-[12px] font-semibold tracking-[0.1em] whitespace-nowrap text-quinta-umber uppercase no-underline transition-colors duration-200 hover:bg-quinta-umber hover:text-white focus-visible:ring-2 focus-visible:ring-quinta-umber motion-reduce:transition-none"
+        class="inline-flex h-11 items-center justify-center rounded-full border border-brand-ink bg-transparent px-6 text-[12px] font-semibold tracking-[0.1em] whitespace-nowrap text-brand-ink uppercase no-underline transition-colors duration-200 hover:bg-brand-ink hover:text-white focus-visible:ring-2 focus-visible:ring-brand-ink motion-reduce:transition-none"
       >
         {{ '404.back_home' | t }}
       </a>

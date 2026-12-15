@@ -14,7 +14,7 @@
     {% for bloque in section.blocks %}
       <li class="flex min-w-0 flex-col items-center gap-2 text-center md:flex-row md:items-center md:gap-3 md:text-left" {{ bloque.shopify_attributes }}>
         <span
-          class="flex size-5 shrink-0 items-center justify-center md:size-6 {% if bloque.settings.acento %}text-quinta-teal{% else %}text-quinta-umber{% endif %}"
+          class="flex size-5 shrink-0 items-center justify-center md:size-6 {% if bloque.settings.acento %}text-brand-primary{% else %}text-brand-ink{% endif %}"
           aria-hidden="true"
         >
           <svg
@@ -51,11 +51,11 @@
         </span>
 
         <div class="min-w-0">
-          <p class="m-0 text-[11px] leading-4 font-medium tracking-[0.08em] text-quinta-umber uppercase md:text-[13px] md:leading-5">
+          <p class="m-0 text-[11px] leading-4 font-medium tracking-[0.08em] text-brand-ink uppercase md:text-[13px] md:leading-5">
             {{ bloque.settings.titulo | escape }}
           </p>
           {% if bloque.settings.texto != blank %}
-            <p class="m-0 mt-0.5 text-[11px] leading-4 text-quinta-umber/60 md:text-xs">
+            <p class="m-0 mt-0.5 text-[11px] leading-4 text-brand-ink/60 md:text-xs">
               {{ bloque.settings.texto | escape }}
             </p>
           {% endif %}

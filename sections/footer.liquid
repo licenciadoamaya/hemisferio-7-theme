@@ -1,4 +1,4 @@
-<footer class="footer full-width block! m-0! border-t border-[#e3d9cc] bg-[#f6efe4] text-quinta-muted">
+<footer class="footer full-width block! m-0! border-t border-brand-line bg-brand-cream text-brand-muted">
   <div class="mx-auto! w-full max-w-[var(--page-width)] px-[var(--page-margin)] pt-10 pb-6 md:pt-16 md:pb-8">
     <div class="flex flex-col gap-8 lg:flex-row lg:gap-12">
       <div class="footer__marca lg:w-64 lg:shrink-0">
@@ -14,14 +14,14 @@
           {% for column in section.settings.menu.links %}
             {% if column.links.size > 0 %}
               <nav aria-label="{{ column.title | escape }}">
-                <h3 class="font-display m-0 mb-4 text-[12px] font-medium uppercase tracking-[0.14em] text-quinta-umber">
+                <h3 class="font-display m-0 mb-4 text-[12px] font-medium uppercase tracking-[0.14em] text-brand-ink">
                   {{ column.title | escape }}
                 </h3>
                 <ul class="m-0 flex list-none flex-col gap-2 p-0">
                   {% for link in column.links %}
                     <li>
                       <a
-                        class="text-[14px] text-quinta-muted no-underline hover:text-quinta-umber focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-quinta-umber"
+                        class="text-[14px] text-brand-muted no-underline hover:text-brand-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-ink"
                         href="{{ link.url }}"
                       >
                         {{ link.title | escape }}
@@ -33,7 +33,7 @@
             {% else %}
               <h3 class="font-display m-0 text-[12px] font-medium uppercase tracking-[0.14em]">
                 <a
-                  class="text-quinta-umber no-underline hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-quinta-umber"
+                  class="text-brand-ink no-underline hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-ink"
                   href="{{ column.url }}"
                 >
                   {{ column.title | escape }}
@@ -52,7 +52,7 @@
       </div>
     </div>
 
-    <div class="mt-8 flex flex-col gap-3 border-t border-[#e9dfd0] pt-5 md:mt-12 text-[13px] sm:flex-row sm:items-center sm:justify-between">
+    <div class="mt-8 flex flex-col gap-3 border-t border-brand-line pt-5 md:mt-12 text-[13px] sm:flex-row sm:items-center sm:justify-between">
       <p class="m-0">
         &copy; {{ 'now' | date: '%Y' }} {{ shop.name | escape }}. {{ 'footer.rights' | t }}
       </p>
@@ -70,7 +70,7 @@
             {% for link in legal_links %}
               <li>
                 <a
-                  class="text-quinta-muted no-underline hover:text-quinta-umber focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-quinta-umber"
+                  class="text-brand-muted no-underline hover:text-brand-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-ink"
                   href="{{ link.url }}"
                 >
                   {{ link.title | escape }}

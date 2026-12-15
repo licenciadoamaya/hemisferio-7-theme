@@ -8,7 +8,7 @@
   {% render 'cart-drawer-linea', item: item %}
 {% enddoc %}
 
-<li class="flex gap-4 border-b border-quinta-sand py-4 last:border-b-0" data-line data-key="{{ item.key }}">
+<li class="flex gap-4 border-b border-brand-surface py-4 last:border-b-0" data-line data-key="{{ item.key }}">
   <a
     href="{{ item.url }}"
     class="block aspect-[3/4] w-20 shrink-0 self-start overflow-hidden rounded-lg bg-white"
@@ -22,20 +22,20 @@
 
   <div class="flex min-w-0 flex-1 flex-col gap-1">
     <div class="flex items-start justify-between gap-3">
-      <a href="{{ item.url }}" class="min-w-0 font-display text-[16px] leading-5 font-medium text-quinta-umber no-underline hover:text-quinta-teal">
+      <a href="{{ item.url }}" class="min-w-0 font-display text-[16px] leading-5 font-medium text-brand-ink no-underline hover:text-brand-primary">
         {{- item.product.title | escape -}}
       </a>
 
-      <div class="shrink-0 text-right text-[14px] leading-5 font-semibold text-quinta-umber">
+      <div class="shrink-0 text-right text-[14px] leading-5 font-semibold text-brand-ink">
         {%- if item.original_line_price != item.final_line_price -%}
-          <span class="block text-[11px] font-normal text-quinta-umber/50 line-through">{{ item.original_line_price | money }}</span>
+          <span class="block text-[11px] font-normal text-brand-ink/50 line-through">{{ item.original_line_price | money }}</span>
         {%- endif -%}
         {{ item.final_line_price | money }}
       </div>
     </div>
 
     {%- unless item.product.has_only_default_variant -%}
-      <p class="m-0 text-[12px] leading-4 text-quinta-umber/70">
+      <p class="m-0 text-[12px] leading-4 text-brand-ink/70">
         {%- for option in item.options_with_values -%}
           {{ option.name | escape }}: {{ option.value | escape }}
           {%- unless forloop.last %} · {% endunless -%}
@@ -44,7 +44,7 @@
     {%- endunless -%}
 
     {%- for allocation in item.line_level_discount_allocations -%}
-      <span class="text-[11px] leading-4 font-medium text-quinta-teal">
+      <span class="text-[11px] leading-4 font-medium text-brand-primary">
         {{ allocation.discount_application.title | escape }} (−{{ allocation.amount | money }})
       </span>
     {%- endfor -%}
@@ -54,7 +54,7 @@
 
       <a
         href="{{ item.url_to_remove }}"
-        class="inline-flex items-center gap-1.5 text-[12px] leading-4 text-quinta-umber/60 no-underline hover:text-quinta-umber"
+        class="inline-flex items-center gap-1.5 text-[12px] leading-4 text-brand-ink/60 no-underline hover:text-brand-ink"
         data-remove
       >
         {% render 'product-icon', name: 'trash', class: 'size-3.5' %}

@@ -43,10 +43,10 @@
 -%}
 
 <article
-  class="flex h-full w-full flex-col gap-3 rounded-3xl border border-quinta-umber/10 bg-white p-3"
+  class="flex h-full w-full flex-col gap-3 rounded-3xl border border-brand-ink/10 bg-white p-3"
   data-grid-tarjeta
 >
-  <div class="group relative aspect-[3/4] overflow-hidden rounded-2xl bg-quinta-sand/60">
+  <div class="group relative aspect-[3/4] overflow-hidden rounded-2xl bg-brand-surface/60">
     <div id="{{ media_id }}">
       {% render 'grid-productos-media',
         product: product,
@@ -88,8 +88,8 @@
         {%- when 'valoracion' -%}
           {% render 'grid-productos-valoracion', product: product %}
         {%- when 'titulo' -%}
-          <h3 class="m-0 min-h-12 font-display text-base leading-6 font-medium text-quinta-umber">
-            <a href="{{ url_inicial }}" class="line-clamp-2 text-quinta-umber no-underline hover:text-quinta-teal" data-grid-title-link>{{ product.title | escape }}</a>
+          <h3 class="m-0 min-h-12 font-display text-base leading-6 font-medium text-brand-ink">
+            <a href="{{ url_inicial }}" class="line-clamp-2 text-brand-ink no-underline hover:text-brand-primary" data-grid-title-link>{{ product.title | escape }}</a>
           </h3>
         {%- when 'precio' -%}
           {%- liquid

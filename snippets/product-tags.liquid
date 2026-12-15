@@ -11,10 +11,10 @@
 {%- if tag_1 != blank or tag_2 != blank -%}
   <div class="pointer-events-none absolute top-3 left-3 z-10 flex flex-col items-start gap-1.5">
     {%- if tag_1 != blank -%}
-      <span class="rounded-full bg-quinta-umber px-3 py-1 text-[10px] font-semibold tracking-[0.1em] whitespace-nowrap text-white uppercase">{{ tag_1 | escape }}</span>
+      <span class="rounded-full bg-brand-ink px-3 py-1 text-[10px] font-semibold tracking-[0.1em] whitespace-nowrap text-white uppercase">{{ tag_1 | escape }}</span>
     {%- endif -%}
     {%- if tag_2 != blank -%}
-      <span class="rounded-full bg-white/90 px-3 py-1 text-[10px] font-semibold tracking-[0.1em] whitespace-nowrap text-quinta-teal uppercase">{{ tag_2 | escape }}</span>
+      <span class="rounded-full bg-white/90 px-3 py-1 text-[10px] font-semibold tracking-[0.1em] whitespace-nowrap text-brand-primary uppercase">{{ tag_2 | escape }}</span>
     {%- endif -%}
   </div>
 {%- endif -%}

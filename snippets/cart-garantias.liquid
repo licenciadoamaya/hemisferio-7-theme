@@ -10,18 +10,18 @@
   {%- for entry in items -%}
     {%- assign parts = entry | split: ':' -%}
     <li class="flex items-center gap-3 rounded-xl bg-white/70 p-3">
-      <span class="grid size-9 shrink-0 place-items-center rounded-full bg-quinta-sand text-quinta-umber">
+      <span class="grid size-9 shrink-0 place-items-center rounded-full bg-brand-surface text-brand-ink">
         {% render 'product-icon', name: parts[0], class: 'size-4' %}
       </span>
       <span class="flex flex-col">
-        <span class="text-[12px] leading-4 font-semibold text-quinta-umber">
+        <span class="text-[12px] leading-4 font-semibold text-brand-ink">
           {%- case parts[1] -%}
             {%- when 'shipping' -%}{{ 'cart_page.trust.shipping_title' | t }}
             {%- when 'payment' -%}{{ 'cart_page.trust.payment_title' | t }}
             {%- when 'returns' -%}{{ 'cart_page.trust.returns_title' | t }}
           {%- endcase -%}
         </span>
-        <span class="text-[11px] leading-4 text-quinta-umber/60">
+        <span class="text-[11px] leading-4 text-brand-ink/60">
           {%- case parts[1] -%}
             {%- when 'shipping' -%}{{ 'cart_page.trust.shipping_text' | t }}
             {%- when 'payment' -%}{{ 'cart_page.trust.payment_text' | t }}

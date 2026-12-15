@@ -21,20 +21,20 @@
 
 <div class="footer-newsletter">
   {% if heading != blank %}
-    <h3 class="font-display m-0 mb-4 text-[12px] font-medium uppercase tracking-[0.14em] text-quinta-umber">
+    <h3 class="font-display m-0 mb-4 text-[12px] font-medium uppercase tracking-[0.14em] text-brand-ink">
       {{ heading | escape }}
     </h3>
   {% endif %}
 
   {% if text != blank %}
-    <p class="m-0 mb-4 text-[14px] leading-snug text-quinta-muted">{{ text | escape }}</p>
+    <p class="m-0 mb-4 text-[14px] leading-snug text-brand-muted">{{ text | escape }}</p>
   {% endif %}
 
   {%- form 'customer', id: 'footer-newsletter-form', class: 'flex flex-col gap-3' -%}
     <input type="hidden" name="contact[tags]" value="newsletter">
 
     {% if form.posted_successfully? %}
-      <p class="m-0 rounded-xl bg-white px-4 py-3 text-[14px] text-quinta-umber outline-none" role="status" tabindex="-1" data-footer-newsletter-status>
+      <p class="m-0 rounded-xl bg-white px-4 py-3 text-[14px] text-brand-ink outline-none" role="status" tabindex="-1" data-footer-newsletter-status>
         {{ 'footer.newsletter.success' | t }}
       </p>
     {% else %}
@@ -47,7 +47,7 @@
       <label for="footer-newsletter-email" class="sr-only">{{ 'footer.newsletter.email_label' | t }}</label>
       <input
         id="footer-newsletter-email"
-        class="h-11 w-full rounded-xl border border-[#e3d9cc] bg-white px-4 text-[14px] text-quinta-umber placeholder:text-quinta-muted focus:border-quinta-umber focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-quinta-umber"
+        class="h-11 w-full rounded-xl border border-brand-line bg-white px-4 text-[14px] text-brand-ink placeholder:text-brand-muted focus:border-brand-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-ink"
         type="email"
         name="contact[email]"
         placeholder="{{ 'footer.newsletter.placeholder' | t | escape }}"
@@ -56,7 +56,7 @@
       >
 
       <button
-        class="h-11 w-full cursor-pointer rounded-xl border-0 bg-quinta-umber px-4 text-[13px] font-semibold uppercase tracking-[0.12em] text-white hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-quinta-umber"
+        class="h-11 w-full cursor-pointer rounded-xl border-0 bg-brand-ink px-4 text-[13px] font-semibold uppercase tracking-[0.12em] text-white hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-ink"
         type="submit"
       >
         {{ button_label | escape }}

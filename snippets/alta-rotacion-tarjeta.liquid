@@ -9,7 +9,7 @@
 {% enddoc %}
 
 <article class="group flex h-full w-full flex-col overflow-hidden rounded-2xl bg-white">
-  <a href="{{ product.url }}" class="relative block aspect-[4/5] overflow-hidden bg-quinta-sand md:aspect-[3/4]">
+  <a href="{{ product.url }}" class="relative block aspect-[4/5] overflow-hidden bg-brand-surface md:aspect-[3/4]">
     {% if product.featured_image %}
       {{
         product.featured_image
@@ -23,7 +23,7 @@
 
     <div class="absolute inset-x-3 top-3 flex items-start gap-2">
       {% if product.type != blank %}
-        <span class="rounded-full bg-quinta-umber px-3 py-1 text-[10px] font-semibold tracking-[0.1em] whitespace-nowrap text-white uppercase">
+        <span class="rounded-full bg-brand-ink px-3 py-1 text-[10px] font-semibold tracking-[0.1em] whitespace-nowrap text-white uppercase">
           {{ product.type | escape }}
         </span>
       {% else %}
@@ -31,7 +31,7 @@
       {% endif %}
 
       {% unless product.available %}
-        <span class="rounded-full bg-white/90 px-3 py-1 text-[10px] font-medium tracking-[0.08em] whitespace-nowrap text-quinta-umber uppercase">
+        <span class="rounded-full bg-white/90 px-3 py-1 text-[10px] font-medium tracking-[0.08em] whitespace-nowrap text-brand-ink uppercase">
           {{ 'alta_rotacion.sold_out' | t }}
         </span>
       {% endunless %}
@@ -39,12 +39,12 @@
   </a>
 
   <div class="flex flex-1 flex-col gap-3 p-5">
-    <h3 class="m-0 font-display text-xl leading-7 font-medium text-quinta-umber">
-      <a href="{{ product.url }}" class="line-clamp-2 no-underline text-quinta-umber hover:text-quinta-teal">{{ product.title | escape }}</a>
+    <h3 class="m-0 font-display text-xl leading-7 font-medium text-brand-ink">
+      <a href="{{ product.url }}" class="line-clamp-2 no-underline text-brand-ink hover:text-brand-primary">{{ product.title | escape }}</a>
     </h3>
 
     {% if product.description != blank %}
-      <p class="m-0 line-clamp-2 text-sm leading-6 text-quinta-umber/60">
+      <p class="m-0 line-clamp-2 text-sm leading-6 text-brand-ink/60">
         {{ product.description | strip_html | truncate: 80 | escape }}
       </p>
     {% endif %}

@@ -24,33 +24,33 @@
 -%}
 
 {%- if threshold_cents > 0 -%}
-  <div class="flex flex-col gap-4 rounded-2xl bg-quinta-sand/40 p-6" {{ block.shopify_attributes }}>
+  <div class="flex flex-col gap-4 rounded-2xl bg-brand-surface/40 p-6" {{ block.shopify_attributes }}>
     <div class="flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-3">
-        <span class="grid size-9 shrink-0 place-items-center rounded-full bg-quinta-teal text-white">
+        <span class="grid size-9 shrink-0 place-items-center rounded-full bg-brand-primary text-white">
           {% render 'product-icon', name: progress_icon, class: 'size-4' %}
         </span>
         <div class="flex flex-col">
           {%- if reached -%}
-            <p class="m-0 flex flex-wrap items-center gap-2 text-[15px] leading-6 font-semibold text-quinta-umber">
+            <p class="m-0 flex flex-wrap items-center gap-2 text-[15px] leading-6 font-semibold text-brand-ink">
               {{ 'cart_page.shipping.reached_title' | t }}
               {%- if saving_cents > 0 -%}
-                <span class="rounded-full bg-quinta-sand px-2.5 py-0.5 text-[10px] leading-3.5 font-semibold tracking-[0.08em] uppercase">
+                <span class="rounded-full bg-brand-surface px-2.5 py-0.5 text-[10px] leading-3.5 font-semibold tracking-[0.08em] uppercase">
                   {{ 'cart_page.shipping.saving' | t: amount: saving_cents | money }}
                 </span>
               {%- endif -%}
             </p>
-            <p class="m-0 text-[12px] leading-4 text-quinta-umber/60">{{ 'cart_page.shipping.reached_text' | t }}</p>
+            <p class="m-0 text-[12px] leading-4 text-brand-ink/60">{{ 'cart_page.shipping.reached_text' | t }}</p>
           {%- else -%}
-            <p class="m-0 text-[15px] leading-6 font-semibold text-quinta-umber">
+            <p class="m-0 text-[15px] leading-6 font-semibold text-brand-ink">
               {{ 'cart_page.shipping.missing_title' | t: amount: remaining_cents | money }}
             </p>
-            <p class="m-0 text-[12px] leading-4 text-quinta-umber/60">{{ 'cart_page.shipping.missing_text' | t }}</p>
+            <p class="m-0 text-[12px] leading-4 text-brand-ink/60">{{ 'cart_page.shipping.missing_text' | t }}</p>
           {%- endif -%}
         </div>
       </div>
 
-      <span class="rounded-full bg-white px-3 py-1 text-[11px] leading-4 font-semibold text-quinta-teal">
+      <span class="rounded-full bg-white px-3 py-1 text-[11px] leading-4 font-semibold text-brand-primary">
         {{ 'cart_page.shipping.percent' | t: percent: percent }}
       </span>
     </div>
@@ -62,7 +62,7 @@
       aria-valuemax="100"
       aria-valuenow="{{ percent }}"
     >
-      <div class="h-full rounded-full bg-quinta-teal transition-[width] duration-500" style="width: {{ percent }}%"></div>
+      <div class="h-full rounded-full bg-brand-primary transition-[width] duration-500" style="width: {{ percent }}%"></div>
     </div>
   </div>
 {%- endif -%}

@@ -11,15 +11,15 @@
 {% enddoc %}
 
 {%- liquid
-  assign clases = 'border-quinta-teal bg-quinta-teal text-white hover:border-quinta-teal-hover hover:bg-quinta-teal-hover'
+  assign clases = 'border-brand-primary bg-brand-primary text-white hover:border-brand-primary-hover hover:bg-brand-primary-hover'
   if style == 'outline'
-    assign clases = 'border-quinta-umber bg-transparent text-quinta-umber hover:bg-quinta-umber hover:text-white'
+    assign clases = 'border-brand-ink bg-transparent text-brand-ink hover:bg-brand-ink hover:text-white'
   endif
 -%}
 
 <a
   href="{{ url }}"
-  class="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full border px-2 text-center text-[11px] leading-tight font-semibold tracking-[0.04em] uppercase no-underline md:text-[12px] md:tracking-[0.1em] md:whitespace-nowrap transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-quinta-umber motion-reduce:transition-none {{ clases }}"
+  class="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full border px-2 text-center text-[11px] leading-tight font-semibold tracking-[0.04em] uppercase no-underline md:text-[12px] md:tracking-[0.1em] md:whitespace-nowrap transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-brand-ink motion-reduce:transition-none {{ clases }}"
   data-grid-cta
 >
   {% if label != blank %}{{ label | escape }}{% else %}{{ 'grid_productos.quick_buy' | t }}{% endif %}

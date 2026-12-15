@@ -76,14 +76,72 @@
       {
         "type": "color",
         "id": "background_color",
-        "default": "#FFFFFF",
+        "default": "#FBF8F2",
         "label": "t:labels.background"
       },
       {
         "type": "color",
         "id": "foreground_color",
-        "default": "#333333",
+        "default": "#1C1712",
         "label": "t:labels.foreground"
+      },
+      {
+        "type": "header",
+        "content": "t:labels.brand_colors"
+      },
+      {
+        "type": "color",
+        "id": "color_brand_primary",
+        "default": "#836318",
+        "label": "t:labels.color_brand_primary"
+      },
+      {
+        "type": "color",
+        "id": "color_brand_primary_hover",
+        "default": "#684E12",
+        "label": "t:labels.color_brand_primary_hover"
+      },
+      {
+        "type": "color",
+        "id": "color_brand_accent",
+        "default": "#C9A24A",
+        "label": "t:labels.color_brand_accent"
+      },
+      {
+        "type": "color",
+        "id": "color_brand_ink",
+        "default": "#1C1712",
+        "label": "t:labels.color_brand_ink"
+      },
+      {
+        "type": "color",
+        "id": "color_brand_muted",
+        "default": "#655B4C",
+        "label": "t:labels.color_brand_muted"
+      },
+      {
+        "type": "color",
+        "id": "color_brand_surface",
+        "default": "#F2E9D8",
+        "label": "t:labels.color_brand_surface"
+      },
+      {
+        "type": "color",
+        "id": "color_brand_cream",
+        "default": "#F6EFE1",
+        "label": "t:labels.color_brand_cream"
+      },
+      {
+        "type": "color",
+        "id": "color_brand_line",
+        "default": "#E4D8C0",
+        "label": "t:labels.color_brand_line"
+      },
+      {
+        "type": "color",
+        "id": "color_brand_canvas",
+        "default": "#FBF8F2",
+        "label": "t:labels.color_brand_canvas"
       },
       {
         "type": "range",

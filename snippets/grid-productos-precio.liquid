@@ -21,13 +21,13 @@
 
 <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
   <p class="m-0 flex items-baseline gap-2">
-    <span class="text-base font-semibold text-quinta-umber">{{ product.price | money }}</span>
+    <span class="text-base font-semibold text-brand-ink">{{ product.price | money }}</span>
     {%- if product.compare_at_price > product.price -%}
-      <s class="text-xs text-quinta-umber/50">{{ product.compare_at_price | money }}</s>
+      <s class="text-xs text-brand-ink/50">{{ product.compare_at_price | money }}</s>
     {%- endif -%}
   </p>
 
   {%- if envio != blank -%}
-    <span class="rounded-full border border-quinta-teal/30 bg-quinta-teal/10 px-2.5 py-0.5 text-[11px] font-medium whitespace-nowrap text-quinta-teal">{{ envio | escape }}</span>
+    <span class="rounded-full border border-brand-primary/30 bg-brand-primary/10 px-2.5 py-0.5 text-[11px] font-medium whitespace-nowrap text-brand-primary">{{ envio | escape }}</span>
   {%- endif -%}
 </div>

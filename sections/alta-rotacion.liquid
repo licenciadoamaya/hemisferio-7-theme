@@ -25,19 +25,19 @@
   <div class="flex w-full flex-col gap-8">
     <div class="flex flex-col items-start gap-3 text-left">
       {% if section.settings.eyebrow != blank %}
-        <p class="m-0 text-[11px] font-semibold tracking-[0.14em] text-quinta-teal uppercase">
+        <p class="m-0 text-[11px] font-semibold tracking-[0.14em] text-brand-primary uppercase">
           {{ section.settings.eyebrow | escape }}
         </p>
       {% endif %}
 
       <h2
         id="alta-rotacion-titulo-{{ section.id }}"
-        class="m-0 font-display text-[28px] leading-9 font-medium tracking-[-0.01em] text-quinta-umber md:text-[40px] md:leading-12"
+        class="m-0 font-display text-[28px] leading-9 font-medium tracking-[-0.01em] text-brand-ink md:text-[40px] md:leading-12"
       >
         {{ section.settings.heading | escape }}
       </h2>
 
-      <span class="h-px w-24 bg-quinta-umber/20" aria-hidden="true"></span>
+      <span class="h-px w-24 bg-brand-ink/20" aria-hidden="true"></span>
     </div>
 
     <div
@@ -64,7 +64,7 @@
             data-alta-rotacion-tab
             data-handle="{{ handle | escape }}"
             data-url="{{ url_coleccion }}"
-            class="inline-flex h-10 shrink-0 cursor-pointer items-center rounded-full border-0 bg-quinta-sand/50 px-5 font-[inherit] text-[11px] font-medium tracking-[0.14em] whitespace-nowrap text-quinta-umber uppercase transition-colors duration-200 hover:bg-quinta-sand focus-visible:ring-2 focus-visible:ring-quinta-teal aria-selected:bg-quinta-umber aria-selected:text-white motion-reduce:transition-none"
+            class="inline-flex h-10 shrink-0 cursor-pointer items-center rounded-full border-0 bg-brand-surface/50 px-5 font-[inherit] text-[11px] font-medium tracking-[0.14em] whitespace-nowrap text-brand-ink uppercase transition-colors duration-200 hover:bg-brand-surface focus-visible:ring-2 focus-visible:ring-brand-primary aria-selected:bg-brand-ink aria-selected:text-white motion-reduce:transition-none"
           >
             {{ bloque.settings.label | escape }}
           </button>
@@ -84,9 +84,9 @@
 
     {% if section.settings.button_label != blank %}
       {% liquid
-        assign clases_boton = 'border border-quinta-umber bg-transparent text-quinta-umber hover:bg-quinta-umber hover:text-white'
+        assign clases_boton = 'border border-brand-ink bg-transparent text-brand-ink hover:bg-brand-ink hover:text-white'
         if section.settings.button_style == 'filled'
-          assign clases_boton = 'border border-quinta-umber bg-quinta-umber text-white hover:bg-quinta-umber/85'
+          assign clases_boton = 'border border-brand-ink bg-brand-ink text-white hover:bg-brand-ink/85'
         endif
       %}
       <div class="flex justify-center">
@@ -153,7 +153,7 @@
         } catch (error) {
           if (actual !== peticion) return;
           const aviso = document.createElement('p');
-          aviso.className = 'col-span-full m-0 py-12 text-center text-sm text-quinta-umber/60';
+          aviso.className = 'col-span-full m-0 py-12 text-center text-sm text-brand-ink/60';
           aviso.textContent = root.dataset.errorMessage;
           panel.replaceChildren(aviso);
           anunciar(root.dataset.errorMessage);

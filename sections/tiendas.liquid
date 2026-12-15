@@ -19,7 +19,7 @@
     <div class="relative min-w-0">
       <div
         data-tiendas-track
-        class="tiendas__track flex outline-none aspect-[4/3] snap-x snap-mandatory overflow-x-auto rounded-2xl bg-quinta-sand md:aspect-[3/2]"
+        class="tiendas__track flex outline-none aspect-[4/3] snap-x snap-mandatory overflow-x-auto rounded-2xl bg-brand-surface md:aspect-[3/2]"
         tabindex="0"
       >
         {% for bloque in section.blocks %}
@@ -56,7 +56,7 @@
         <button
           type="button"
           data-tiendas-prev
-          class="absolute top-1/2 left-3 flex size-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-quinta-umber shadow-md backdrop-blur-sm outline-none transition-colors hover:bg-white focus-visible:bg-white border-0"
+          class="absolute top-1/2 left-3 flex size-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-brand-ink shadow-md backdrop-blur-sm outline-none transition-colors hover:bg-white focus-visible:bg-white border-0"
           aria-label="Tienda anterior"
         >
           <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6" /></svg>
@@ -64,7 +64,7 @@
         <button
           type="button"
           data-tiendas-next
-          class="absolute top-1/2 right-3 flex size-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-quinta-umber shadow-md backdrop-blur-sm outline-none transition-colors hover:bg-white focus-visible:bg-white border-0"
+          class="absolute top-1/2 right-3 flex size-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-brand-ink shadow-md backdrop-blur-sm outline-none transition-colors hover:bg-white focus-visible:bg-white border-0"
           aria-label="Tienda siguiente"
         >
           <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
@@ -88,28 +88,28 @@
       {% for bloque in section.blocks %}
         <div
           data-tiendas-info
-          class="tiendas__info relative z-10 col-start-1 row-start-1 rounded-2xl bg-quinta-canvas/95 p-5 shadow-[0_8px_30px_-12px_rgba(78,54,41,0.12)] backdrop-blur-sm transition-opacity duration-300 md:p-6 motion-reduce:transition-none"
+          class="tiendas__info relative z-10 col-start-1 row-start-1 rounded-2xl bg-brand-canvas/95 p-5 shadow-[0_8px_30px_-12px_rgba(28,23,18,0.12)] backdrop-blur-sm transition-opacity duration-300 md:p-6 motion-reduce:transition-none"
           {% unless forloop.first %}
             aria-hidden="true" inert
           {% endunless %}
         >
           {% if bloque.settings.eyebrow != blank %}
-            <p class="m-0 text-[11px] font-medium tracking-[0.2em] text-quinta-teal uppercase">{{ bloque.settings.eyebrow | escape }}</p>
+            <p class="m-0 text-[11px] font-medium tracking-[0.2em] text-brand-primary uppercase">{{ bloque.settings.eyebrow | escape }}</p>
           {% endif %}
 
-          <h2 class="m-0 mt-2 font-display text-[28px] leading-9 font-medium tracking-[-0.01em] text-quinta-umber md:text-[40px] md:leading-12">
+          <h2 class="m-0 mt-2 font-display text-[28px] leading-9 font-medium tracking-[-0.01em] text-brand-ink md:text-[40px] md:leading-12">
             {{ bloque.settings.name | escape }}
           </h2>
 
           <div class="mt-5 flex flex-col gap-1.5 text-sm leading-6">
             {% if bloque.settings.address != blank %}
-              <p class="m-0 font-medium text-quinta-umber">{{ bloque.settings.address | escape }}</p>
+              <p class="m-0 font-medium text-brand-ink">{{ bloque.settings.address | escape }}</p>
             {% endif %}
             {% if bloque.settings.hours != blank %}
-              <p class="m-0 text-quinta-umber/80">{{ bloque.settings.hours | escape }}</p>
+              <p class="m-0 text-brand-ink/80">{{ bloque.settings.hours | escape }}</p>
             {% endif %}
             {% if bloque.settings.note != blank %}
-              <p class="m-0 font-medium text-quinta-teal">{{ bloque.settings.note | escape }}</p>
+              <p class="m-0 font-medium text-brand-primary">{{ bloque.settings.note | escape }}</p>
             {% endif %}
           </div>
 
@@ -118,7 +118,7 @@
               {% if bloque.settings.primary_label != blank %}
                 <a
                   href="{{ bloque.settings.primary_url | default: '#' }}"
-                  class="inline-flex items-center rounded-full bg-quinta-umber px-6 py-3 text-xs font-semibold tracking-[0.12em] whitespace-nowrap text-quinta-canvas uppercase no-underline outline-none transition-colors hover:bg-quinta-teal focus-visible:bg-quinta-teal"
+                  class="inline-flex items-center rounded-full bg-brand-ink px-6 py-3 text-xs font-semibold tracking-[0.12em] whitespace-nowrap text-brand-canvas uppercase no-underline outline-none transition-colors hover:bg-brand-primary focus-visible:bg-brand-primary"
                 >
                   {{ bloque.settings.primary_label | escape }}
                 </a>
@@ -126,7 +126,7 @@
               {% if bloque.settings.secondary_label != blank %}
                 <a
                   href="{{ bloque.settings.secondary_url | default: '#' }}"
-                  class="inline-flex items-center rounded-full border border-quinta-umber/20 bg-white px-6 py-3 text-xs font-semibold tracking-[0.12em] whitespace-nowrap text-quinta-umber uppercase no-underline outline-none transition-colors hover:border-quinta-umber/40 hover:bg-quinta-sand focus-visible:border-quinta-umber/40"
+                  class="inline-flex items-center rounded-full border border-brand-ink/20 bg-white px-6 py-3 text-xs font-semibold tracking-[0.12em] whitespace-nowrap text-brand-ink uppercase no-underline outline-none transition-colors hover:border-brand-ink/40 hover:bg-brand-surface focus-visible:border-brand-ink/40"
                 >
                   {{ bloque.settings.secondary_label | escape }}
                 </a>

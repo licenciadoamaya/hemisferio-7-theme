@@ -38,19 +38,19 @@
 >
   {%- comment -%} Disparador: campo de solo lectura que abre el buscador a pantalla completa {%- endcomment -%}
   <form
-    class="flex h-10 w-full md:h-11 items-center gap-2 rounded-full border border-[#d9cdbf] bg-[#f8f4ee] pl-4 pr-1.5 max-md:pr-4 focus-within:border-[#4e3427]"
+    class="flex h-10 w-full md:h-11 items-center gap-2 rounded-full border border-brand-line bg-brand-cream pl-4 pr-1.5 max-md:pr-4 focus-within:border-brand-ink"
     action="{{ routes.search_url }}"
     method="get"
     role="search"
     data-disparador
   >
-    <svg class="h-[18px]! w-[18px] shrink-0 text-[#8a7d70]" aria-hidden="true" viewBox="0 0 20 20" fill="none">
+    <svg class="h-[18px]! w-[18px] shrink-0 text-brand-muted" aria-hidden="true" viewBox="0 0 20 20" fill="none">
       <circle cx="9" cy="9" r="6" stroke="currentColor" stroke-width="1.5" />
       <path d="M13.5 13.5 17 17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
     </svg>
 
     <input
-      class="w-0 min-w-0 flex-1 cursor-text appearance-none border-0 bg-transparent p-0 text-[15px]! outline-none placeholder:text-[#a99c8e] [&::-webkit-search-cancel-button]:hidden"
+      class="w-0 min-w-0 flex-1 cursor-text appearance-none border-0 bg-transparent p-0 text-[15px]! outline-none placeholder:text-brand-muted/70 [&::-webkit-search-cancel-button]:hidden"
       type="search"
       name="q"
       value="{{ termino_actual | escape }}"
@@ -63,7 +63,7 @@
     >
 
     <button
-      class="max-md:hidden h-8 shrink-0 cursor-pointer rounded-full border-0 bg-[#4e3427] px-[1.125rem] text-[11px] font-semibold uppercase tracking-[0.14em] text-white hover:opacity-85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4e3427]"
+      class="max-md:hidden h-8 shrink-0 cursor-pointer rounded-full border-0 bg-brand-ink px-[1.125rem] text-[11px] font-semibold uppercase tracking-[0.14em] text-white hover:opacity-85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-ink"
       type="submit"
     >
       {{ 'encabezado.search.submit' | t }}
@@ -71,26 +71,26 @@
   </form>
 
   <dialog
-    class="buscador-dialogo bg-quinta-canvas text-quinta-umber"
+    class="buscador-dialogo bg-brand-canvas text-brand-ink"
     aria-label="{{ 'encabezado.search.label' | t | escape }}"
     data-dialogo
   >
     <div class="flex h-full flex-col">
-      <div class="border-b border-quinta-umber/10 px-[var(--page-margin)] py-4 md:py-6">
+      <div class="border-b border-brand-ink/10 px-[var(--page-margin)] py-4 md:py-6">
         <form
-          class="mx-auto flex w-full max-w-[1360px] items-center gap-3 border-b border-quinta-umber/30 pb-3 focus-within:border-quinta-teal md:gap-4"
+          class="mx-auto flex w-full max-w-[1360px] items-center gap-3 border-b border-brand-ink/30 pb-3 focus-within:border-brand-primary md:gap-4"
           action="{{ routes.search_url }}"
           method="get"
           role="search"
           data-formulario
         >
-          <svg class="h-6 w-6 shrink-0 text-quinta-umber/60" aria-hidden="true" viewBox="0 0 20 20" fill="none">
+          <svg class="h-6 w-6 shrink-0 text-brand-ink/60" aria-hidden="true" viewBox="0 0 20 20" fill="none">
             <circle cx="9" cy="9" r="6" stroke="currentColor" stroke-width="1.5" />
             <path d="M13.5 13.5 17 17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
           </svg>
 
           <input
-            class="min-w-0 flex-1 appearance-none border-0 bg-transparent p-0 font-display text-2xl text-quinta-umber outline-none placeholder:text-quinta-umber/40 md:text-[28px] [&::-webkit-search-cancel-button]:hidden"
+            class="min-w-0 flex-1 appearance-none border-0 bg-transparent p-0 font-display text-2xl text-brand-ink outline-none placeholder:text-brand-ink/40 md:text-[28px] [&::-webkit-search-cancel-button]:hidden"
             type="search"
             name="q"
             value="{{ termino_actual | escape }}"
@@ -104,7 +104,7 @@
           >
 
           <button
-            class="hidden h-9 shrink-0 cursor-pointer rounded-lg border-0 bg-transparent px-2 text-xs font-semibold uppercase tracking-[0.1em] text-quinta-umber/70 hover:text-quinta-umber focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-quinta-teal"
+            class="hidden h-9 shrink-0 cursor-pointer rounded-lg border-0 bg-transparent px-2 text-xs font-semibold uppercase tracking-[0.1em] text-brand-ink/70 hover:text-brand-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary"
             type="button"
             data-limpiar
           >
@@ -112,7 +112,7 @@
           </button>
 
           <button
-            class="inline-flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full border border-quinta-umber/20 bg-transparent text-quinta-umber hover:bg-quinta-sand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-quinta-teal"
+            class="inline-flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full border border-brand-ink/20 bg-transparent text-brand-ink hover:bg-brand-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary"
             type="button"
             aria-label="{{ 'encabezado.search.close' | t | escape }}"
             data-cerrar
@@ -132,7 +132,7 @@
               <section aria-labelledby="buscador-sugeridas-{{ section.id }}">
                 <h2
                   id="buscador-sugeridas-{{ section.id }}"
-                  class="m-0 mb-4 text-[11px] font-semibold uppercase tracking-[0.1em] text-quinta-gold"
+                  class="m-0 mb-4 text-[11px] font-semibold uppercase tracking-[0.1em] text-brand-primary"
                 >
                   {{ 'encabezado.search.suggestions_title' | t }}
                 </h2>
@@ -142,7 +142,7 @@
                     {%- if termino != blank -%}
                       <li>
                         <a
-                          class="inline-block rounded-lg bg-quinta-sand px-4 py-2 text-sm text-quinta-umber no-underline hover:bg-quinta-teal hover:text-white"
+                          class="inline-block rounded-lg bg-brand-surface px-4 py-2 text-sm text-brand-ink no-underline hover:bg-brand-primary hover:text-white"
                           href="{{ routes.search_url }}?q={{ termino | url_encode }}"
                           data-termino="{{ termino | escape }}"
                         >
@@ -159,12 +159,12 @@
               <div class="mb-4 flex items-center justify-between gap-4">
                 <h2
                   id="buscador-recientes-{{ section.id }}"
-                  class="m-0 text-[11px] font-semibold uppercase tracking-[0.1em] text-quinta-gold"
+                  class="m-0 text-[11px] font-semibold uppercase tracking-[0.1em] text-brand-primary"
                 >
                   {{ 'encabezado.search.recent_title' | t }}
                 </h2>
                 <button
-                  class="cursor-pointer border-0 bg-transparent p-0 text-xs text-quinta-umber/70 underline hover:text-quinta-umber"
+                  class="cursor-pointer border-0 bg-transparent p-0 text-xs text-brand-ink/70 underline hover:text-brand-ink"
                   type="button"
                   data-borrar-recientes
                 >
@@ -199,14 +199,14 @@
     margin: 0;
     padding: 0;
     border: 0;
-    background-color: #fdfbf7;
-    color: #4e3629;
+    background-color: var(--color-brand-canvas);
+    color: var(--color-brand-ink);
   }
   .buscador-dialogo[open] {
     animation: buscador-entrada 0.2s ease-out;
   }
   .buscador-dialogo::backdrop {
-    background: rgba(78, 54, 41, 0.4);
+    background: rgba(28,23,18, 0.4);
   }
   html:has(.buscador-dialogo[open]) {
     overflow: hidden;
@@ -461,7 +461,7 @@
           enlace.dataset.termino = termino;
           enlace.textContent = termino;
           enlace.className =
-            'buscador-enlace block border-b border-quinta-umber/10 py-3 text-[15px] text-quinta-umber! no-underline hover:text-quinta-teal!';
+            'buscador-enlace block border-b border-brand-ink/10 py-3 text-[15px] text-brand-ink! no-underline hover:text-brand-primary!';
           item.appendChild(enlace);
           this.listaRecientes.appendChild(item);
         });

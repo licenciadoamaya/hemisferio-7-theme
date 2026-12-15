@@ -9,8 +9,8 @@
   {%- assign chips = 'truck:shipping,lock:payment,refresh:returns' | split: ',' -%}
   {%- for chip in chips -%}
     {%- assign parts = chip | split: ':' -%}
-    <li class="flex items-center gap-2 rounded-lg bg-quinta-sand/50 px-3 py-2 text-[10px] leading-3.5 font-medium tracking-[0.04em] text-quinta-umber uppercase">
-      {% render 'product-icon', name: parts[0], class: 'size-4 text-quinta-teal' %}
+    <li class="flex items-center gap-2 rounded-lg bg-brand-surface/50 px-3 py-2 text-[10px] leading-3.5 font-medium tracking-[0.04em] text-brand-ink uppercase">
+      {% render 'product-icon', name: parts[0], class: 'size-4 text-brand-primary' %}
       <span>
         {%- case parts[1] -%}
           {%- when 'shipping' -%}{{ 'product_page.secure.shipping' | t }}

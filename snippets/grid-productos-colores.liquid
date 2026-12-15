@@ -30,7 +30,7 @@
   <fieldset class="m-0 flex min-w-0 flex-col gap-2 border-0 p-0" data-grid-colores>
     <legend class="sr-only">{{ 'grid_productos.color' | t }}</legend>
     {%- if label != blank -%}
-      <span class="text-[10px] font-medium tracking-[0.12em] text-quinta-umber/70 uppercase" aria-hidden="true">{{ label | escape }}</span>
+      <span class="text-[10px] font-medium tracking-[0.12em] text-brand-ink/70 uppercase" aria-hidden="true">{{ label | escape }}</span>
     {%- endif -%}
 
     <div class="flex flex-wrap gap-2">
@@ -148,7 +148,7 @@
             {% unless disponible %}disabled{% endunless %}
           >
           <span
-            class="grid-swatch pointer-events-none relative block size-6 rounded-full shadow-[inset_0_0_0_1px_rgba(78,54,41,0.12)] transition-[opacity,box-shadow] peer-checked:shadow-[0_0_0_2px_#fff,0_0_0_4px_#009f9e] peer-focus-visible:shadow-[0_0_0_2px_#fff,0_0_0_4px_#c2a23e]{% unless disponible %} grid-swatch--unavailable{% endunless %}"
+            class="grid-swatch pointer-events-none relative block size-6 rounded-full shadow-[inset_0_0_0_1px_rgba(28,23,18,0.12)] transition-[opacity,box-shadow] peer-checked:shadow-[0_0_0_2px_#fff,0_0_0_4px_var(--color-brand-primary)] peer-focus-visible:shadow-[0_0_0_2px_#fff,0_0_0_4px_var(--color-brand-accent)]{% unless disponible %} grid-swatch--unavailable{% endunless %}"
             style="background-color: {{ swatch_hex | escape }};{% if option_value.swatch.image %} background-image: url({{ option_value.swatch.image | image_url: width: 48 }}); background-size: cover; background-position: center;{% endif %}"
             {% unless disponible %}aria-hidden="true"{% endunless %}
           ></span>
@@ -180,7 +180,7 @@
     width: 125%;
     height: 1.5px;
     border-radius: 9999px;
-    background-color: #4e3629;
+    background-color: var(--color-brand-ink);
     box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.85);
     transform: translate(-50%, -50%) rotate(-45deg);
     pointer-events: none;

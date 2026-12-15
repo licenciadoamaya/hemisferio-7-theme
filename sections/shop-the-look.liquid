@@ -40,31 +40,31 @@
         {% if section.settings.eyebrow != blank or section.settings.eyebrow_secondary != blank %}
           <p class="m-0 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] font-semibold tracking-[0.14em] uppercase">
             {% if section.settings.eyebrow != blank %}
-              <span class="text-quinta-teal">{{ section.settings.eyebrow | escape }}</span>
+              <span class="text-brand-primary">{{ section.settings.eyebrow | escape }}</span>
             {% endif %}
             {% if section.settings.eyebrow_secondary != blank %}
-              <span class="font-medium text-quinta-umber/50">{{ section.settings.eyebrow_secondary | escape }}</span>
+              <span class="font-medium text-brand-ink/50">{{ section.settings.eyebrow_secondary | escape }}</span>
             {% endif %}
           </p>
         {% endif %}
 
         <h2
           id="shop-look-titulo-{{ section.id }}"
-          class="m-0 mt-2 font-display text-[28px] leading-9 font-medium tracking-[-0.01em] text-quinta-umber md:text-[40px] md:leading-12"
+          class="m-0 mt-2 font-display text-[28px] leading-9 font-medium tracking-[-0.01em] text-brand-ink md:text-[40px] md:leading-12"
         >
           {{ section.settings.heading | escape }}
         </h2>
 
         {% if section.settings.subheading != blank %}
-          <p class="m-0 mt-2 max-w-xl text-sm leading-6 text-quinta-umber/60">{{ section.settings.subheading | escape }}</p>
+          <p class="m-0 mt-2 max-w-xl text-sm leading-6 text-brand-ink/60">{{ section.settings.subheading | escape }}</p>
         {% endif %}
       </div>
 
       {% if piezas > 0 %}
         <span
-          class="inline-flex w-fit shrink-0 items-center gap-2 rounded-full bg-quinta-sand/60 px-4 py-1.5 text-[11px] font-medium tracking-[0.14em] whitespace-nowrap text-quinta-umber uppercase"
+          class="inline-flex w-fit shrink-0 items-center gap-2 rounded-full bg-brand-surface/60 px-4 py-1.5 text-[11px] font-medium tracking-[0.14em] whitespace-nowrap text-brand-ink uppercase"
         >
-          <span class="size-1.5 bg-quinta-teal" aria-hidden="true"></span>
+          <span class="size-1.5 bg-brand-primary" aria-hidden="true"></span>
           {{ 'shop_the_look.pieces_count' | t: count: piezas }}
         </span>
       {% endif %}
@@ -73,7 +73,7 @@
     <div class="mt-8 grid gap-10 md:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] md:items-start md:gap-8">
       {% comment %} Imagen del estilismo con puntos de compra {% endcomment %}
       <div class="flex min-w-0 flex-col gap-3">
-        <div class="relative overflow-hidden rounded-2xl bg-quinta-sand"> 
+        <div class="relative overflow-hidden rounded-2xl bg-brand-surface"> 
           {% if section.settings.image != blank %}
             {{
               section.settings.image
@@ -91,7 +91,7 @@
             {% if bloque.settings.product != blank %}
               <button
                 type="button"
-                class="shop-look__hotspot absolute flex size-9 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white/95 text-lg leading-none text-quinta-umber shadow-md transition-transform duration-200 hover:scale-110 focus-visible:scale-110 motion-reduce:transition-none"
+                class="shop-look__hotspot absolute flex size-9 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white/95 text-lg leading-none text-brand-ink shadow-md transition-transform duration-200 hover:scale-110 focus-visible:scale-110 motion-reduce:transition-none"
                 style="left: {{ bloque.settings.x }}%; top: {{ bloque.settings.y }}%"
                 aria-controls="shop-look-pieza-{{ bloque.id }}-{{ section.id }}"
                 aria-label="{{ 'shop_the_look.view_piece' | t: title: bloque.settings.product.title | escape }}"
@@ -104,10 +104,10 @@
 
           {% if piezas > 0 %}
             <div class="absolute inset-x-3 bottom-3 flex items-center justify-between gap-4 rounded-2xl bg-white/90 px-4 py-3 backdrop-blur-sm md:inset-x-5 md:bottom-5">
-              <p class="m-0 text-xs leading-5 font-medium tracking-[0.08em] text-quinta-umber uppercase md:text-[13px]">
+              <p class="m-0 text-xs leading-5 font-medium tracking-[0.08em] text-brand-ink uppercase md:text-[13px]">
                 {{ section.settings.look_title | escape }}
               </p>
-              <p class="m-0 shrink-0 font-mono text-sm font-medium whitespace-nowrap text-quinta-teal">
+              <p class="m-0 shrink-0 font-mono text-sm font-medium whitespace-nowrap text-brand-primary">
                 {{ total_centimos | money }}
               </p>
             </div>
@@ -116,9 +116,9 @@
 
         {% if section.settings.look_label != blank %}
           <div>
-            <p class="m-0 text-[11px] font-medium tracking-[0.16em] text-quinta-umber uppercase">{{ section.settings.look_label | escape }}</p>
+            <p class="m-0 text-[11px] font-medium tracking-[0.16em] text-brand-ink uppercase">{{ section.settings.look_label | escape }}</p>
             {% if section.settings.look_sublabel != blank %}
-              <p class="m-0 text-xs text-quinta-umber/60">{{ section.settings.look_sublabel | escape }}</p>
+              <p class="m-0 text-xs text-brand-ink/60">{{ section.settings.look_sublabel | escape }}</p>
             {% endif %}
           </div>
         {% endif %}
@@ -128,15 +128,15 @@
       <div class="overflow-hidden rounded-2xl bg-white">
         <div class="flex items-start justify-between gap-4 px-5 pt-6 pb-4 md:px-6">
           <div class="min-w-0">
-            <h3 class="m-0 font-display text-xl leading-7 font-medium text-quinta-umber md:text-2xl">
+            <h3 class="m-0 font-display text-xl leading-7 font-medium text-brand-ink md:text-2xl">
               {{ section.settings.panel_title | escape }}
             </h3>
             {% if section.settings.panel_subtitle != blank %}
-              <p class="m-0 mt-1 text-xs text-quinta-umber/60">{{ section.settings.panel_subtitle | escape }}</p>
+              <p class="m-0 mt-1 text-xs text-brand-ink/60">{{ section.settings.panel_subtitle | escape }}</p>
             {% endif %}
           </div>
           {% if section.settings.pack_label != blank %}
-            <span class="shrink-0 text-[11px] font-semibold tracking-[0.12em] text-quinta-teal uppercase">
+            <span class="shrink-0 text-[11px] font-semibold tracking-[0.12em] text-brand-primary uppercase">
               {{ section.settings.pack_label | escape }}
             </span>
           {% endif %}
@@ -151,14 +151,14 @@
               %}
               <li
                 id="shop-look-pieza-{{ bloque.id }}-{{ section.id }}"
-                class="shop-look__piece flex items-center gap-4 rounded-xl bg-quinta-canvas p-3 transition-shadow duration-300 md:p-4"
+                class="shop-look__piece flex items-center gap-4 rounded-xl bg-brand-canvas p-3 transition-shadow duration-300 md:p-4"
                 data-look-piece
                 data-variant-id="{{ variante.id }}"
                 data-price="{{ variante.price }}"
                 data-selected="{% if variante.available %}true{% else %}false{% endif %}"
                 {{ bloque.shopify_attributes }}
               >
-                <div class="size-16 shrink-0 overflow-hidden rounded-lg bg-quinta-sand md:size-20">
+                <div class="size-16 shrink-0 overflow-hidden rounded-lg bg-brand-surface md:size-20">
                   {% if producto.featured_image %}
                     {{
                       producto.featured_image
@@ -174,27 +174,27 @@
 
                 <div class="min-w-0 flex-1">
                   {% if bloque.settings.eyebrow != blank %}
-                    <p class="m-0 text-[10px] font-medium tracking-[0.14em] text-quinta-umber/50 uppercase">
+                    <p class="m-0 text-[10px] font-medium tracking-[0.14em] text-brand-ink/50 uppercase">
                       {{ bloque.settings.eyebrow | escape }}
                     </p>
                   {% endif %}
-                  <a href="{{ producto.url }}" class="m-0 block text-[15px] leading-5 text-quinta-umber no-underline hover:text-quinta-teal">
+                  <a href="{{ producto.url }}" class="m-0 block text-[15px] leading-5 text-brand-ink no-underline hover:text-brand-primary">
                     {{ producto.title | escape }}
                   </a>
-                  <p class="m-0 mt-1 font-mono text-sm text-quinta-umber">{{ variante.price | money }}</p>
+                  <p class="m-0 mt-1 font-mono text-sm text-brand-ink">{{ variante.price | money }}</p>
                 </div>
 
                 {% if variante.available %}
                   <button
                     type="button"
-                    class="shrink-0 rounded-full bg-quinta-umber/5 px-4 py-2 text-[11px] font-medium tracking-[0.12em] text-quinta-umber uppercase transition-colors hover:bg-quinta-umber hover:text-quinta-canvas aria-pressed:bg-quinta-umber aria-pressed:text-quinta-canvas"
+                    class="shrink-0 rounded-full bg-brand-ink/5 px-4 py-2 text-[11px] font-medium tracking-[0.12em] text-brand-ink uppercase transition-colors hover:bg-brand-ink hover:text-brand-canvas aria-pressed:bg-brand-ink aria-pressed:text-brand-canvas"
                     aria-pressed="true"
                     data-look-toggle
                   >
                     {{ 'shop_the_look.remove' | t }}
                   </button>
                 {% else %}
-                  <span class="shrink-0 text-[11px] font-medium tracking-[0.12em] text-quinta-umber/50 uppercase">
+                  <span class="shrink-0 text-[11px] font-medium tracking-[0.12em] text-brand-ink/50 uppercase">
                     {{ 'shop_the_look.sold_out' | t }}
                   </span>
                 {% endif %}
@@ -203,26 +203,26 @@
           {% endfor %}
         </ul>
 
-        <div class="flex flex-col gap-4 bg-quinta-canvas px-5 py-5 md:px-6">
+        <div class="flex flex-col gap-4 bg-brand-canvas px-5 py-5 md:px-6">
           <div class="flex items-baseline justify-between gap-4">
-            <p class="m-0 text-sm tracking-[0.04em] text-quinta-umber/70 uppercase">
+            <p class="m-0 text-sm tracking-[0.04em] text-brand-ink/70 uppercase">
               {{ 'shop_the_look.total' | t }}
             </p>
-            <p class="m-0 flex items-baseline gap-2 font-mono text-lg font-medium text-quinta-umber">
-              <s class="text-sm text-quinta-umber/50" data-look-total-before hidden></s>
+            <p class="m-0 flex items-baseline gap-2 font-mono text-lg font-medium text-brand-ink">
+              <s class="text-sm text-brand-ink/50" data-look-total-before hidden></s>
               <span data-look-total>{{ total_centimos | money }}</span>
             </p>
           </div>
 
           {% if section.settings.bundle_note != blank %}
-            <p class="m-0 rounded-full bg-quinta-teal/10 px-4 py-2 text-center text-[11px] font-medium tracking-[0.1em] text-quinta-teal uppercase">
+            <p class="m-0 rounded-full bg-brand-primary/10 px-4 py-2 text-center text-[11px] font-medium tracking-[0.1em] text-brand-primary uppercase">
               {{ section.settings.bundle_note | escape }}
             </p>
           {% endif %}
 
           <button
             type="button"
-            class="flex w-full items-center justify-center rounded-full bg-quinta-teal px-6 py-4 text-sm font-semibold tracking-[0.12em] text-white uppercase transition-colors hover:bg-quinta-teal-hover focus-visible:bg-quinta-teal-hover disabled:cursor-not-allowed disabled:opacity-50 motion-reduce:transition-none"
+            class="flex w-full items-center justify-center rounded-full bg-brand-primary px-6 py-4 text-sm font-semibold tracking-[0.12em] text-white uppercase transition-colors hover:bg-brand-primary-hover focus-visible:bg-brand-primary-hover disabled:cursor-not-allowed disabled:opacity-50 motion-reduce:transition-none"
             data-look-buy
             data-look-cta
             data-buy-label="{{ 'shop_the_look.buy_look' | t: total: '__TOTAL__' | escape }}"
@@ -230,12 +230,12 @@
             {{ 'shop_the_look.buy_look' | t: total: total_centimos | money | escape }}
           </button>
 
-          <p class="m-0 min-h-5 text-center text-xs text-quinta-umber/70" role="status" data-look-status></p>
+          <p class="m-0 min-h-5 text-center text-xs text-brand-ink/70" role="status" data-look-status></p>
 
           {% if section.settings.advisor_link != blank %}
             <a
               href="{{ section.settings.advisor_link }}"
-              class="m-0 text-center text-xs font-medium tracking-[0.1em] text-quinta-umber uppercase underline underline-offset-4 hover:text-quinta-teal"
+              class="m-0 text-center text-xs font-medium tracking-[0.1em] text-brand-ink uppercase underline underline-offset-4 hover:text-brand-primary"
             >
               {{ 'shop_the_look.advisor' | t }}
             </a>
@@ -246,25 +246,25 @@
   </div>
 
   {% comment %} Barra fija: aparece al salir de la vista el botón principal {% endcomment %}
-  <div class="shop-look__sticky hidden fixed inset-x-0 bottom-0 z-40 bg-(--color-background)/95 px-[var(--page-margin)] py-3 shadow-[0_-8px_24px_-12px_rgba(78,54,41,0.2)] backdrop-blur-md md:block" data-look-sticky inert>
+  <div class="shop-look__sticky hidden fixed inset-x-0 bottom-0 z-40 bg-(--color-background)/95 px-[var(--page-margin)] py-3 shadow-[0_-8px_24px_-12px_rgba(28,23,18,0.2)] backdrop-blur-md md:block" data-look-sticky inert>
     <div class="mx-auto flex max-w-[var(--page-width)] items-center justify-between gap-4">
       <div class="min-w-0">
-        <p class="m-0 truncate text-xs font-semibold tracking-[0.1em] text-quinta-umber uppercase">
+        <p class="m-0 truncate text-xs font-semibold tracking-[0.1em] text-brand-ink uppercase">
           {{ 'shop_the_look.selected_look' | t }}
         </p>
-        <p class="m-0 truncate text-[11px] text-quinta-umber/60">
+        <p class="m-0 truncate text-[11px] text-brand-ink/60">
           {{ 'shop_the_look.pieces_count' | t: count: piezas }} · {{ 'shop_the_look.shipping_included' | t }}
         </p>
       </div>
       <div class="flex shrink-0 items-center gap-4">
         {% if section.settings.advisor_link != blank %}
-          <a href="{{ section.settings.advisor_link }}" class="hidden text-xs font-medium tracking-[0.1em] text-quinta-umber uppercase hover:text-quinta-teal md:inline">
+          <a href="{{ section.settings.advisor_link }}" class="hidden text-xs font-medium tracking-[0.1em] text-brand-ink uppercase hover:text-brand-primary md:inline">
             {{ 'shop_the_look.advisor' | t }}
           </a>
         {% endif %}
         <button
           type="button"
-          class="rounded-full bg-quinta-teal px-5 py-3 text-xs font-semibold tracking-[0.12em] whitespace-nowrap text-white uppercase transition-colors hover:bg-quinta-teal-hover disabled:cursor-not-allowed disabled:opacity-50 md:px-6"
+          class="rounded-full bg-brand-primary px-5 py-3 text-xs font-semibold tracking-[0.12em] whitespace-nowrap text-white uppercase transition-colors hover:bg-brand-primary-hover disabled:cursor-not-allowed disabled:opacity-50 md:px-6"
           data-look-buy
           data-buy-label="{{ 'shop_the_look.buy_now' | t: total: '__TOTAL__' | escape }}"
         >
@@ -283,7 +283,7 @@
   }
 
   .shop-look__piece.is-active {
-    background-color: var(--color-quinta-sand);
+    background-color: var(--color-brand-surface);
   }
 
   .shop-look__piece[data-selected="false"] {

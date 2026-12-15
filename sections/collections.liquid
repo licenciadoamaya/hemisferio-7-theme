@@ -6,7 +6,7 @@
 {% endcomment %}
 
 <div class="py-10 md:py-14">
-  <h1 class="m-0 font-display text-[34px] leading-10 font-medium tracking-[-0.01em] text-quinta-umber md:text-[52px] md:leading-[60px]">
+  <h1 class="m-0 font-display text-[34px] leading-10 font-medium tracking-[-0.01em] text-brand-ink md:text-[52px] md:leading-[60px]">
     {{ 'collections.title' | t }}
   </h1>
 
@@ -14,8 +14,8 @@
     {% for collection in collections %}
       {% if collection.featured_image %}
         <li>
-          <a class="group flex flex-col gap-3 text-quinta-umber no-underline" href="{{ collection.url }}">
-            <div class="aspect-[4/5] overflow-hidden rounded-2xl bg-quinta-sand/40">
+          <a class="group flex flex-col gap-3 text-brand-ink no-underline" href="{{ collection.url }}">
+            <div class="aspect-[4/5] overflow-hidden rounded-2xl bg-brand-surface/40">
               {{
                 collection.featured_image
                 | image_url: width: 800, height: 1000, crop: 'center'
@@ -28,7 +28,7 @@
               }}
             </div>
 
-            <h2 class="m-0 font-display text-base leading-6 font-medium transition-colors duration-200 group-hover:text-quinta-teal md:text-lg">
+            <h2 class="m-0 font-display text-base leading-6 font-medium transition-colors duration-200 group-hover:text-brand-primary md:text-lg">
               {{ collection.title | escape }}
             </h2>
           </a>

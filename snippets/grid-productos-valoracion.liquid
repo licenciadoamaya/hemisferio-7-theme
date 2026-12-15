@@ -19,12 +19,12 @@
     assign ancho = nota | times: 20
   -%}
   <p
-    class="m-0 flex items-center gap-1.5 text-xs text-quinta-umber/70"
+    class="m-0 flex items-center gap-1.5 text-xs text-brand-ink/70"
     aria-label="{{ 'grid_productos.rating' | t: rating: nota | escape }}"
   >
     <span class="relative inline-block text-[11px] leading-none tracking-[1px]" aria-hidden="true">
-      <span class="text-quinta-umber/20">★★★★★</span>
-      <span class="absolute inset-y-0 left-0 overflow-hidden whitespace-nowrap text-quinta-gold" style="width: {{ ancho }}%">★★★★★</span>
+      <span class="text-brand-ink/20">★★★★★</span>
+      <span class="absolute inset-y-0 left-0 overflow-hidden whitespace-nowrap text-brand-accent" style="width: {{ ancho }}%">★★★★★</span>
     </span>
     <span aria-hidden="true">
       ({{ nota | round: 1 }}{% if opiniones != blank %} · {{ 'grid_productos.reviews' | t: count: opiniones }}{% endif %})

@@ -17,17 +17,17 @@
 >
   <dialog class="cart-drawer" scroll-lock aria-labelledby="cart-drawer-titulo">
     <div
-      class="flex h-full flex-col text-quinta-umber"
+      class="flex h-full flex-col text-brand-ink"
       data-cart-drawer-contenido
       data-bolsa-etiqueta="{{ 'encabezado.cart' | t: count: cart.item_count | escape }}"
     >
-      <header class="flex shrink-0 items-center justify-between gap-4 border-b border-quinta-sand px-5 py-4">
-        <h2 id="cart-drawer-titulo" class="m-0 font-display text-[22px] leading-7 font-medium text-quinta-umber">
+      <header class="flex shrink-0 items-center justify-between gap-4 border-b border-brand-surface px-5 py-4">
+        <h2 id="cart-drawer-titulo" class="m-0 font-display text-[22px] leading-7 font-medium text-brand-ink">
           {{ 'cart_drawer.title' | t: count: cart.item_count }}
         </h2>
         <button
           type="button"
-          class="grid size-9 cursor-pointer place-items-center rounded-full border-0 bg-transparent p-0 text-quinta-umber outline-hidden hover:bg-quinta-sand/60 focus-visible:shadow-[0_0_0_3px_rgba(0,159,158,0.35)]"
+          class="grid size-9 cursor-pointer place-items-center rounded-full border-0 bg-transparent p-0 text-brand-ink outline-hidden hover:bg-brand-surface/60 focus-visible:shadow-[0_0_0_3px_rgba(131,99,24,0.35)]"
           aria-label="{{ 'cart_drawer.close' | t }}"
           data-cart-drawer-close
         >
@@ -37,14 +37,14 @@
 
       {%- if cart.item_count == 0 -%}
         <div class="flex flex-1 flex-col items-center justify-center gap-4 px-6 text-center">
-          <span class="grid size-14 place-items-center rounded-full bg-quinta-sand/50 text-quinta-teal">
+          <span class="grid size-14 place-items-center rounded-full bg-brand-surface/50 text-brand-primary">
             {% render 'product-icon', name: 'bag', class: 'size-6' %}
           </span>
-          <p class="m-0 font-display text-[22px] leading-7 font-medium text-quinta-umber">{{ 'cart_page.empty.title' | t }}</p>
-          <p class="m-0 max-w-xs text-[14px] leading-6 text-quinta-umber/70">{{ 'cart_page.empty.text' | t }}</p>
+          <p class="m-0 font-display text-[22px] leading-7 font-medium text-brand-ink">{{ 'cart_page.empty.title' | t }}</p>
+          <p class="m-0 max-w-xs text-[14px] leading-6 text-brand-ink/70">{{ 'cart_page.empty.text' | t }}</p>
           <a
             href="{{ routes.all_products_collection_url }}"
-            class="flex h-12 items-center justify-center rounded-full bg-quinta-teal px-6 text-[13px] font-semibold tracking-[0.08em] text-white uppercase no-underline outline-hidden transition-colors hover:bg-quinta-teal-hover focus-visible:shadow-[0_0_0_3px_rgba(0,159,158,0.35)]"
+            class="flex h-12 items-center justify-center rounded-full bg-brand-primary px-6 text-[13px] font-semibold tracking-[0.08em] text-white uppercase no-underline outline-hidden transition-colors hover:bg-brand-primary-hover focus-visible:shadow-[0_0_0_3px_rgba(131,99,24,0.35)]"
           >
             {{ 'cart_page.empty.cta' | t }}
           </a>
@@ -61,11 +61,11 @@
           {%- endfor -%}
         </ul>
 
-        <footer class="flex shrink-0 flex-col gap-3 border-t border-quinta-sand px-5 pt-4 pb-5">
+        <footer class="flex shrink-0 flex-col gap-3 border-t border-brand-surface px-5 pt-4 pb-5">
           <p class="m-0 text-[12px] leading-4 text-red-700" role="alert" data-cart-drawer-error hidden></p>
 
           {%- for discount in cart.cart_level_discount_applications -%}
-            <div class="flex items-center justify-between gap-4 text-[13px] leading-5 text-quinta-teal">
+            <div class="flex items-center justify-between gap-4 text-[13px] leading-5 text-brand-primary">
               <span>{{ discount.title | escape }}</span>
               <span class="font-semibold">−{{ discount.total_allocated_amount | money }}</span>
             </div>
@@ -73,10 +73,10 @@
 
           <div class="flex items-end justify-between gap-4">
             <div class="flex flex-col">
-              <span class="text-[14px] leading-5 font-semibold text-quinta-umber">{{ 'cart_page.summary.total' | t }}</span>
-              <span class="text-[11px] leading-4 text-quinta-umber/50">{{ 'cart_page.summary.total_note' | t }}</span>
+              <span class="text-[14px] leading-5 font-semibold text-brand-ink">{{ 'cart_page.summary.total' | t }}</span>
+              <span class="text-[11px] leading-4 text-brand-ink/50">{{ 'cart_page.summary.total_note' | t }}</span>
             </div>
-            <span class="font-display text-[26px] leading-8 font-medium text-quinta-umber">{{ cart.total_price | money }}</span>
+            <span class="font-display text-[26px] leading-8 font-medium text-brand-ink">{{ cart.total_price | money }}</span>
           </div>
 
           {%- if whatsapp_number != blank -%}
@@ -85,7 +85,7 @@
               href="{{ whatsapp_url | strip }}"
               target="_blank"
               rel="noopener noreferrer"
-              class="flex h-14 w-full items-center justify-center gap-2 rounded-full bg-quinta-teal px-6 text-[13px] font-semibold tracking-[0.08em] text-white uppercase no-underline outline-hidden transition-colors hover:bg-quinta-teal-hover focus-visible:shadow-[0_0_0_3px_rgba(0,159,158,0.35)]"
+              class="flex h-14 w-full items-center justify-center gap-2 rounded-full bg-brand-primary px-6 text-[13px] font-semibold tracking-[0.08em] text-white uppercase no-underline outline-hidden transition-colors hover:bg-brand-primary-hover focus-visible:shadow-[0_0_0_3px_rgba(131,99,24,0.35)]"
             >
               {% render 'product-icon', name: 'whatsapp', class: 'size-4' %}
               {{- 'cart_page.summary.whatsapp' | t -}}
@@ -95,7 +95,7 @@
               <button
                 type="submit"
                 name="checkout"
-                class="flex h-14 w-full cursor-pointer items-center justify-center gap-2 rounded-full border-0 bg-quinta-teal px-6 text-[13px] font-semibold tracking-[0.08em] text-white uppercase outline-hidden transition-colors hover:bg-quinta-teal-hover focus-visible:shadow-[0_0_0_3px_rgba(0,159,158,0.35)]"
+                class="flex h-14 w-full cursor-pointer items-center justify-center gap-2 rounded-full border-0 bg-brand-primary px-6 text-[13px] font-semibold tracking-[0.08em] text-white uppercase outline-hidden transition-colors hover:bg-brand-primary-hover focus-visible:shadow-[0_0_0_3px_rgba(131,99,24,0.35)]"
               >
                 {% render 'product-icon', name: 'lock', class: 'size-4' %}
                 {{ 'cart_page.summary.checkout' | t }}
@@ -105,7 +105,7 @@
 
           <a
             href="{{ routes.cart_url }}"
-            class="self-center text-[12px] leading-4 text-quinta-umber/70 underline underline-offset-4 hover:text-quinta-teal"
+            class="self-center text-[12px] leading-4 text-brand-ink/70 underline underline-offset-4 hover:text-brand-primary"
           >
             {{ 'cart_drawer.view_cart' | t }}
           </a>
@@ -127,8 +127,8 @@
     margin: 0;
     padding: 0;
     border: 0;
-    background-color: var(--color-quinta-canvas);
-    box-shadow: -8px 0 32px -12px rgba(78, 54, 41, 0.25);
+    background-color: var(--color-brand-canvas);
+    box-shadow: -8px 0 32px -12px rgba(28,23,18, 0.25);
     transform: translateX(100%);
     transition:
       transform 300ms ease,
@@ -141,7 +141,7 @@
   }
 
   .cart-drawer::backdrop {
-    background-color: rgba(78, 54, 41, 0);
+    background-color: rgba(28,23,18, 0);
     transition:
       background-color 300ms ease,
       overlay 300ms allow-discrete,
@@ -149,7 +149,7 @@
   }
 
   .cart-drawer[open]::backdrop {
-    background-color: rgba(78, 54, 41, 0.45);
+    background-color: rgba(28,23,18, 0.45);
   }
 
   @starting-style {
@@ -158,7 +158,7 @@
     }
 
     .cart-drawer[open]::backdrop {
-      background-color: rgba(78, 54, 41, 0);
+      background-color: rgba(28,23,18, 0);
     }
   }
 

@@ -22,7 +22,7 @@
   <fieldset class="m-0 flex min-w-0 flex-col gap-2 border-0 p-0" data-grid-tallas>
     <legend class="sr-only">{{ 'grid_productos.size' | t }}</legend>
     {%- if label != blank -%}
-      <span class="text-[10px] font-medium tracking-[0.12em] text-quinta-umber/70 uppercase" aria-hidden="true">{{ label | escape }}</span>
+      <span class="text-[10px] font-medium tracking-[0.12em] text-brand-ink/70 uppercase" aria-hidden="true">{{ label | escape }}</span>
     {%- endif -%}
 
     <div class="flex gap-1.5">
@@ -85,7 +85,7 @@
             {% if talla == variante_inicial.options[indice_talla] %}checked{% endif %}
             {% unless disponible %}disabled{% endunless %}
           >
-          <span class="flex h-8 items-center justify-center rounded-full border border-quinta-umber/20 bg-white text-xs font-medium text-quinta-umber/80 transition-colors duration-200 hover:border-quinta-teal hover:text-quinta-umber peer-checked:border-quinta-teal peer-checked:bg-quinta-teal/10 peer-checked:text-quinta-umber peer-focus-visible:ring-2 peer-focus-visible:ring-quinta-teal peer-disabled:cursor-not-allowed peer-disabled:text-quinta-umber/40 peer-disabled:line-through motion-reduce:transition-none">
+          <span class="flex h-8 items-center justify-center rounded-full border border-brand-ink/20 bg-white text-xs font-medium text-brand-ink/80 transition-colors duration-200 hover:border-brand-primary hover:text-brand-ink peer-checked:border-brand-primary peer-checked:bg-brand-primary/10 peer-checked:text-brand-ink peer-focus-visible:ring-2 peer-focus-visible:ring-brand-primary peer-disabled:cursor-not-allowed peer-disabled:text-brand-ink/40 peer-disabled:line-through motion-reduce:transition-none">
             {{- talla | escape -}}
           </span>
         </label>

@@ -27,13 +27,13 @@
 {%- if insignia != blank or porcentaje > 0 or product.available == false -%}
   <div class="pointer-events-none absolute top-3 left-3 z-10 flex max-w-[calc(100%-4.5rem)] flex-col items-start gap-1.5">
     {%- if insignia != blank -%}
-      <span class="rounded-full bg-quinta-gold px-3 py-1 text-[10px] font-semibold tracking-[0.1em] whitespace-nowrap text-white uppercase">{{ insignia | escape }}</span>
+      <span class="rounded-full bg-brand-accent px-3 py-1 text-[10px] font-semibold tracking-[0.1em] whitespace-nowrap text-brand-ink uppercase">{{ insignia | escape }}</span>
     {%- endif -%}
     {%- if porcentaje > 0 -%}
       <span class="rounded-full bg-rose-700 px-3 py-1 text-[10px] font-semibold tracking-[0.1em] whitespace-nowrap text-white uppercase">{{ 'grid_productos.discount' | t: percent: porcentaje }}</span>
     {%- endif -%}
     {%- if product.available == false -%}
-      <span class="rounded-full bg-white/90 px-3 py-1 text-[10px] font-semibold tracking-[0.1em] whitespace-nowrap text-quinta-umber uppercase">{{ 'grid_productos.sold_out' | t }}</span>
+      <span class="rounded-full bg-white/90 px-3 py-1 text-[10px] font-semibold tracking-[0.1em] whitespace-nowrap text-brand-ink uppercase">{{ 'grid_productos.sold_out' | t }}</span>
     {%- endif -%}
   </div>
 {%- endif -%}

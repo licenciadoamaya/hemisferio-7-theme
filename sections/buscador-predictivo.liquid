@@ -22,10 +22,10 @@
 
     {%- if total == 0 -%}
       <div class="py-10 text-center md:py-16">
-        <p class="m-0 font-display text-2xl text-quinta-umber md:text-[28px]">
+        <p class="m-0 font-display text-2xl text-brand-ink md:text-[28px]">
           {{ 'encabezado.search.no_results' | t: terms: terminos }}
         </p>
-        <p class="m-0 mt-3 text-[15px] text-quinta-umber/70">{{ 'encabezado.search.no_results_hint' | t }}</p>
+        <p class="m-0 mt-3 text-[15px] text-brand-ink/70">{{ 'encabezado.search.no_results_hint' | t }}</p>
       </div>
     {%- else -%}
       <div class="grid gap-10 lg:grid-cols-12 lg:gap-12">
@@ -33,14 +33,14 @@
           <aside class="flex flex-col gap-8 lg:col-span-3">
             {%- if consultas.size > 0 -%}
               <section>
-                <h2 class="m-0 mb-3 text-[11px] font-semibold uppercase tracking-[0.1em] text-quinta-gold">
+                <h2 class="m-0 mb-3 text-[11px] font-semibold uppercase tracking-[0.1em] text-brand-primary">
                   {{ 'encabezado.search.queries_title' | t }}
                 </h2>
                 <ul class="m-0 flex list-none flex-col p-0">
                   {%- for consulta in consultas -%}
                     <li>
                       <a
-                        class="buscador-enlace block border-b border-quinta-umber/10 py-3 text-[15px] text-quinta-umber! no-underline hover:text-quinta-teal! [&_mark]:bg-transparent [&_mark]:font-semibold [&_mark]:text-inherit"
+                        class="buscador-enlace block border-b border-brand-ink/10 py-3 text-[15px] text-brand-ink! no-underline hover:text-brand-primary! [&_mark]:bg-transparent [&_mark]:font-semibold [&_mark]:text-inherit"
                         href="{{ consulta.url }}"
                         data-termino="{{ consulta.text | escape }}"
                       >
@@ -54,14 +54,14 @@
 
             {%- if colecciones.size > 0 -%}
               <section>
-                <h2 class="m-0 mb-3 text-[11px] font-semibold uppercase tracking-[0.1em] text-quinta-gold">
+                <h2 class="m-0 mb-3 text-[11px] font-semibold uppercase tracking-[0.1em] text-brand-primary">
                   {{ 'encabezado.search.collections_title' | t }}
                 </h2>
                 <ul class="m-0 flex list-none flex-wrap gap-2 p-0">
                   {%- for coleccion in colecciones -%}
                     <li>
                       <a
-                        class="inline-block rounded-lg bg-quinta-sand px-4 py-2 text-sm text-quinta-umber no-underline hover:bg-quinta-teal hover:text-white"
+                        class="inline-block rounded-lg bg-brand-surface px-4 py-2 text-sm text-brand-ink no-underline hover:bg-brand-primary hover:text-white"
                         href="{{ coleccion.url }}"
                       >
                         {{ coleccion.title | escape }}
@@ -83,14 +83,14 @@
 
           <section class="{{ clase_productos }}">
             <div class="mb-5 flex flex-wrap items-center justify-between gap-3">
-              <h2 class="m-0 text-[11px] font-semibold uppercase tracking-[0.1em] text-quinta-gold">
+              <h2 class="m-0 text-[11px] font-semibold uppercase tracking-[0.1em] text-brand-primary">
                 {{ 'encabezado.search.products_title' | t }}
               </h2>
 
-              <label class="flex items-center gap-2 text-xs text-quinta-umber/70">
+              <label class="flex items-center gap-2 text-xs text-brand-ink/70">
                 <span>{{ 'encabezado.search.sort_label' | t }}</span>
                 <select
-                  class="h-9 cursor-pointer rounded-lg border border-quinta-umber/20 bg-quinta-canvas px-3 text-[13px] text-quinta-umber focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-quinta-teal"
+                  class="h-9 cursor-pointer rounded-lg border border-brand-ink/20 bg-brand-canvas px-3 text-[13px] text-brand-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary"
                   data-orden
                 >
                   <option value="relevancia">{{ 'encabezado.search.sort_relevance' | t }}</option>
@@ -124,9 +124,9 @@
         {%- endif -%}
       </div>
 
-      <div class="mt-10 border-t border-quinta-umber/10 pt-6 text-center md:mt-12">
+      <div class="mt-10 border-t border-brand-ink/10 pt-6 text-center md:mt-12">
         <a
-          class="inline-flex h-12 items-center justify-center rounded-lg bg-quinta-teal px-6 text-sm font-semibold text-white! no-underline hover:bg-quinta-teal-hover"
+          class="inline-flex h-12 items-center justify-center rounded-lg bg-brand-primary px-6 text-sm font-semibold text-white! no-underline hover:bg-brand-primary-hover"
           href="{{ routes.search_url }}?q={{ terminos | url_encode }}"
           data-termino="{{ terminos | escape }}"
         >

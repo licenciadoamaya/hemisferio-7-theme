@@ -9,7 +9,7 @@
 {% enddoc %}
 
 <dialog
-  class="m-auto w-[min(100%,26rem)] max-w-[calc(100vw-2rem)] rounded-2xl border-0 bg-quinta-canvas p-0 text-quinta-umber shadow-[0_24px_60px_-20px_rgba(78,54,41,0.35)] outline-hidden backdrop:bg-quinta-umber/50"
+  class="m-auto w-[min(100%,26rem)] max-w-[calc(100vw-2rem)] rounded-2xl border-0 bg-brand-canvas p-0 text-brand-ink shadow-[0_24px_60px_-20px_rgba(28,23,18,0.35)] outline-hidden backdrop:bg-brand-ink/50"
   aria-labelledby="confirmacion-envio-titulo"
   data-confirmacion-envio
   data-form-ids="product-aviso-form"
@@ -17,7 +17,7 @@
   <div class="relative flex flex-col items-center gap-5 p-6 pt-8 text-center md:p-8">
     <button
       type="button"
-      class="absolute top-3 right-3 flex size-9 cursor-pointer items-center justify-center rounded-full border-0 bg-transparent text-quinta-umber/60 transition-colors hover:bg-quinta-sand hover:text-quinta-umber"
+      class="absolute top-3 right-3 flex size-9 cursor-pointer items-center justify-center rounded-full border-0 bg-transparent text-brand-ink/60 transition-colors hover:bg-brand-surface hover:text-brand-ink"
       data-confirmacion-cerrar
       aria-label="{{ 'confirmacion_envio.close' | t }}"
     >
@@ -41,14 +41,14 @@
       >
         {{ 'confirmacion_envio.title' | t }}
       </h2>
-      <p class="m-0 text-sm leading-6 text-quinta-umber/70">
+      <p class="m-0 text-sm leading-6 text-brand-ink/70">
         {{ 'confirmacion_envio.text' | t }}
       </p>
     </div>
 
     <button
       type="button"
-      class="inline-flex h-11 w-full cursor-pointer items-center justify-center rounded-full border-0 bg-quinta-umber px-5 font-[inherit] text-[12px] font-semibold tracking-[0.1em] text-quinta-canvas uppercase transition-colors hover:bg-quinta-teal"
+      class="inline-flex h-11 w-full cursor-pointer items-center justify-center rounded-full border-0 bg-brand-ink px-5 font-[inherit] text-[12px] font-semibold tracking-[0.1em] text-brand-canvas uppercase transition-colors hover:bg-brand-primary"
       data-confirmacion-cerrar
       autofocus
     >

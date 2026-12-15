@@ -23,7 +23,7 @@
         {{ bloque.shopify_attributes }}
       >
         <div class="w-full shrink-0 md:w-[min(40%,26rem)]">
-          <div class="relative aspect-[3/4] overflow-hidden rounded-2xl bg-quinta-sand">
+          <div class="relative aspect-[3/4] overflow-hidden rounded-2xl bg-brand-surface">
             {% if bloque.settings.image != blank %}
               {{
                 bloque.settings.image
@@ -42,13 +42,13 @@
 
         <div class="flex min-w-0 flex-1 flex-col gap-3 text-left md:gap-4 {% if imagen_derecha %}md:items-end md:text-right{% endif %}">
           {% if bloque.settings.heading != blank %}
-            <h2 class="m-0 font-display text-[28px] leading-9 font-medium tracking-[-0.01em] text-quinta-umber md:text-[40px] md:leading-12">
+            <h2 class="m-0 font-display text-[28px] leading-9 font-medium tracking-[-0.01em] text-brand-ink md:text-[40px] md:leading-12">
               {{ bloque.settings.heading | escape }}
             </h2>
           {% endif %}
 
           {% if bloque.settings.text != blank %}
-            <p class="m-0 max-w-lg text-sm leading-6 text-quinta-umber/60 md:text-[15px]">
+            <p class="m-0 max-w-lg text-sm leading-6 text-brand-ink/60 md:text-[15px]">
               {{ bloque.settings.text | escape }}
             </p>
           {% endif %}
@@ -56,7 +56,7 @@
           {% if bloque.settings.cta_label != blank and bloque.settings.cta_link != blank %}
             <a
               href="{{ bloque.settings.cta_link }}"
-              class="mt-2 inline-flex h-11 w-full items-center justify-center rounded-full border border-quinta-teal bg-quinta-teal px-6 text-[12px] font-semibold tracking-[0.1em] whitespace-nowrap text-white uppercase no-underline transition-colors duration-200 hover:border-quinta-teal-hover hover:bg-quinta-teal-hover focus-visible:ring-2 focus-visible:ring-quinta-umber motion-reduce:transition-none md:w-fit"
+              class="mt-2 inline-flex h-11 w-full items-center justify-center rounded-full border border-brand-primary bg-brand-primary px-6 text-[12px] font-semibold tracking-[0.1em] whitespace-nowrap text-white uppercase no-underline transition-colors duration-200 hover:border-brand-primary-hover hover:bg-brand-primary-hover focus-visible:ring-2 focus-visible:ring-brand-ink motion-reduce:transition-none md:w-fit"
             >
               {{ bloque.settings.cta_label | escape }}
             </a>

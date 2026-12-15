@@ -5,15 +5,15 @@
   {% render 'cart-vacio' %}
 {% enddoc %}
 
-<div class="flex flex-col items-center gap-4 rounded-2xl bg-quinta-sand/35 px-6 py-16 text-center">
-  <span class="grid size-14 place-items-center rounded-full bg-white text-quinta-teal">
+<div class="flex flex-col items-center gap-4 rounded-2xl bg-brand-surface/35 px-6 py-16 text-center">
+  <span class="grid size-14 place-items-center rounded-full bg-white text-brand-primary">
     {% render 'product-icon', name: 'bag', class: 'size-6' %}
   </span>
-  <h2 class="m-0 font-display text-[28px] leading-9 font-medium text-quinta-umber">{{ 'cart_page.empty.title' | t }}</h2>
-  <p class="m-0 max-w-md text-[14px] leading-6 text-quinta-umber/70">{{ 'cart_page.empty.text' | t }}</p>
+  <h2 class="m-0 font-display text-[28px] leading-9 font-medium text-brand-ink">{{ 'cart_page.empty.title' | t }}</h2>
+  <p class="m-0 max-w-md text-[14px] leading-6 text-brand-ink/70">{{ 'cart_page.empty.text' | t }}</p>
   <a
     href="{{ routes.all_products_collection_url }}"
-    class="flex h-12 items-center justify-center rounded-lg bg-quinta-teal px-6 text-[13px] font-semibold tracking-[0.08em] text-white uppercase no-underline outline-hidden transition-colors hover:bg-quinta-teal-hover focus-visible:shadow-[0_0_0_3px_rgba(0,159,158,0.35)]"
+    class="flex h-12 items-center justify-center rounded-lg bg-brand-primary px-6 text-[13px] font-semibold tracking-[0.08em] text-white uppercase no-underline outline-hidden transition-colors hover:bg-brand-primary-hover focus-visible:shadow-[0_0_0_3px_rgba(131,99,24,0.35)]"
   >
     {{ 'cart_page.empty.cta' | t }}
   </a>

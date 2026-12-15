@@ -1,0 +1,7 @@
+node_modules/*
+tailwind/*
+package.json
+package-lock.json
+DESIGN.md
+AGENTS.md
+README.md

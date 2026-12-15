@@ -1,0 +1,32 @@
+/*
+ * Fuente de assets/tailwind.css (Tailwind CSS v4).
+ * Compilar: npm run build:css   ·   Modo watch: npm run dev:css
+ * Sin preflight: el reset base vive en assets/critical.css.
+ */
+@layer theme, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+
+@source "../layout";
+@source "../sections";
+@source "../snippets";
+@source "../blocks";
+@source "../templates";
+
+/*
+ * Paleta Hemisferio 7 — "Oro y espresso".
+ * Estos valores son el respaldo; en la tienda los sobreescribe
+ * snippets/css-variables.liquid con los ajustes del tema (Colores de marca).
+ */
+@theme {
+  --color-brand-primary: #836318;       /* Oro antiguo: botones, enlaces, eyebrows */
+  --color-brand-primary-hover: #684e12; /* Oro antiguo oscuro: hover */
+  --color-brand-accent: #c9a24a;        /* Oro champagne: estrellas, insignias, detalles sobre oscuro */
+  --color-brand-ink: #1c1712;           /* Espresso: texto principal y fondos oscuros */
+  --color-brand-muted: #655b4c;         /* Texto secundario */
+  --color-brand-surface: #f2e9d8;       /* Champagne: tarjetas y superficies */
+  --color-brand-cream: #f6efe1;         /* Crema: footer y campos */
+  --color-brand-line: #e4d8c0;          /* Bordes y divisores */
+  --color-brand-canvas: #fbf8f2;        /* Marfil: fondo */
+  --font-display: "Playfair Display", Georgia, serif;
+}

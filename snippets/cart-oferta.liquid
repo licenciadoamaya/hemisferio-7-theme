@@ -14,7 +14,7 @@
   assign offer_badge = badge | default: 'cart_page.offer_badge' | t
 -%}
 
-<article class="flex flex-col gap-5 rounded-xl bg-quinta-sand/35 p-5 sm:flex-row sm:items-center sm:justify-between">
+<article class="flex flex-col gap-5 rounded-xl bg-brand-surface/35 p-5 sm:flex-row sm:items-center sm:justify-between">
   <div class="flex min-w-0 items-center gap-4">
     <a href="{{ product.url }}" class="block aspect-[3/4] w-16 shrink-0 overflow-hidden rounded-lg bg-white" tabindex="-1" aria-hidden="true">
       {%- if product.featured_image -%}
@@ -23,19 +23,19 @@
     </a>
 
     <div class="flex min-w-0 flex-col items-start gap-1">
-      <span class="rounded-full bg-quinta-teal/10 px-2.5 py-0.5 text-[10px] leading-3.5 font-semibold tracking-[0.1em] text-quinta-teal uppercase">
+      <span class="rounded-full bg-brand-primary/10 px-2.5 py-0.5 text-[10px] leading-3.5 font-semibold tracking-[0.1em] text-brand-primary uppercase">
         {{- offer_badge | escape -}}
       </span>
-      <a href="{{ product.url }}" class="text-[15px] leading-6 font-medium text-quinta-umber no-underline hover:text-quinta-teal">
+      <a href="{{ product.url }}" class="text-[15px] leading-6 font-medium text-brand-ink no-underline hover:text-brand-primary">
         {{- product.title | escape -}}
       </a>
       {%- if description != blank -%}
-        <p class="m-0 text-[12px] leading-4 text-quinta-umber/60">{{ description | escape }}</p>
+        <p class="m-0 text-[12px] leading-4 text-brand-ink/60">{{ description | escape }}</p>
       {%- endif -%}
-      <p class="m-0 flex items-baseline gap-2 text-[15px] leading-6 font-semibold text-quinta-teal">
+      <p class="m-0 flex items-baseline gap-2 text-[15px] leading-6 font-semibold text-brand-primary">
         {{ offer_variant.price | money }}
         {%- if offer_variant.compare_at_price > offer_variant.price -%}
-          <s class="text-[12px] font-normal text-quinta-umber/50">{{ offer_variant.compare_at_price | money }}</s>
+          <s class="text-[12px] font-normal text-brand-ink/50">{{ offer_variant.compare_at_price | money }}</s>
         {%- endif -%}
       </p>
     </div>
@@ -43,7 +43,7 @@
 
   <button
     type="button"
-    class="flex h-10 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-lg border-0 bg-quinta-teal px-5 text-[13px] font-semibold text-white outline-hidden transition-colors hover:bg-quinta-teal-hover focus-visible:shadow-[0_0_0_3px_rgba(0,159,158,0.35)] disabled:cursor-not-allowed disabled:opacity-50"
+    class="flex h-10 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-lg border-0 bg-brand-primary px-5 text-[13px] font-semibold text-white outline-hidden transition-colors hover:bg-brand-primary-hover focus-visible:shadow-[0_0_0_3px_rgba(131,99,24,0.35)] disabled:cursor-not-allowed disabled:opacity-50"
     data-add-variant="{{ offer_variant.id }}"
     {% unless offer_variant.available %}disabled{% endunless %}
   >

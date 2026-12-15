@@ -19,20 +19,20 @@
   assign nota = 'product_page.notify.note' | t: product: nombre_prenda
 -%}
 
-{%- form 'customer', id: 'product-aviso-form', class: 'flex flex-col gap-3 rounded-xl bg-quinta-sand/50 p-4', data-aviso-form: '' -%}
+{%- form 'customer', id: 'product-aviso-form', class: 'flex flex-col gap-3 rounded-xl bg-brand-surface/50 p-4', data-aviso-form: '' -%}
   <input type="hidden" name="contact[tags]" value="aviso-disponibilidad, aviso-{{ product.handle }}">
   <input type="hidden" name="contact[note]" value="{{ nota | escape }}">
 
   <div class="flex flex-col gap-1">
-    <p class="m-0 text-[13px] leading-5 font-semibold text-quinta-umber">{{ 'product_page.notify.title' | t }}</p>
-    <p class="m-0 text-[12px] leading-5 text-quinta-umber/70">{{ 'product_page.notify.text' | t }}</p>
+    <p class="m-0 text-[13px] leading-5 font-semibold text-brand-ink">{{ 'product_page.notify.title' | t }}</p>
+    <p class="m-0 text-[12px] leading-5 text-brand-ink/70">{{ 'product_page.notify.text' | t }}</p>
   </div>
 
   <div class="flex flex-col gap-2 sm:flex-row">
     <label for="product-aviso-email" class="sr-only">{{ 'product_page.notify.email_label' | t }}</label>
     <input
       id="product-aviso-email"
-      class="h-11 w-full min-w-0 rounded-lg! border border-quinta-umber/20 bg-white px-4 text-[14px]! text-quinta-umber sm:flex-1 outline-none placeholder:text-quinta-umber/50 focus:border-quinta-umber"
+      class="h-11 w-full min-w-0 rounded-lg! border border-brand-ink/20 bg-white px-4 text-[14px]! text-brand-ink sm:flex-1 outline-none placeholder:text-brand-ink/50 focus:border-brand-ink"
       type="email"
       name="contact[email]"
       value="{{ customer.email | escape }}"
@@ -42,7 +42,7 @@
     >
     <button
       type="submit"
-      class="h-11 shrink-0 cursor-pointer rounded-lg border-0 bg-quinta-umber px-5 [font-family:inherit] text-[12px] font-semibold tracking-[0.08em] text-white uppercase outline-hidden transition-opacity hover:opacity-90 focus-visible:shadow-[0_0_0_3px_rgba(78,54,41,0.2)] disabled:cursor-not-allowed disabled:opacity-50"
+      class="h-11 shrink-0 cursor-pointer rounded-lg border-0 bg-brand-ink px-5 [font-family:inherit] text-[12px] font-semibold tracking-[0.08em] text-white uppercase outline-hidden transition-opacity hover:opacity-90 focus-visible:shadow-[0_0_0_3px_rgba(28,23,18,0.2)] disabled:cursor-not-allowed disabled:opacity-50"
     >
       {{ 'product_page.notify.submit' | t }}
     </button>

@@ -38,7 +38,7 @@
       <span class="absolute bottom-0 left-0 h-[1.5px] w-full origin-center rounded-full bg-current transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none group-aria-expanded/burger:-translate-y-[5.25px] group-aria-expanded/burger:-rotate-45"></span>
     </span>
   {% endcapture %}
-  {% assign burger_class = 'group/burger inline-flex h-10 w-10 shrink-0 items-center justify-center border-0 bg-transparent p-0 text-[#4e3629] shadow-none transition-colors duration-200 hover:text-[#009f9e] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#009f9e] aria-expanded:text-[#009f9e]' %}
+  {% assign burger_class = 'group/burger inline-flex h-10 w-10 shrink-0 items-center justify-center border-0 bg-transparent p-0 text-brand-ink shadow-none transition-colors duration-200 hover:text-brand-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary aria-expanded:text-brand-primary' %}
 
   {% if parte == 'toggle' or parte == 'all' %}
     <button class="{{ burger_class }} md:hidden" {{ burger_attrs }}>
@@ -79,7 +79,7 @@
               {% for link in menu.links %}
                 <li class="group/nav static flex shrink-0 items-stretch">
                   <a
-                    class="relative inline-flex items-center gap-1 whitespace-nowrap py-4 text-[13px] uppercase tracking-[0.12em] text-[#4e3629] no-underline transition-colors duration-200 hover:text-[#009f9e] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#009f9e] aria-[current=page]:text-[#009f9e] after:absolute after:inset-x-0 after:bottom-3 after:h-px after:origin-left after:scale-x-0 after:bg-current after:transition-transform after:duration-300 hover:after:scale-x-100 aria-[current=page]:after:scale-x-100 group-hover/nav:after:scale-x-100 group-focus-within/nav:after:scale-x-100 motion-reduce:after:transition-none"
+                    class="relative inline-flex items-center gap-1 whitespace-nowrap py-4 text-[13px] uppercase tracking-[0.12em] text-brand-ink no-underline transition-colors duration-200 hover:text-brand-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-primary aria-[current=page]:text-brand-primary after:absolute after:inset-x-0 after:bottom-3 after:h-px after:origin-left after:scale-x-0 after:bg-current after:transition-transform after:duration-300 hover:after:scale-x-100 aria-[current=page]:after:scale-x-100 group-hover/nav:after:scale-x-100 group-focus-within/nav:after:scale-x-100 motion-reduce:after:transition-none"
                     href="{{ link.url }}"
                     {% if link.current %}
                       aria-current="page"
@@ -122,7 +122,7 @@
       </div>
 
       <div
-        class="pointer-events-none fixed inset-0 z-40 bg-[#4e3629]/25 opacity-0 transition-opacity duration-300 motion-reduce:transition-none"
+        class="pointer-events-none fixed inset-0 z-40 bg-brand-ink/25 opacity-0 transition-opacity duration-300 motion-reduce:transition-none"
         data-menu-overlay
         hidden
         aria-hidden="true"
@@ -139,12 +139,12 @@
         hidden
       >
         <div class="flex items-center justify-between gap-3 px-4 py-3">
-          <p class="m-0 text-xs font-semibold uppercase tracking-[0.1em] text-[#c2a23e]">
+          <p class="m-0 text-xs font-semibold uppercase tracking-[0.1em] text-brand-primary">
             {{ 'encabezado.menu.label' | t }}
           </p>
           <button
             type="button"
-            class="inline-flex h-10 w-10 items-center justify-center border-0 bg-transparent p-0 text-[#4e3629] shadow-none transition-colors duration-200 hover:text-[#009f9e] focus-visible:outline-none"
+            class="inline-flex h-10 w-10 items-center justify-center border-0 bg-transparent p-0 text-brand-ink shadow-none transition-colors duration-200 hover:text-brand-primary focus-visible:outline-none"
             data-menu-close
             aria-label="{{ 'encabezado.menu.close' | t }}"
           >
@@ -175,7 +175,7 @@
                 <div class="flex items-center gap-1 px-3">
                   <button
                     type="button"
-                    class="flex min-w-0 flex-1 items-center gap-1 border-0 bg-transparent p-0 text-left [font-family:inherit] text-[#4e3629] shadow-none transition-colors duration-200 hover:text-[#009f9e] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#009f9e]"
+                    class="flex min-w-0 flex-1 items-center gap-1 border-0 bg-transparent p-0 text-left [font-family:inherit] text-brand-ink shadow-none transition-colors duration-200 hover:text-brand-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary"
                     data-submenu-toggle
                     data-label-expand="{{ 'encabezado.menu.expand' | t: title: extra_menu_label | escape }}"
                     data-label-collapse="{{ 'encabezado.menu.collapse' | t: title: extra_menu_label | escape }}"
@@ -219,9 +219,9 @@
 
         {% if whatsapp_number != blank %}
           {% capture whatsapp_text %}{{ 'encabezado.whatsapp_message' | t }}{% endcapture %}
-          <div class="shrink-0 border-t border-[#e3d9cc] px-4 py-3">
+          <div class="shrink-0 border-t border-brand-line px-4 py-3">
             <a
-              class="flex h-12 w-full items-center justify-center gap-2 rounded-lg bg-quinta-umber px-6 text-[13px] font-semibold tracking-[0.04em] text-white no-underline outline-hidden transition-opacity hover:opacity-90 focus-visible:shadow-[0_0_0_3px_rgba(78,54,41,0.35)]"
+              class="flex h-12 w-full items-center justify-center gap-2 rounded-lg bg-brand-ink px-6 text-[13px] font-semibold tracking-[0.04em] text-white no-underline outline-hidden transition-opacity hover:opacity-90 focus-visible:shadow-[0_0_0_3px_rgba(28,23,18,0.35)]"
               href="https://wa.me/{{ whatsapp_number | strip }}?text={{ whatsapp_text | url_encode }}"
               target="_blank"
               rel="noopener noreferrer"

@@ -31,12 +31,12 @@
 <section class="container flex justify-center py-12 md:py-16" aria-labelledby="busqueda-titulo-{{ section.id }}">
   <div class="flex w-full flex-col gap-8">
     <header class="flex flex-col items-start gap-3">
-      <p class="m-0 text-[11px] font-semibold tracking-[0.14em] text-quinta-teal uppercase">
+      <p class="m-0 text-[11px] font-semibold tracking-[0.14em] text-brand-primary uppercase">
         {{ 'search.title' | t }}
       </p>
       <h1
         id="busqueda-titulo-{{ section.id }}"
-        class="m-0 font-display text-[28px] leading-9 font-medium tracking-[-0.01em] text-quinta-umber md:text-[40px] md:leading-12"
+        class="m-0 font-display text-[28px] leading-9 font-medium tracking-[-0.01em] text-brand-ink md:text-[40px] md:leading-12"
       >
         {% if search.performed %}
           {{ 'search.results_heading' | t: terms: terminos }}
@@ -45,11 +45,11 @@
         {% endif %}
       </h1>
       {% if search.performed %}
-        <p class="m-0 text-[15px] leading-6 text-quinta-umber/70">
+        <p class="m-0 text-[15px] leading-6 text-brand-ink/70">
           {{ 'search.results_count' | t: count: search.results_count }}
         </p>
       {% else %}
-        <p class="m-0 text-[15px] leading-6 text-quinta-umber/70">{{ 'search.empty_hint' | t }}</p>
+        <p class="m-0 text-[15px] leading-6 text-brand-ink/70">{{ 'search.empty_hint' | t }}</p>
       {% endif %}
     </header>
 
@@ -67,10 +67,10 @@
                 %}
               {% else %}
                 {%- assign imagen = resultado.featured_image | default: resultado.image -%}
-                <article class="flex h-full w-full flex-col gap-3 rounded-3xl border border-quinta-umber/10 bg-white p-3">
+                <article class="flex h-full w-full flex-col gap-3 rounded-3xl border border-brand-ink/10 bg-white p-3">
                   <a
                     href="{{ resultado.url }}"
-                    class="relative block aspect-[3/4] overflow-hidden rounded-2xl bg-quinta-sand/60"
+                    class="relative block aspect-[3/4] overflow-hidden rounded-2xl bg-brand-surface/60"
                     aria-label="{{ resultado.title | escape }}"
                     tabindex="-1"
                   >
@@ -87,15 +87,15 @@
                     {%- endif -%}
                   </a>
                   <div class="flex flex-1 flex-col gap-2 px-1 pb-1">
-                    <p class="m-0 text-[10px] font-semibold tracking-[0.12em] text-quinta-gold uppercase">
+                    <p class="m-0 text-[10px] font-semibold tracking-[0.12em] text-brand-primary uppercase">
                       {% if resultado.object_type == 'article' %}
                         {{ 'search.type_article' | t }}
                       {% else %}
                         {{ 'search.type_page' | t }}
                       {% endif %}
                     </p>
-                    <h3 class="m-0 font-display text-base leading-6 font-medium text-quinta-umber">
-                      <a href="{{ resultado.url }}" class="line-clamp-2 text-quinta-umber no-underline hover:text-quinta-teal">
+                    <h3 class="m-0 font-display text-base leading-6 font-medium text-brand-ink">
+                      <a href="{{ resultado.url }}" class="line-clamp-2 text-brand-ink no-underline hover:text-brand-primary">
                         {{- resultado.title | escape -}}
                       </a>
                     </h3>
@@ -105,10 +105,10 @@
             </li>
           {% else %}
             <li class="col-span-full py-12 text-center">
-              <p class="m-0 font-display text-2xl text-quinta-umber md:text-[28px]">
+              <p class="m-0 font-display text-2xl text-brand-ink md:text-[28px]">
                 {{ 'search.no_results' | t: terms: terminos }}
               </p>
-              <p class="m-0 mt-3 text-[15px] text-quinta-umber/70">{{ 'encabezado.search.no_results_hint' | t }}</p>
+              <p class="m-0 mt-3 text-[15px] text-brand-ink/70">{{ 'encabezado.search.no_results_hint' | t }}</p>
             </li>
           {% endfor %}
         </ul>

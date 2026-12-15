@@ -19,7 +19,7 @@
     {%- endif -%}
 
     <fieldset class="m-0 flex min-w-0 flex-col gap-3 border-0 p-0">
-      <legend class="float-left mb-3 p-0 text-[11px] font-semibold tracking-[0.08em] text-quinta-umber/70 uppercase">
+      <legend class="float-left mb-3 p-0 text-[11px] font-semibold tracking-[0.08em] text-brand-ink/70 uppercase">
         {{ option.name | escape }}
       </legend>
       {% comment %} Guía de tallas oculta temporalmente {% endcomment %}
@@ -42,7 +42,7 @@
               {% if option_value.selected %}checked{% endif %}
             >
             <span
-              class="grid h-10 place-items-center rounded-lg bg-white text-[12px] font-medium text-quinta-umber shadow-[0_2px_6px_-1px_rgba(78,54,41,0.05)] transition-colors hover:bg-quinta-sand/60 peer-checked:bg-quinta-umber peer-checked:text-white peer-focus-visible:shadow-[0_0_0_3px_rgba(0,159,158,0.45)]{% unless option_value.available %} opacity-40 line-through{% endunless %}"
+              class="grid h-10 place-items-center rounded-lg bg-white text-[12px] font-medium text-brand-ink shadow-[0_2px_6px_-1px_rgba(28,23,18,0.05)] transition-colors hover:bg-brand-surface/60 peer-checked:bg-brand-ink peer-checked:text-white peer-focus-visible:shadow-[0_0_0_3px_rgba(131,99,24,0.45)]{% unless option_value.available %} opacity-40 line-through{% endunless %}"
             >
               {{ option_value.name | escape }}
             </span>
@@ -52,7 +52,7 @@
     </fieldset>
 
     {%- if is_size and option.selected_value != blank -%}
-      <p class="m-0 text-[11px] leading-4 text-quinta-umber/50 italic">
+      <p class="m-0 text-[11px] leading-4 text-brand-ink/50 italic">
         {{ 'product_page.size_note' | t: size: option.selected_value }}
       </p>
     {%- endif -%}
