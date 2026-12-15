@@ -83,6 +83,8 @@
                 sizes: '(min-width: 768px) 55vw, 100vw',
                 class: 'block w-full h-auto!'
             }}
+          {% else %}
+            {{ 'lifestyle-2' | placeholder_svg_tag: 'block aspect-[4/5] w-full h-auto!' }}
           {% endif %}
 
           {% for bloque in section.blocks %}
@@ -474,7 +476,7 @@
       "type": "text",
       "id": "look_label",
       "label": "Etiqueta sobre la imagen",
-      "default": "Boutique Quinta Estación"
+      "default": "Boutique"
     },
     {
       "type": "text",

@@ -1,5 +1,5 @@
 {% doc %}
-  Renders the brand tree illustration (arbol-de-fondo.svg, uploaded to Shopify Files)
+  Renders the brand illustration (theme setting `decorative_image`)
   as two small, fixed decorations pinned to opposite edges of the viewport:
   bottom-left and top-right (mirrored).
 
@@ -10,11 +10,8 @@
   {% render 'background-tree' %}
 {% enddoc %}
 
-{% liquid
-  assign tree_url = 'arbol-de-fondo.svg' | file_url
-%}
-
-{% if tree_url != blank %}
+{% if settings.decorative_image != blank %}
+  {% assign tree_url = settings.decorative_image | image_url: width: 600 %}
   <img
     class="pointer-events-none fixed bottom-0 left-0 -z-10 w-28 opacity-30 select-none md:w-40 lg:w-52"
     src="{{ tree_url }}"

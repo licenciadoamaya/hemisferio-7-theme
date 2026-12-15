@@ -15,7 +15,7 @@
         "video_9YRYn3": {
           "type": "video",
           "settings": {
-            "video": "shopify://files/videos/quinta-estacion-natalia-221126.mp4",
+            "video": "",
             "video_url": "",
             "video_autoplay": false,
             "video_loop": true,
@@ -29,8 +29,8 @@
             "content_layout": "overlay",
             "split_media_side": "right",
             "overlay_position": "bottom",
-            "image": "shopify://shop_images/image_3afb658a-d9b1-435d-9cbd-1ac670dc3f1d.png",
-            "image_mobile": "shopify://shop_images/Elegancia_urbana_en_cuero_marron.png",
+            "image": "",
+            "image_mobile": "",
             "eyebrow": "",
             "heading": "",
             "heading_tag": "h2",
@@ -47,8 +47,8 @@
             "content_layout": "overlay",
             "split_media_side": "right",
             "overlay_position": "bottom",
-            "image": "shopify://shop_images/image_9c480d9b-dc95-4c6b-8a2e-0dd3f9b2a389.png",
-            "image_mobile": "shopify://shop_images/Moda_en_blush_ante_muro_de_piedra.png",
+            "image": "",
+            "image_mobile": "",
             "eyebrow": "",
             "heading": "",
             "heading_tag": "h2",
@@ -87,7 +87,7 @@
         "product_iEzUCw": {
           "type": "product",
           "settings": {
-            "product": "montana-dress",
+            "product": "",
             "eyebrow": "",
             "badge": "",
             "stock_note": "",
@@ -100,7 +100,7 @@
         "product_VGiJi7": {
           "type": "product",
           "settings": {
-            "product": "blusa-armonia",
+            "product": "",
             "eyebrow": "",
             "badge": "",
             "stock_note": "",
@@ -113,7 +113,7 @@
         "product_QbrrQ4": {
           "type": "product",
           "settings": {
-            "product": "falda-tafeta-de-bolero",
+            "product": "",
             "eyebrow": "Destacado",
             "badge": "",
             "stock_note": "",
@@ -134,7 +134,7 @@
         "eyebrow": "",
         "eyebrow_secondary": "",
         "heading": "December Essentials",
-        "origin": "@quintaestacionpanama",
+        "origin": "",
         "note": ""
       }
     },
@@ -144,11 +144,11 @@
         "ocasion_LcNtNr": {
           "type": "ocasion",
           "settings": {
-            "image": "shopify://shop_images/image_dc2c9e0e-5194-491e-8cc0-e7ac410d6c9a.png",
+            "image": "",
             "heading": "I have an event",
             "text": "Looks especiales para ocasiones que merecen algo diferente.",
             "cta_label": "Descubrir la selección",
-            "cta_link": "shopify://collections/new-arrivals",
+            "cta_link": "shopify://collections/all",
             "image_position": "left"
           }
         }
@@ -167,11 +167,11 @@
         "ocasion_ihKFey": {
           "type": "ocasion",
           "settings": {
-            "image": "shopify://shop_images/editorial-de-chaqueta-londra-en-un-jard-n-tropical.png",
+            "image": "",
             "heading": "Effortless chic",
             "text": "Piezas modernas, versátiles y sofisticadas para todos los días",
             "cta_label": "Descubrir los esenciales",
-            "cta_link": "https://quintaestacion.com/collections/everyday-essentials",
+            "cta_link": "shopify://collections/all",
             "image_position": "right"
           }
         }
@@ -240,7 +240,7 @@
         "piece_1": {
           "type": "piece",
           "settings": {
-            "product": "chaqueta-rebecca",
+            "product": "",
             "eyebrow": "",
             "x": 50,
             "y": 20
@@ -249,7 +249,7 @@
         "piece_3": {
           "type": "piece",
           "settings": {
-            "product": "pantalon-cargo",
+            "product": "",
             "eyebrow": "",
             "x": 53,
             "y": 57
@@ -261,7 +261,7 @@
         "piece_3"
       ],
       "settings": {
-        "image": "shopify://shop_images/look-rosado-con-m-s-margen-para-shop-the-look.png",
+        "image": "",
         "eyebrow": "",
         "eyebrow_secondary": "",
         "heading": "Shop the look",
@@ -284,28 +284,28 @@
           "type": "tab",
           "settings": {
             "label": "Everyday Essentials",
-            "collection": "esenciales-destacados-de-portada"
+            "collection": ""
           }
         },
         "tab_BHLHJ9": {
           "type": "tab",
           "settings": {
             "label": "Wedding",
-            "collection": "wedding"
+            "collection": ""
           }
         },
         "tab_GUwjdp": {
           "type": "tab",
           "settings": {
             "label": "Work Wear",
-            "collection": "work-wear"
+            "collection": ""
           }
         },
         "tab_Ea94em": {
           "type": "tab",
           "settings": {
             "label": "It Girl’s Closet",
-            "collection": "it-girl-s-closet"
+            "collection": ""
           }
         }
       },
@@ -329,31 +329,31 @@
         "tienda_zX9rGQ": {
           "type": "tienda",
           "settings": {
-            "image": "shopify://shop_images/foto-quinta-estacion-3_09a19af8-395f-454c-9838-f2ac9f3e63f3.jpg",
+            "image": "",
             "eyebrow": "",
-            "name": "San Francisco",
-            "address": "Calle 75 con Avenida Los Fundadores, San Francisco. Ciudad de Panamá",
-            "hours": "Lunes a sábado de 10:00 a. m. a 6:00 p. m. · Domingos: Cerrado",
-            "note": "Teléfono: 394-3380 · WhatsApp: 6545-5007",
+            "name": "Tienda 1",
+            "address": "Dirección de la tienda",
+            "hours": "Horario de atención",
+            "note": "Teléfono · WhatsApp",
             "primary_label": "Llamar",
-            "primary_url": "tel:+5073973380",
+            "primary_url": "",
             "secondary_label": "WhatsApp",
-            "secondary_url": "https://wa.me/50765676334"
+            "secondary_url": ""
           }
         },
         "tienda_WNTD6n": {
           "type": "tienda",
           "settings": {
-            "image": "shopify://shop_images/foto-quinta-estacion-2.jpg",
+            "image": "",
             "eyebrow": "",
-            "name": "Costa del Este",
-            "address": "Town Center, Av. Paseo del Mar, local R2-413, planta baja (frente al parking, entrada Caracol).",
-            "hours": "Lunes a sábado de 10:00 a. m. a 8:00 p. m. · Domingos de 11:00 a. m. a 7:00 p. m.",
-            "note": "Teléfono: 397-8676 · WhatsApp: 6567-6334",
+            "name": "Tienda 2",
+            "address": "Dirección de la tienda",
+            "hours": "Horario de atención",
+            "note": "Teléfono · WhatsApp",
             "primary_label": "Llamar",
-            "primary_url": "tel:+5073973380",
+            "primary_url": "",
             "secondary_label": "WhatsApp",
-            "secondary_url": "https://wa.me/50765676334"
+            "secondary_url": ""
           }
         }
       },

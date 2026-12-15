@@ -1,5 +1,5 @@
 {% doc %}
-  Renders the brand tree illustration (arbol-de-fondo.svg, from Shopify Files) as a
+  Renders the brand illustration (theme setting `decorative_image`) as a
   decorative detail anchored to a side of the parent section.
 
   The parent must be `position: relative` with `isolation: isolate` (class `tree-host`),
@@ -13,8 +13,8 @@
 {% enddoc %}
 
 {% if side == 'left' or side == 'right' %}
-  {% assign tree_url = 'arbol-de-fondo.svg' | file_url %}
-  {% if tree_url != blank %}
+  {% if settings.decorative_image != blank %}
+    {% assign tree_url = settings.decorative_image | image_url: width: 800 %}
     <img
       class="tree-accent tree-accent--{{ side }}"
       src="{{ tree_url }}"

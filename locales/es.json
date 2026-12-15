@@ -178,7 +178,7 @@
     "legal_label": "Enlaces legales",
     "social_link": "Visitar {{ platform }} (se abre en una pestaña nueva)",
     "newsletter": {
-      "heading": "Club Quinta Estación",
+      "heading": "Club de novedades",
       "placeholder": "Introduce tu correo...",
       "email_label": "Correo electrónico",
       "submit": "Suscribirme",
@@ -302,7 +302,7 @@
     "wishlist": "Añadir a favoritos",
     "wishlist_modal_eyebrow": "Favoritos",
     "wishlist_modal_title": "Crea una cuenta para conocer este y más beneficios",
-    "wishlist_modal_text": "Guarda tus piezas favoritas, recibe novedades de cápsula y accede a beneficios exclusivos de Quinta Estación.",
+    "wishlist_modal_text": "Guarda tus piezas favoritas, recibe novedades de cápsula y accede a beneficios exclusivos.",
     "wishlist_modal_register": "Crear cuenta",
     "wishlist_modal_later": "Ahora no",
     "wishlist_modal_close": "Cerrar",

@@ -15,6 +15,12 @@
         "id": "favicon",
         "label": "t:labels.favicon",
         "info": "t:labels.favicon_info"
+      },
+      {
+        "type": "image_picker",
+        "id": "decorative_image",
+        "label": "Ilustración decorativa",
+        "info": "Detalle de marca que aparece en los costados de la página y de algunas secciones. Si está vacío, no se muestra."
       }
     ]
   },
