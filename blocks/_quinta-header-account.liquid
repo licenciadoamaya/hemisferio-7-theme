@@ -1,0 +1,29 @@
+{% doc %}
+  Renders the customer account icon for the Quinta header.
+
+  @example
+  {% content_for 'block', type: '_quinta-header-account', id: 'account' %}
+{% enddoc %}
+
+{% if shop.customer_accounts_enabled %}
+  <div class="quinta-header__icon" {{ block.shopify_attributes }}>
+    <shopify-account menu="{{ block.settings.customer_account_menu }}">
+      {{ 'icon-account.svg' | inline_asset_content }}
+    </shopify-account>
+  </div>
+{% endif %}
+
+{% schema %}
+{
+  "name": "t:general.account",
+  "settings": [
+    {
+      "type": "link_list",
+      "id": "customer_account_menu",
+      "label": "t:labels.customer_account_menu",
+      "default": "customer-account-main-menu"
+    }
+  ],
+  "presets": [{ "name": "t:general.account" }]
+}
+{% endschema %}

@@ -1,0 +1,171 @@
+{% doc %}
+  Renders slide media for the main-slide section: image, Shopify video, or external video.
+
+  @param {object} block - The section block
+  @param {boolean} is_video - Whether the block is a video variant
+  @param {boolean} is_first - Whether this is the first slide
+  @param {string} media_loading - Image loading attribute (eager|lazy)
+  @param {string} prefer_image_mobile - Section preference: prefer_image|allow_video
+  @param {object} section - The parent section
+
+  @example
+  {% render 'main-slide-media', block: block, is_video: true, is_first: false, media_loading: 'lazy', prefer_image_mobile: 'prefer_image', section: section %}
+{% enddoc %}
+
+{% liquid
+  assign poster = block.settings.poster
+  if poster == blank
+    assign poster = block.settings.image
+  endif
+  if poster == blank and block.settings.video != blank
+    assign poster = block.settings.video.preview_image
+  endif
+
+  assign desktop_image = block.settings.image
+  if desktop_image == blank
+    assign desktop_image = poster
+  endif
+  assign mobile_image = block.settings.image_mobile | default: desktop_image
+
+  assign use_mobile_poster = false
+  if is_video
+    if prefer_image_mobile == 'prefer_image'
+      assign use_mobile_poster = true
+    endif
+  endif
+%}
+
+<div class="absolute inset-0 overflow-hidden bg-quinta-sand">
+  {% if is_video %}
+    {% if use_mobile_poster %}
+      <div data-main-slide-poster-mobile-only class="absolute inset-0 md:hidden">
+        {% if poster != blank %}
+          {% assign poster_alt = poster.alt | default: '' %}
+          {{
+            poster
+            | image_url: width: 1200
+            | image_tag:
+              loading: media_loading,
+              sizes: '100vw',
+              class: 'absolute inset-0 h-full w-full object-cover',
+              alt: poster_alt
+          }}
+        {% else %}
+          {{ 'lifestyle-1' | placeholder_svg_tag: 'absolute inset-0 h-full w-full object-cover' }}
+        {% endif %}
+        <button
+          type="button"
+          data-main-slide-play
+          class="absolute inset-0 z-10 flex items-center justify-center border-0 bg-quinta-umber/20 outline-none"
+          aria-label="{{ 'main_slide.play_video' | t }}"
+        >
+          <span class="flex size-14 items-center justify-center rounded-full bg-white/95 text-quinta-teal shadow-[0_8px_24px_-4px_rgba(78,54,41,0.12)]">
+            <svg class="ml-0.5 size-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+          </span>
+        </button>
+      </div>
+    {% endif %}
+
+    <div
+      class="absolute inset-0 {% if use_mobile_poster %}hidden md:block{% endif %}"
+      {% if use_mobile_poster %}data-main-slide-video-mobile-hidden{% endif %}
+    >
+      {% if block.settings.video != blank %}
+        {% liquid
+          assign video_autoplay = block.settings.video_autoplay
+          assign video_loop = block.settings.video_loop
+          assign video_controls = block.settings.video_controls
+        %}
+        <div
+          class="absolute inset-0"
+          data-main-slide-video-wrap
+          data-autoplay="{% if video_autoplay %}true{% else %}false{% endif %}"
+        >
+          {{
+            block.settings.video
+            | video_tag:
+              image_size: '1920x',
+              autoplay: false,
+              loop: video_loop,
+              muted: true,
+              controls: video_controls,
+              playsinline: true,
+              preload: 'none',
+              class: 'absolute inset-0 h-full w-full object-cover'
+          }}
+        </div>
+      {% elsif block.settings.video_url != blank %}
+        {% liquid
+          assign video_id = block.settings.video_url.id
+          assign video_type = block.settings.video_url.type
+          assign embed_url = blank
+          if video_type == 'youtube'
+            assign embed_url = 'https://www.youtube.com/embed/' | append: video_id | append: '?enablejsapi=1&playsinline=1&mute=1&rel=0'
+            if block.settings.video_loop
+              assign embed_url = embed_url | append: '&loop=1&playlist=' | append: video_id
+            endif
+          elsif video_type == 'vimeo'
+            assign embed_url = 'https://player.vimeo.com/video/' | append: video_id | append: '?api=1&background=0&muted=1&playsinline=1'
+            if block.settings.video_loop
+              assign embed_url = embed_url | append: '&loop=1'
+            endif
+          endif
+        %}
+        {% if embed_url != blank %}
+          <iframe
+            class="absolute inset-0 h-full w-full border-0"
+            data-main-slide-source
+            {% if is_first and section.settings.lazy_media == false %}
+              src="{{ embed_url }}"
+            {% else %}
+              data-src="{{ embed_url }}"
+              src=""
+            {% endif %}
+            title="{{ 'main_slide.video_title' | t }}"
+            allow="autoplay; encrypted-media; picture-in-picture"
+            allowfullscreen
+            loading="lazy"
+          ></iframe>
+        {% endif %}
+      {% elsif poster != blank %}
+        {% assign poster_alt = poster.alt | default: '' %}
+        {{
+          poster
+          | image_url: width: 2000
+          | image_tag:
+            loading: media_loading,
+            sizes: '100vw',
+            class: 'absolute inset-0 h-full w-full object-cover',
+            alt: poster_alt
+        }}
+      {% else %}
+        {{ 'lifestyle-1' | placeholder_svg_tag: 'absolute inset-0 h-full w-full object-cover' }}
+      {% endif %}
+    </div>
+  {% else %}
+    {% if desktop_image != blank %}
+      {% assign desktop_alt = desktop_image.alt | default: '' %}
+      <picture class="absolute inset-0 block h-full w-full">
+        {% if mobile_image != blank and mobile_image != desktop_image %}
+          <source
+            media="(max-width: 767px)"
+            srcset="{{ mobile_image | image_url: width: 900 }} 900w, {{ mobile_image | image_url: width: 1200 }} 1200w"
+            sizes="100vw"
+          >
+        {% endif %}
+        {{
+          desktop_image
+          | image_url: width: 2000
+          | image_tag:
+            loading: media_loading,
+            sizes: '100vw',
+            widths: '800, 1200, 1600, 2000',
+            class: 'absolute inset-0 h-full w-full object-cover',
+            alt: desktop_alt
+        }}
+      </picture>
+    {% else %}
+      {{ 'lifestyle-1' | placeholder_svg_tag: 'absolute inset-0 h-full w-full object-cover' }}
+    {% endif %}
+  {% endif %}
+</div>

@@ -1,0 +1,407 @@
+{% doc %}
+  Menú del encabezado (mega desktop + hamburguesa móvil).
+
+  @param {link_list} menu - Menú de navegación
+  @param {string} [parte] - "toggle" | "shell" (por defecto todo)
+  @param {string} [whatsapp_number] - Número WhatsApp con prefijo internacional, sin "+"
+  @param {link_list} [extra_menu] - Menú adicional: último ítem del panel y hamburguesa en desktop
+  @param {string} [extra_menu_label] - Texto del ítem del menú adicional
+  @param {image} [feature_1_image] - Imagen promo 1
+  @param {string} [feature_1_eyebrow] - Etiqueta promo 1
+  @param {string} [feature_1_title] - Título promo 1
+  @param {string} [feature_1_link] - URL promo 1
+  @param {image} [feature_2_image] - Imagen promo 2
+  @param {string} [feature_2_eyebrow] - Etiqueta promo 2
+  @param {string} [feature_2_title] - Título promo 2
+  @param {string} [feature_2_link] - URL promo 2
+
+  @example
+  {% render 'encabezado-menu', menu: section.settings.menu, parte: 'toggle' %}
+{% enddoc %}
+
+{% if menu.links.size > 0 %}
+  {% assign menu_id = menu.handle | default: 'main-menu' | handleize %}
+  {% assign parte = parte | default: 'all' %}
+
+  {% capture burger_attrs %}
+    type="button"
+    data-menu-toggle
+    data-label-open="{{ 'encabezado.menu.open' | t | escape }}"
+    data-label-close="{{ 'encabezado.menu.close' | t | escape }}"
+    aria-expanded="false"
+    aria-controls="encabezado-menu-drawer-{{ menu_id }}"
+    aria-label="{{ 'encabezado.menu.open' | t }}"
+  {% endcapture %}
+  {% capture burger_icon %}
+    <span class="relative block h-3.5 w-[22px]" aria-hidden="true">
+      <span class="absolute top-0 left-0 h-[1.5px] w-full origin-center rounded-full bg-current transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none group-aria-expanded/burger:translate-y-[5.25px] group-aria-expanded/burger:rotate-45"></span>
+      <span class="absolute bottom-0 left-0 h-[1.5px] w-full origin-center rounded-full bg-current transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none group-aria-expanded/burger:-translate-y-[5.25px] group-aria-expanded/burger:-rotate-45"></span>
+    </span>
+  {% endcapture %}
+  {% assign burger_class = 'group/burger inline-flex h-10 w-10 shrink-0 items-center justify-center border-0 bg-transparent p-0 text-[#4e3629] shadow-none transition-colors duration-200 hover:text-[#009f9e] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#009f9e] aria-expanded:text-[#009f9e]' %}
+
+  {% if parte == 'toggle' or parte == 'all' %}
+    <button class="{{ burger_class }} md:hidden" {{ burger_attrs }}>
+      {{ burger_icon }}
+    </button>
+  {% endif %}
+
+  {% if parte == 'shell' or parte == 'all' %}
+    {% liquid
+      assign has_extra_menu = false
+      if extra_menu.links.size > 0
+        if extra_menu_label != blank
+          assign has_extra_menu = true
+        endif
+      endif
+
+      assign extra_menu_open = false
+      for extra_link in extra_menu.links
+        if extra_link.active or extra_link.child_active
+          assign extra_menu_open = true
+        endif
+      endfor
+
+      assign extra_menu_id = menu_id | append: '-adicional'
+    %}
+
+    <encabezado-menu class="block w-full" data-menu-root>
+      <div class="relative hidden md:block" data-menu-desktop>
+        <div class="mx-auto! flex w-full max-w-[var(--page-width)] items-stretch justify-between gap-x-8 px-[var(--page-margin)]">
+          {% if has_extra_menu %}
+            <button class="{{ burger_class }} -ml-[9px] self-center" {{ burger_attrs }}>
+              {{ burger_icon }}
+            </button>
+          {% endif %}
+
+          <nav class="min-w-0 flex-1" aria-label="{{ 'encabezado.menu.label' | t }}">
+            <ul class="m-0 flex list-none flex-wrap items-stretch gap-x-8 p-0" role="list">
+              {% for link in menu.links %}
+                <li class="group/nav static flex shrink-0 items-stretch">
+                  <a
+                    class="relative inline-flex items-center gap-1 whitespace-nowrap py-4 text-[13px] uppercase tracking-[0.12em] text-[#4e3629] no-underline transition-colors duration-200 hover:text-[#009f9e] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#009f9e] aria-[current=page]:text-[#009f9e] after:absolute after:inset-x-0 after:bottom-3 after:h-px after:origin-left after:scale-x-0 after:bg-current after:transition-transform after:duration-300 hover:after:scale-x-100 aria-[current=page]:after:scale-x-100 group-hover/nav:after:scale-x-100 group-focus-within/nav:after:scale-x-100 motion-reduce:after:transition-none"
+                    href="{{ link.url }}"
+                    {% if link.current %}
+                      aria-current="page"
+                    {% endif %}
+                    {% if link.links.size > 0 %}
+                      aria-haspopup="true"
+                    {% endif %}
+                  >
+                    {{- link.title | escape -}}
+                    {% if link.links.size > 0 %}
+                      <svg
+                        class="size-3.5 opacity-70 transition-transform duration-200 group-hover/nav:rotate-180 group-focus-within/nav:rotate-180 motion-reduce:transition-none"
+                        viewBox="0 0 16 16"
+                        fill="none"
+                        aria-hidden="true"
+                      >
+                        <path d="M4 6.5 8 10.5 12 6.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                      </svg>
+                    {% endif %}
+                  </a>
+
+                  {% if link.links.size > 0 %}
+                    {% render 'encabezado-mega-panel',
+                      link: link,
+                      feature_1_image: feature_1_image,
+                      feature_1_eyebrow: feature_1_eyebrow,
+                      feature_1_title: feature_1_title,
+                      feature_1_link: feature_1_link,
+                      feature_2_image: feature_2_image,
+                      feature_2_eyebrow: feature_2_eyebrow,
+                      feature_2_title: feature_2_title,
+                      feature_2_link: feature_2_link
+                    %}
+                  {% endif %}
+                </li>
+              {% endfor %}
+            </ul>
+          </nav>
+        </div>
+      </div>
+
+      <div
+        class="pointer-events-none fixed inset-0 z-40 bg-[#4e3629]/25 opacity-0 transition-opacity duration-300 motion-reduce:transition-none"
+        data-menu-overlay
+        hidden
+        aria-hidden="true"
+      ></div>
+
+      <div
+        id="encabezado-menu-drawer-{{ menu_id }}"
+        class="fixed inset-y-0 left-0 z-50 flex w-[min(22rem,100%)] max-w-full -translate-x-full flex-col bg-[var(--color-background)] transition-transform duration-300 ease-out motion-reduce:transition-none"
+        data-menu-drawer
+        role="dialog"
+        aria-modal="true"
+        aria-label="{{ 'encabezado.menu.label' | t }}"
+        tabindex="-1"
+        hidden
+      >
+        <div class="flex items-center justify-between gap-3 px-4 py-3">
+          <p class="m-0 text-xs font-semibold uppercase tracking-[0.1em] text-[#c2a23e]">
+            {{ 'encabezado.menu.label' | t }}
+          </p>
+          <button
+            type="button"
+            class="inline-flex h-10 w-10 items-center justify-center border-0 bg-transparent p-0 text-[#4e3629] shadow-none transition-colors duration-200 hover:text-[#009f9e] focus-visible:outline-none"
+            data-menu-close
+            aria-label="{{ 'encabezado.menu.close' | t }}"
+          >
+            <svg class="size-4" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path
+                d="M4 4l8 8M12 4l-8 8"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+              />
+            </svg>
+          </button>
+        </div>
+
+        <nav class="min-h-0 flex-1 overflow-y-auto overscroll-contain px-2 py-1" aria-label="{{ 'encabezado.menu.label' | t }}">
+          <ul class="m-0 list-none p-0" role="list">
+            {% for link in menu.links %}
+              {% render 'encabezado-menu-item',
+                link: link,
+                menu_id: menu_id,
+                level: 1,
+                index: forloop.index
+              %}
+            {% endfor %}
+
+            {% if has_extra_menu %}
+              <li class="m-0">
+                <div class="flex items-center gap-1 px-3">
+                  <button
+                    type="button"
+                    class="flex min-w-0 flex-1 items-center gap-1 border-0 bg-transparent p-0 text-left [font-family:inherit] text-[#4e3629] shadow-none transition-colors duration-200 hover:text-[#009f9e] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#009f9e]"
+                    data-submenu-toggle
+                    data-label-expand="{{ 'encabezado.menu.expand' | t: title: extra_menu_label | escape }}"
+                    data-label-collapse="{{ 'encabezado.menu.collapse' | t: title: extra_menu_label | escape }}"
+                    aria-expanded="{% if extra_menu_open %}true{% else %}false{% endif %}"
+                    aria-controls="encabezado-submenu-{{ extra_menu_id }}"
+                  >
+                    <span class="min-w-0 flex-1 py-3.5 text-[13px] font-semibold uppercase tracking-[0.1em]">
+                      {{- extra_menu_label | escape -}}
+                    </span>
+                    <span
+                      class="inline-flex h-10 w-10 shrink-0 items-center justify-center transition-transform duration-200 motion-reduce:transition-none{% if extra_menu_open %} rotate-180{% endif %}"
+                      data-submenu-chevron
+                    >
+                      <svg class="size-4" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                        <path d="M4 6.5 8 10.5 12 6.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                      </svg>
+                    </span>
+                  </button>
+                </div>
+
+                <ul
+                  id="encabezado-submenu-{{ extra_menu_id }}"
+                  class="m-0 list-none p-0 pl-3"
+                  role="list"
+                  {% unless extra_menu_open %}hidden{% endunless %}
+                  data-submenu
+                >
+                  {% for extra_link in extra_menu.links %}
+                    {% render 'encabezado-menu-item',
+                      link: extra_link,
+                      menu_id: extra_menu_id,
+                      level: 2,
+                      index: forloop.index
+                    %}
+                  {% endfor %}
+                </ul>
+              </li>
+            {% endif %}
+          </ul>
+        </nav>
+
+        {% if whatsapp_number != blank %}
+          {% capture whatsapp_text %}{{ 'encabezado.whatsapp_message' | t }}{% endcapture %}
+          <div class="shrink-0 border-t border-[#e3d9cc] px-4 py-3">
+            <a
+              class="flex h-12 w-full items-center justify-center gap-2 rounded-lg bg-quinta-umber px-6 text-[13px] font-semibold tracking-[0.04em] text-white no-underline outline-hidden transition-opacity hover:opacity-90 focus-visible:shadow-[0_0_0_3px_rgba(78,54,41,0.35)]"
+              href="https://wa.me/{{ whatsapp_number | strip }}?text={{ whatsapp_text | url_encode }}"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {% render 'product-icon', name: 'whatsapp', class: 'size-4 shrink-0' %}
+              {{- 'encabezado.whatsapp' | t -}}
+            </a>
+          </div>
+        {% endif %}
+      </div>
+    </encabezado-menu>
+  {% endif %}
+{% endif %}
+
+{% javascript %}
+  (() => {
+    const MQ_DESKTOP = window.matchMedia('(min-width: 768px)');
+
+    class EncabezadoMenu extends HTMLElement {
+      connectedCallback() {
+        const header = this.closest('header');
+        this.toggleBtns = [...(header || this).querySelectorAll('[data-menu-toggle]')];
+        this.closeBtn = this.querySelector('[data-menu-close]');
+        this.overlay = this.querySelector('[data-menu-overlay]');
+        this.drawer = this.querySelector('[data-menu-drawer]');
+        this.isOpen = false;
+
+        this.onToggle = this.toggle.bind(this);
+        this.onClose = this.close.bind(this);
+        this.onKeydown = this.handleKeydown.bind(this);
+        this.onToggleSubmenu = this.handleSubmenuClick.bind(this);
+        this.onBreakpoint = this.handleBreakpoint.bind(this);
+
+        this.toggleBtns.forEach((btn) => btn.addEventListener('click', this.onToggle));
+        this.closeBtn?.addEventListener('click', this.onClose);
+        this.overlay?.addEventListener('click', this.onClose);
+        this.addEventListener('click', this.onToggleSubmenu);
+        MQ_DESKTOP.addEventListener('change', this.onBreakpoint);
+      }
+
+      disconnectedCallback() {
+        this.toggleBtns.forEach((btn) => btn.removeEventListener('click', this.onToggle));
+        this.closeBtn?.removeEventListener('click', this.onClose);
+        this.overlay?.removeEventListener('click', this.onClose);
+        this.removeEventListener('click', this.onToggleSubmenu);
+        MQ_DESKTOP.removeEventListener('change', this.onBreakpoint);
+        document.removeEventListener('keydown', this.onKeydown);
+        this.unlockScroll();
+      }
+
+      handleBreakpoint() {
+        if (this.isOpen) this.close();
+      }
+
+      toggle(event) {
+        this.activeToggle = event.currentTarget;
+        if (this.isOpen) this.close();
+        else this.open();
+      }
+
+      setToggleState(expanded) {
+        this.toggleBtns.forEach((btn) => {
+          btn.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+          const label = expanded ? btn.dataset.labelClose : btn.dataset.labelOpen;
+          if (label) btn.setAttribute('aria-label', label);
+        });
+      }
+
+      open() {
+        if (this.isOpen || !this.drawer) return;
+        this.isOpen = true;
+
+        // En desktop el panel muestra todas las categorías desplegadas.
+        if (MQ_DESKTOP.matches) {
+          this.drawer.querySelectorAll('[data-submenu-toggle]').forEach((toggle) => this.setSubmenu(toggle, true));
+        }
+
+        this.drawer.hidden = false;
+        this.overlay.hidden = false;
+
+        requestAnimationFrame(() => {
+          this.drawer.classList.remove('-translate-x-full');
+          this.overlay.classList.remove('pointer-events-none', 'opacity-0');
+          this.overlay.classList.add('pointer-events-auto', 'opacity-100');
+        });
+
+        this.setToggleState(true);
+        this.lockScroll();
+        document.addEventListener('keydown', this.onKeydown);
+        (this.closeBtn || this.drawer).focus({ preventScroll: true });
+      }
+
+      close() {
+        if (!this.isOpen || !this.drawer) return;
+        this.isOpen = false;
+
+        this.drawer.classList.add('-translate-x-full');
+        this.overlay.classList.add('pointer-events-none', 'opacity-0');
+        this.overlay.classList.remove('pointer-events-auto', 'opacity-100');
+
+        this.setToggleState(false);
+        document.removeEventListener('keydown', this.onKeydown);
+        this.unlockScroll();
+
+        const hidePanel = () => {
+          if (this.isOpen) return;
+          this.drawer.hidden = true;
+          this.overlay.hidden = true;
+        };
+
+        const onEnd = (event) => {
+          if (event.target !== this.drawer) return;
+          this.drawer.removeEventListener('transitionend', onEnd);
+          hidePanel();
+        };
+        this.drawer.addEventListener('transitionend', onEnd);
+        window.setTimeout(hidePanel, 350);
+
+        this.activeToggle?.focus({ preventScroll: true });
+      }
+
+      handleKeydown(event) {
+        if (event.key === 'Escape') {
+          event.preventDefault();
+          this.close();
+          return;
+        }
+
+        if (event.key !== 'Tab' || !this.drawer) return;
+
+        const focusables = [...this.drawer.querySelectorAll(
+          'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
+        )].filter((el) => el.offsetParent !== null);
+        if (!focusables.length) return;
+
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
+      }
+
+      handleSubmenuClick(event) {
+        const toggle = event.target.closest('[data-submenu-toggle]');
+        if (!toggle || !this.contains(toggle)) return;
+
+        this.setSubmenu(toggle, toggle.getAttribute('aria-expanded') !== 'true');
+      }
+
+      setSubmenu(toggle, willOpen) {
+        const panelId = toggle.getAttribute('aria-controls');
+        const panel = panelId ? this.querySelector(`#${CSS.escape(panelId)}`) : null;
+        if (!panel) return;
+
+        panel.toggleAttribute('hidden', !willOpen);
+        toggle.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+        const chevron = toggle.querySelector('[data-submenu-chevron]') || toggle;
+        chevron.classList.toggle('rotate-180', willOpen);
+
+        const nextLabel = willOpen ? toggle.dataset.labelCollapse : toggle.dataset.labelExpand;
+        if (nextLabel) toggle.setAttribute('aria-label', nextLabel);
+      }
+
+      lockScroll() {
+        this.prevOverflow = document.documentElement.style.overflow;
+        document.documentElement.style.overflow = 'hidden';
+      }
+
+      unlockScroll() {
+        document.documentElement.style.overflow = this.prevOverflow || '';
+      }
+    }
+
+    if (!customElements.get('encabezado-menu')) {
+      customElements.define('encabezado-menu', EncabezadoMenu);
+    }
+  })();
+{% endjavascript %}

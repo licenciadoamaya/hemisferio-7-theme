@@ -1,0 +1,22 @@
+{% doc %}
+  Botón de añadir a la bolsa. Debe ir dentro de un formulario de compra.
+
+  @param {product} product - Producto del botón
+
+  @example
+  {% render 'alta-rotacion-carrito', product: product %}
+{% enddoc %}
+
+<button
+  type="submit"
+  class="inline-flex h-10 shrink-0 cursor-pointer items-center rounded-full border-0 bg-quinta-teal px-5 font-[inherit] text-[11px] font-medium tracking-[0.14em] whitespace-nowrap text-white uppercase transition-colors duration-200 hover:bg-quinta-teal-hover focus-visible:ring-2 focus-visible:ring-quinta-umber disabled:cursor-not-allowed disabled:bg-quinta-umber/30 disabled:text-quinta-umber motion-reduce:transition-none"
+  {% unless product.available %}disabled{% endunless %}
+  data-alta-rotacion-add
+  data-label-added="{{ 'alta_rotacion.added' | t | escape }}"
+>
+  {% if product.available %}
+    {{ 'alta_rotacion.add_to_cart' | t }}
+  {% else %}
+    {{ 'alta_rotacion.sold_out' | t }}
+  {% endif %}
+</button>

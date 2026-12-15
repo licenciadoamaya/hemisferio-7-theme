@@ -1,0 +1,145 @@
+{% comment %}
+  Resultados del buscador predictivo del encabezado. No se coloca en
+  plantillas: se pide con la Section Rendering API desde
+  snippets/encabezado-buscador.liquid:
+
+  {{ routes.predictive_search_url }}?q=lino&section_id=buscador-predictivo
+
+  Solo usa clases de Tailwind (assets/tailwind.css) porque la hoja de estilos
+  de la sección no se carga cuando se renderiza por API. Los productos usan la
+  tarjeta del grid de colección sin bloques, con todas sus partes por defecto.
+{% endcomment %}
+
+<div data-seccion-buscador>
+  {%- if predictive_search.performed -%}
+    {%- liquid
+      assign productos = predictive_search.resources.products
+      assign consultas = predictive_search.resources.queries
+      assign colecciones = predictive_search.resources.collections
+      assign terminos = predictive_search.terms
+      assign total = productos.size | plus: consultas.size | plus: colecciones.size
+    -%}
+
+    {%- if total == 0 -%}
+      <div class="py-10 text-center md:py-16">
+        <p class="m-0 font-display text-2xl text-quinta-umber md:text-[28px]">
+          {{ 'encabezado.search.no_results' | t: terms: terminos }}
+        </p>
+        <p class="m-0 mt-3 text-[15px] text-quinta-umber/70">{{ 'encabezado.search.no_results_hint' | t }}</p>
+      </div>
+    {%- else -%}
+      <div class="grid gap-10 lg:grid-cols-12 lg:gap-12">
+        {%- if consultas.size > 0 or colecciones.size > 0 -%}
+          <aside class="flex flex-col gap-8 lg:col-span-3">
+            {%- if consultas.size > 0 -%}
+              <section>
+                <h2 class="m-0 mb-3 text-[11px] font-semibold uppercase tracking-[0.1em] text-quinta-gold">
+                  {{ 'encabezado.search.queries_title' | t }}
+                </h2>
+                <ul class="m-0 flex list-none flex-col p-0">
+                  {%- for consulta in consultas -%}
+                    <li>
+                      <a
+                        class="buscador-enlace block border-b border-quinta-umber/10 py-3 text-[15px] text-quinta-umber! no-underline hover:text-quinta-teal! [&_mark]:bg-transparent [&_mark]:font-semibold [&_mark]:text-inherit"
+                        href="{{ consulta.url }}"
+                        data-termino="{{ consulta.text | escape }}"
+                      >
+                        {{ consulta.styled_text }}
+                      </a>
+                    </li>
+                  {%- endfor -%}
+                </ul>
+              </section>
+            {%- endif -%}
+
+            {%- if colecciones.size > 0 -%}
+              <section>
+                <h2 class="m-0 mb-3 text-[11px] font-semibold uppercase tracking-[0.1em] text-quinta-gold">
+                  {{ 'encabezado.search.collections_title' | t }}
+                </h2>
+                <ul class="m-0 flex list-none flex-wrap gap-2 p-0">
+                  {%- for coleccion in colecciones -%}
+                    <li>
+                      <a
+                        class="inline-block rounded-lg bg-quinta-sand px-4 py-2 text-sm text-quinta-umber no-underline hover:bg-quinta-teal hover:text-white"
+                        href="{{ coleccion.url }}"
+                      >
+                        {{ coleccion.title | escape }}
+                      </a>
+                    </li>
+                  {%- endfor -%}
+                </ul>
+              </section>
+            {%- endif -%}
+          </aside>
+        {%- endif -%}
+
+        {%- if productos.size > 0 -%}
+          {%- if consultas.size > 0 or colecciones.size > 0 -%}
+            {%- assign clase_productos = 'lg:col-span-9' -%}
+          {%- else -%}
+            {%- assign clase_productos = 'lg:col-span-12' -%}
+          {%- endif -%}
+
+          <section class="{{ clase_productos }}">
+            <div class="mb-5 flex flex-wrap items-center justify-between gap-3">
+              <h2 class="m-0 text-[11px] font-semibold uppercase tracking-[0.1em] text-quinta-gold">
+                {{ 'encabezado.search.products_title' | t }}
+              </h2>
+
+              <label class="flex items-center gap-2 text-xs text-quinta-umber/70">
+                <span>{{ 'encabezado.search.sort_label' | t }}</span>
+                <select
+                  class="h-9 cursor-pointer rounded-lg border border-quinta-umber/20 bg-quinta-canvas px-3 text-[13px] text-quinta-umber focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-quinta-teal"
+                  data-orden
+                >
+                  <option value="relevancia">{{ 'encabezado.search.sort_relevance' | t }}</option>
+                  <option value="precio-asc">{{ 'encabezado.search.sort_price_asc' | t }}</option>
+                  <option value="precio-desc">{{ 'encabezado.search.sort_price_desc' | t }}</option>
+                </select>
+              </label>
+            </div>
+
+            <ul
+              class="m-0 grid list-none grid-cols-2 gap-3 p-0 md:grid-cols-3 md:gap-5 xl:grid-cols-4"
+              data-productos
+            >
+              {%- for producto in productos -%}
+                <li
+                  class="flex"
+                  data-producto
+                  data-indice="{{ forloop.index0 }}"
+                  data-precio="{{ producto.price }}"
+                >
+                  {% render 'grid-productos-tarjeta',
+                    product: producto,
+                    section_id: 'buscador',
+                    hover_image: true,
+                    sizes: '(min-width: 1280px) 20vw, (min-width: 768px) 28vw, 45vw'
+                  %}
+                </li>
+              {%- endfor -%}
+            </ul>
+          </section>
+        {%- endif -%}
+      </div>
+
+      <div class="mt-10 border-t border-quinta-umber/10 pt-6 text-center md:mt-12">
+        <a
+          class="inline-flex h-12 items-center justify-center rounded-lg bg-quinta-teal px-6 text-sm font-semibold text-white! no-underline hover:bg-quinta-teal-hover"
+          href="{{ routes.search_url }}?q={{ terminos | url_encode }}"
+          data-termino="{{ terminos | escape }}"
+        >
+          {{ 'encabezado.search.view_all' | t: terms: terminos }}
+        </a>
+      </div>
+    {%- endif -%}
+  {%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "Buscador predictivo",
+  "settings": []
+}
+{% endschema %}

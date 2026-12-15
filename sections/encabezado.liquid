@@ -1,0 +1,137 @@
+<header class="encabezado relative full-width block! h-auto! border-b border-[#e3d9cc] bg-[var(--color-background)] text-[var(--color-foreground)]">
+  <div class="encabezado__inner mx-auto! flex w-full max-w-[var(--page-width)] flex-wrap items-center justify-between gap-x-6 gap-y-3 px-[var(--page-margin)] py-3 md:py-5 md:gap-x-[clamp(1.5rem,3vw,3rem)]">
+    <div class="encabezado__marca order-1 flex items-center gap-1.5 md:gap-2">
+      {% render 'encabezado-menu',
+        menu: section.settings.menu,
+        parte: 'toggle'
+      %}
+      {% render 'encabezado-logo' %}
+    </div>
+
+    <div class="encabezado__buscador order-3 min-w-0 basis-full md:order-2 md:flex-none md:w-[32rem] md:max-w-full">
+      {% render 'encabezado-buscador', suggestions: section.settings.busquedas_sugeridas %}
+    </div>
+
+    <nav
+      class="encabezado__acciones order-2 flex items-center gap-2 md:order-3 md:gap-5"
+      aria-label="{{ 'encabezado.actions_label' | t }}"
+    >
+      <span class="max-md:hidden">{% render 'encabezado-asesoria', url: section.settings.asesoria_url, whatsapp_number: section.settings.whatsapp_number %}</span>
+      {% render 'encabezado-favoritos', url: section.settings.favoritos_url %}
+      {% render 'encabezado-bolsa' %}
+    </nav>
+  </div>
+
+  {% render 'encabezado-menu',
+    menu: section.settings.menu,
+    whatsapp_number: section.settings.whatsapp_number,
+    extra_menu: section.settings.menu_adicional,
+    extra_menu_label: section.settings.menu_adicional_texto,
+    feature_1_image: section.settings.mega_feature_1_image,
+    feature_1_eyebrow: section.settings.mega_feature_1_eyebrow,
+    feature_1_title: section.settings.mega_feature_1_title,
+    feature_1_link: section.settings.mega_feature_1_link,
+    feature_2_image: section.settings.mega_feature_2_image,
+    feature_2_eyebrow: section.settings.mega_feature_2_eyebrow,
+    feature_2_title: section.settings.mega_feature_2_title,
+    feature_2_link: section.settings.mega_feature_2_link,
+    parte: 'shell'
+  %}
+</header>
+
+{% schema %}
+{
+  "name": "t:general.main_header",
+  "settings": [
+    {
+      "type": "url",
+      "id": "asesoria_url",
+      "label": "t:labels.size_advice_link"
+    },
+    {
+      "type": "url",
+      "id": "favoritos_url",
+      "label": "t:labels.wishlist_link"
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "t:labels.menu",
+      "default": "main-menu"
+    },
+    {
+      "type": "link_list",
+      "id": "menu_adicional",
+      "label": "t:labels.extra_menu",
+      "info": "t:labels.extra_menu_info"
+    },
+    {
+      "type": "text",
+      "id": "menu_adicional_texto",
+      "label": "t:labels.extra_menu_label",
+      "default": "Más categorías"
+    },
+    {
+      "type": "text",
+      "id": "busquedas_sugeridas",
+      "label": "t:labels.suggested_searches",
+      "default": "Lino, Vestidos, Camisas, Pantalones, Cápsula"
+    },
+    {
+      "type": "text",
+      "id": "whatsapp_number",
+      "label": "t:labels.whatsapp_number",
+      "info": "t:labels.whatsapp_number_info"
+    },
+    {
+      "type": "header",
+      "content": "t:labels.mega_menu_features"
+    },
+    {
+      "type": "image_picker",
+      "id": "mega_feature_1_image",
+      "label": "t:labels.mega_feature_1_image"
+    },
+    {
+      "type": "text",
+      "id": "mega_feature_1_eyebrow",
+      "label": "t:labels.mega_feature_1_eyebrow",
+      "default": "Trending"
+    },
+    {
+      "type": "text",
+      "id": "mega_feature_1_title",
+      "label": "t:labels.mega_feature_1_title",
+      "default": "Essential jewelry"
+    },
+    {
+      "type": "url",
+      "id": "mega_feature_1_link",
+      "label": "t:labels.mega_feature_1_link"
+    },
+    {
+      "type": "image_picker",
+      "id": "mega_feature_2_image",
+      "label": "t:labels.mega_feature_2_image"
+    },
+    {
+      "type": "text",
+      "id": "mega_feature_2_eyebrow",
+      "label": "t:labels.mega_feature_2_eyebrow",
+      "default": "New styles"
+    },
+    {
+      "type": "text",
+      "id": "mega_feature_2_title",
+      "label": "t:labels.mega_feature_2_title",
+      "default": "Scrunchie luxe"
+    },
+    {
+      "type": "url",
+      "id": "mega_feature_2_link",
+      "label": "t:labels.mega_feature_2_link"
+    }
+  ],
+  "presets": [{ "name": "t:general.main_header" }]
+}
+{% endschema %}

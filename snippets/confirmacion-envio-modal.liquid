@@ -1,0 +1,79 @@
+{% doc %}
+  Modal global de agradecimiento tras enviar un formulario de cliente. Como el envío
+  recarga la página, se abre al volver si la URL trae customer_posted=true y el id de
+  uno de los formularios de `data-form-ids`. Después limpia la URL para no repetirse.
+  Se renderiza una sola vez en el layout.
+
+  @example
+  {% render 'confirmacion-envio-modal' %}
+{% enddoc %}
+
+<dialog
+  class="m-auto w-[min(100%,26rem)] max-w-[calc(100vw-2rem)] rounded-2xl border-0 bg-quinta-canvas p-0 text-quinta-umber shadow-[0_24px_60px_-20px_rgba(78,54,41,0.35)] outline-hidden backdrop:bg-quinta-umber/50"
+  aria-labelledby="confirmacion-envio-titulo"
+  data-confirmacion-envio
+  data-form-ids="product-aviso-form"
+>
+  <div class="relative flex flex-col items-center gap-5 p-6 pt-8 text-center md:p-8">
+    <button
+      type="button"
+      class="absolute top-3 right-3 flex size-9 cursor-pointer items-center justify-center rounded-full border-0 bg-transparent text-quinta-umber/60 transition-colors hover:bg-quinta-sand hover:text-quinta-umber"
+      data-confirmacion-cerrar
+      aria-label="{{ 'confirmacion_envio.close' | t }}"
+    >
+      <svg class="size-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+        <path d="M4 4l8 8M12 4l-8 8" />
+      </svg>
+    </button>
+
+    {% if shop.brand.logo %}
+      {{
+        shop.brand.logo
+        | image_url: width: 320
+        | image_tag: width: 160, loading: 'eager', alt: shop.name, class: 'w-40'
+      }}
+    {% endif %}
+
+    <div class="flex flex-col gap-2">
+      <h2
+        id="confirmacion-envio-titulo"
+        class="m-0 font-display text-[24px] leading-8 font-medium tracking-[-0.01em]"
+      >
+        {{ 'confirmacion_envio.title' | t }}
+      </h2>
+      <p class="m-0 text-sm leading-6 text-quinta-umber/70">
+        {{ 'confirmacion_envio.text' | t }}
+      </p>
+    </div>
+
+    <button
+      type="button"
+      class="inline-flex h-11 w-full cursor-pointer items-center justify-center rounded-full border-0 bg-quinta-umber px-5 font-[inherit] text-[12px] font-semibold tracking-[0.1em] text-quinta-canvas uppercase transition-colors hover:bg-quinta-teal"
+      data-confirmacion-cerrar
+      autofocus
+    >
+      {{ 'confirmacion_envio.action' | t }}
+    </button>
+  </div>
+</dialog>
+
+{% javascript %}
+  (() => {
+    const modal = document.querySelector('[data-confirmacion-envio]');
+    if (!modal) return;
+
+    modal.addEventListener('click', (event) => {
+      if (event.target === modal || event.target.closest('[data-confirmacion-cerrar]')) modal.close();
+    });
+
+    const url = new URL(window.location.href);
+    const formIds = modal.dataset.formIds.split(',');
+    if (url.searchParams.get('customer_posted') !== 'true') return;
+    if (!formIds.includes(url.hash.slice(1))) return;
+
+    url.searchParams.delete('customer_posted');
+    url.hash = '';
+    window.history.replaceState({}, '', url);
+    modal.showModal();
+  })();
+{% endjavascript %}

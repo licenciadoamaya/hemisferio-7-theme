@@ -1,0 +1,155 @@
+{% doc %}
+  Galería principal del producto en formato 9:16, con scroll snap, zoom al pasar
+  el cursor (escritorio) y lightbox. Sincroniza con `_product-paginacion-galeria`
+  mediante eventos `product-galeria:*` a nivel de documento.
+
+  @example
+  {% content_for 'block', type: '_product-galeria', id: 'galeria' %}
+{% enddoc %}
+
+<product-galeria class="block" data-section-id="{{ section.id }}" {{ block.shopify_attributes }}>
+  <div class="relative overflow-hidden rounded-xl bg-quinta-sand">
+    <div
+      class="flex snap-x snap-mandatory overflow-x-auto scroll-smooth [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+      data-track
+    >
+      {%- for image in product.images -%}
+        <div
+          class="group/slide relative aspect-[9/16] max-h-[calc(100svh-6rem)] w-full shrink-0 snap-center overflow-hidden"
+          data-slide
+          data-zoom-src="{{ image | image_url: width: 2000 }}"
+          data-alt="{{ image.alt | escape }}"
+        >
+          {{
+            image
+            | image_url: width: 1200
+            | image_tag:
+              loading: 'lazy',
+              sizes: '(min-width: 1024px) 45vw, 100vw',
+              alt: image.alt,
+              class: 'absolute inset-0 h-full! w-full object-cover transition-transform duration-200 ease-out motion-reduce:transition-none'
+          }}
+        </div>
+      {%- else -%}
+        <div class="relative grid aspect-[9/16] max-h-[calc(100svh-6rem)] w-full shrink-0 place-items-center">
+          {{ 'product-1' | placeholder_svg_tag: 'size-1/3 text-quinta-umber/20' }}
+        </div>
+      {%- endfor -%}
+    </div>
+
+    {%- if product.images.size > 0 -%}
+      <button
+        type="button"
+        class="absolute right-3 bottom-3 z-10 flex cursor-pointer items-center gap-1.5 rounded-full border-0 bg-white/90 px-3 py-1.5 text-[11px] font-semibold text-quinta-umber shadow-[0_8px_24px_-4px_rgba(78,54,41,0.06)] outline-hidden focus-visible:shadow-[0_0_0_3px_rgba(0,159,158,0.45)]"
+        data-zoom-open
+      >
+        {% render 'product-icon', name: 'zoom', class: 'size-3.5' %}
+        {{ 'product_page.gallery.zoom' | t }}
+      </button>
+    {%- endif -%}
+  </div>
+
+  <dialog
+    class="m-auto max-h-[100svh] max-w-[100vw] border-0 bg-transparent p-0 outline-hidden backdrop:bg-quinta-umber/80"
+    data-lightbox
+  >
+    <img alt="" width="1125" height="2000" class="block max-h-[100svh] max-w-[100vw] object-contain" data-lightbox-img>
+    <button
+      type="button"
+      class="absolute top-4 right-4 grid size-10 cursor-pointer place-items-center rounded-full border-0 bg-white/90 text-quinta-umber outline-hidden"
+      data-lightbox-close
+      aria-label="{{ 'product_page.gallery.close' | t }}"
+    >
+      {% render 'product-icon', name: 'x', class: 'size-4' %}
+    </button>
+  </dialog>
+</product-galeria>
+
+{% javascript %}
+  if (!customElements.get('product-galeria')) {
+    class ProductGaleria extends HTMLElement {
+      connectedCallback() {
+        this.track = this.querySelector('[data-track]');
+        this.slides = Array.from(this.querySelectorAll('[data-slide]'));
+        this.lightbox = this.querySelector('[data-lightbox]');
+        this.current = 0;
+        this.canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+        this.onScroll = () => {
+          cancelAnimationFrame(this.raf);
+          this.raf = requestAnimationFrame(() => {
+            const index = Math.round(this.track.scrollLeft / this.track.clientWidth);
+            if (index !== this.current) {
+              this.current = index;
+              this.announce();
+            }
+          });
+        };
+        this.onGoto = (event) => {
+          if (event.detail.sectionId !== this.dataset.sectionId) return;
+          this.goTo(event.detail.index);
+        };
+
+        this.track.addEventListener('scroll', this.onScroll, { passive: true });
+        document.addEventListener('product-galeria:goto', this.onGoto);
+
+        this.slides.forEach((slide) => {
+          const img = slide.querySelector('img');
+          if (!img || !this.canHover) return;
+          slide.addEventListener('mouseenter', () => { img.style.transform = 'scale(2)'; });
+          slide.addEventListener('mousemove', (event) => {
+            const rect = slide.getBoundingClientRect();
+            const x = ((event.clientX - rect.left) / rect.width) * 100;
+            const y = ((event.clientY - rect.top) / rect.height) * 100;
+            img.style.transformOrigin = x + '% ' + y + '%';
+          });
+          slide.addEventListener('mouseleave', () => { img.style.transform = ''; });
+        });
+
+        this.querySelector('[data-zoom-open]')?.addEventListener('click', () => this.openLightbox());
+        this.querySelector('[data-lightbox-close]')?.addEventListener('click', () => this.lightbox.close());
+        this.lightbox?.addEventListener('click', (event) => {
+          if (event.target === this.lightbox) this.lightbox.close();
+        });
+
+        this.announce();
+      }
+
+      disconnectedCallback() {
+        document.removeEventListener('product-galeria:goto', this.onGoto);
+      }
+
+      goTo(index) {
+        const slide = this.slides[index];
+        if (!slide) return;
+        this.track.scrollTo({ left: slide.offsetLeft, behavior: 'smooth' });
+      }
+
+      announce() {
+        document.dispatchEvent(
+          new CustomEvent('product-galeria:change', {
+            detail: { sectionId: this.dataset.sectionId, index: this.current },
+          })
+        );
+      }
+
+      openLightbox() {
+        const slide = this.slides[this.current];
+        if (!slide || !this.lightbox) return;
+        const img = this.lightbox.querySelector('[data-lightbox-img]');
+        img.src = slide.dataset.zoomSrc;
+        img.alt = slide.dataset.alt || '';
+        this.lightbox.showModal();
+      }
+    }
+
+    customElements.define('product-galeria', ProductGaleria);
+  }
+{% endjavascript %}
+
+{% schema %}
+{
+  "name": "Galería de producto",
+  "settings": []
+}
+{% endschema %}

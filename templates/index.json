@@ -1,0 +1,381 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main_slide_PrjPTJ": {
+      "type": "main-slide",
+      "blocks": {
+        "video_9YRYn3": {
+          "type": "video",
+          "settings": {
+            "video": "shopify://files/videos/quinta-estacion-natalia-221126.mp4",
+            "video_url": "",
+            "video_autoplay": false,
+            "video_loop": true,
+            "video_controls": true,
+            "link": ""
+          }
+        },
+        "text_image_AhrTMJ": {
+          "type": "text_image",
+          "settings": {
+            "content_layout": "overlay",
+            "split_media_side": "right",
+            "overlay_position": "bottom",
+            "image": "shopify://shop_images/image_3afb658a-d9b1-435d-9cbd-1ac670dc3f1d.png",
+            "image_mobile": "shopify://shop_images/Elegancia_urbana_en_cuero_marron.png",
+            "eyebrow": "",
+            "heading": "",
+            "heading_tag": "h2",
+            "text": "",
+            "text_alignment": "left",
+            "cta_label": "",
+            "cta_link": "shopify://collections",
+            "cta_style": "primary"
+          }
+        },
+        "text_image_ULtp3Q": {
+          "type": "text_image",
+          "settings": {
+            "content_layout": "overlay",
+            "split_media_side": "right",
+            "overlay_position": "bottom",
+            "image": "shopify://shop_images/image_9c480d9b-dc95-4c6b-8a2e-0dd3f9b2a389.png",
+            "image_mobile": "shopify://shop_images/Moda_en_blush_ante_muro_de_piedra.png",
+            "eyebrow": "",
+            "heading": "",
+            "heading_tag": "h2",
+            "text": "",
+            "text_alignment": "left",
+            "cta_label": "",
+            "cta_link": "shopify://collections",
+            "cta_style": "primary"
+          }
+        }
+      },
+      "block_order": [
+        "video_9YRYn3",
+        "text_image_AhrTMJ",
+        "text_image_ULtp3Q"
+      ],
+      "name": "Main slide",
+      "settings": {
+        "aria_label": "Carrusel principal",
+        "height": "large",
+        "autoplay": true,
+        "autoplay_speed": 12,
+        "loop": true,
+        "show_arrows": true,
+        "show_dots": true,
+        "overlay_opacity": 40,
+        "lazy_media": true,
+        "pause_offscreen": true,
+        "max_autoplay_videos": 1,
+        "mobile_media": "prefer_image"
+      }
+    },
+    "capsula": {
+      "type": "capsula-semanal",
+      "blocks": {
+        "product_iEzUCw": {
+          "type": "product",
+          "settings": {
+            "product": "montana-dress",
+            "eyebrow": "",
+            "badge": "",
+            "stock_note": "",
+            "description": "",
+            "destacada": false,
+            "cta_style": "dark",
+            "cta_label": "Ver ficha"
+          }
+        },
+        "product_VGiJi7": {
+          "type": "product",
+          "settings": {
+            "product": "blusa-armonia",
+            "eyebrow": "",
+            "badge": "",
+            "stock_note": "",
+            "description": "",
+            "destacada": false,
+            "cta_style": "dark",
+            "cta_label": "Ver ficha"
+          }
+        },
+        "product_QbrrQ4": {
+          "type": "product",
+          "settings": {
+            "product": "falda-tafeta-de-bolero",
+            "eyebrow": "Destacado",
+            "badge": "",
+            "stock_note": "",
+            "description": "",
+            "destacada": false,
+            "cta_style": "dark",
+            "cta_label": "Ver ficha"
+          }
+        }
+      },
+      "block_order": [
+        "product_iEzUCw",
+        "product_VGiJi7",
+        "product_QbrrQ4"
+      ],
+      "settings": {
+        "tree_side": "left",
+        "eyebrow": "",
+        "eyebrow_secondary": "",
+        "heading": "December Essentials",
+        "origin": "@quintaestacionpanama",
+        "note": ""
+      }
+    },
+    "ocasion_editorial_PKpajV": {
+      "type": "ocasion-editorial",
+      "blocks": {
+        "ocasion_LcNtNr": {
+          "type": "ocasion",
+          "settings": {
+            "image": "shopify://shop_images/image_dc2c9e0e-5194-491e-8cc0-e7ac410d6c9a.png",
+            "heading": "I have an event",
+            "text": "Looks especiales para ocasiones que merecen algo diferente.",
+            "cta_label": "Descubrir la selección",
+            "cta_link": "shopify://collections/new-arrivals",
+            "image_position": "left"
+          }
+        }
+      },
+      "block_order": [
+        "ocasion_LcNtNr"
+      ],
+      "name": "Ocasión editorial",
+      "settings": {
+        "tree_side": "right"
+      }
+    },
+    "ocasion_editorial_9jHbYj": {
+      "type": "ocasion-editorial",
+      "blocks": {
+        "ocasion_ihKFey": {
+          "type": "ocasion",
+          "settings": {
+            "image": "shopify://shop_images/editorial-de-chaqueta-londra-en-un-jard-n-tropical.png",
+            "heading": "Effortless chic",
+            "text": "Piezas modernas, versátiles y sofisticadas para todos los días",
+            "cta_label": "Descubrir los esenciales",
+            "cta_link": "https://quintaestacion.com/collections/everyday-essentials",
+            "image_position": "right"
+          }
+        }
+      },
+      "block_order": [
+        "ocasion_ihKFey"
+      ],
+      "name": "Ocasión editorial",
+      "settings": {
+        "tree_side": "right"
+      }
+    },
+    "beneficios": {
+      "type": "beneficios-tienda",
+      "blocks": {
+        "beneficio_envio": {
+          "type": "beneficio",
+          "settings": {
+            "icono": "truck",
+            "acento": true,
+            "titulo": "Envío 24/48h",
+            "texto": "En Ciudad de Panamá"
+          }
+        },
+        "beneficio_cambios": {
+          "type": "beneficio",
+          "settings": {
+            "icono": "returns",
+            "acento": false,
+            "titulo": "Cambios fáciles",
+            "texto": "30 días, prendas sin uso"
+          }
+        },
+        "beneficio_boutique": {
+          "type": "beneficio",
+          "settings": {
+            "icono": "store",
+            "acento": true,
+            "titulo": "Boutique de diseñador",
+            "texto": "Prueba en tienda"
+          }
+        },
+        "beneficio_pago": {
+          "type": "beneficio",
+          "settings": {
+            "icono": "lock",
+            "acento": false,
+            "titulo": "Pago seguro",
+            "texto": "Yappy, Clave, Visa"
+          }
+        }
+      },
+      "block_order": [
+        "beneficio_envio",
+        "beneficio_cambios",
+        "beneficio_boutique",
+        "beneficio_pago"
+      ],
+      "settings": {
+        "tree_side": "left"
+      }
+    },
+    "shop_the_look": {
+      "type": "shop-the-look",
+      "blocks": {
+        "piece_1": {
+          "type": "piece",
+          "settings": {
+            "product": "chaqueta-rebecca",
+            "eyebrow": "",
+            "x": 50,
+            "y": 20
+          }
+        },
+        "piece_3": {
+          "type": "piece",
+          "settings": {
+            "product": "pantalon-cargo",
+            "eyebrow": "",
+            "x": 53,
+            "y": 57
+          }
+        }
+      },
+      "block_order": [
+        "piece_1",
+        "piece_3"
+      ],
+      "settings": {
+        "image": "shopify://shop_images/look-rosado-con-m-s-margen-para-shop-the-look.png",
+        "eyebrow": "",
+        "eyebrow_secondary": "",
+        "heading": "Shop the look",
+        "subheading": "",
+        "look_label": "",
+        "look_sublabel": "",
+        "look_title": "Look recomendado",
+        "panel_title": "Comprar look completo",
+        "panel_subtitle": "Añadir individualmente o en pack",
+        "pack_label": "",
+        "bundle_note": "Envío gratuito en compra combinada",
+        "bundle_discount": 0,
+        "advisor_link": ""
+      }
+    },
+    "alta_rotacion_iWrRYF": {
+      "type": "alta-rotacion",
+      "blocks": {
+        "tab_dUN4rD": {
+          "type": "tab",
+          "settings": {
+            "label": "Everyday Essentials",
+            "collection": "esenciales-destacados-de-portada"
+          }
+        },
+        "tab_BHLHJ9": {
+          "type": "tab",
+          "settings": {
+            "label": "Wedding",
+            "collection": "wedding"
+          }
+        },
+        "tab_GUwjdp": {
+          "type": "tab",
+          "settings": {
+            "label": "Work Wear",
+            "collection": "work-wear"
+          }
+        },
+        "tab_Ea94em": {
+          "type": "tab",
+          "settings": {
+            "label": "It Girl’s Closet",
+            "collection": "it-girl-s-closet"
+          }
+        }
+      },
+      "block_order": [
+        "tab_dUN4rD",
+        "tab_BHLHJ9",
+        "tab_GUwjdp",
+        "tab_Ea94em"
+      ],
+      "name": "Alta rotación",
+      "settings": {
+        "eyebrow": "",
+        "heading": "Tus esenciales de todos los días",
+        "button_label": "Ver todas las piezas",
+        "button_style": "outline"
+      }
+    },
+    "tiendas_aEKp7d": {
+      "type": "tiendas",
+      "blocks": {
+        "tienda_zX9rGQ": {
+          "type": "tienda",
+          "settings": {
+            "image": "shopify://shop_images/foto-quinta-estacion-3_09a19af8-395f-454c-9838-f2ac9f3e63f3.jpg",
+            "eyebrow": "",
+            "name": "San Francisco",
+            "address": "Calle 75 con Avenida Los Fundadores, San Francisco. Ciudad de Panamá",
+            "hours": "Lunes a sábado de 10:00 a. m. a 6:00 p. m. · Domingos: Cerrado",
+            "note": "Teléfono: 394-3380 · WhatsApp: 6545-5007",
+            "primary_label": "Llamar",
+            "primary_url": "tel:+5073973380",
+            "secondary_label": "WhatsApp",
+            "secondary_url": "https://wa.me/50765676334"
+          }
+        },
+        "tienda_WNTD6n": {
+          "type": "tienda",
+          "settings": {
+            "image": "shopify://shop_images/foto-quinta-estacion-2.jpg",
+            "eyebrow": "",
+            "name": "Costa del Este",
+            "address": "Town Center, Av. Paseo del Mar, local R2-413, planta baja (frente al parking, entrada Caracol).",
+            "hours": "Lunes a sábado de 10:00 a. m. a 8:00 p. m. · Domingos de 11:00 a. m. a 7:00 p. m.",
+            "note": "Teléfono: 397-8676 · WhatsApp: 6567-6334",
+            "primary_label": "Llamar",
+            "primary_url": "tel:+5073973380",
+            "secondary_label": "WhatsApp",
+            "secondary_url": "https://wa.me/50765676334"
+          }
+        }
+      },
+      "block_order": [
+        "tienda_zX9rGQ",
+        "tienda_WNTD6n"
+      ],
+      "name": "Tiendas",
+      "settings": {
+        "tree_side": "right",
+        "aria_label": "Nuestras tiendas"
+      }
+    }
+  },
+  "order": [
+    "main_slide_PrjPTJ",
+    "capsula",
+    "ocasion_editorial_PKpajV",
+    "ocasion_editorial_9jHbYj",
+    "beneficios",
+    "shop_the_look",
+    "alta_rotacion_iWrRYF",
+    "tiendas_aEKp7d"
+  ]
+}

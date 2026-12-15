@@ -1,0 +1,154 @@
+{% doc %}
+  Estado para colecciones sin productos: perchero animado con prendas, aviso de
+  que pronto habrá novedades y categorías recomendadas. Las categorías sin
+  productos, o iguales a la colección actual, no se muestran.
+
+  @param {object} [categorias] - Lista de colecciones recomendadas
+  @param {string} [coleccion_actual] - Handle de la colección que se está viendo
+
+  @example
+  {% render 'coleccion-vacia', categorias: section.settings.coleccion_vacia_categorias, coleccion_actual: coleccion.handle %}
+{% enddoc %}
+
+{%- capture tarjetas -%}
+  {%- for categoria in categorias -%}
+    {%- if categoria.handle == coleccion_actual -%}
+      {%- continue -%}
+    {%- endif -%}
+    {%- if categoria.all_products_count == 0 -%}
+      {%- continue -%}
+    {%- endif -%}
+    <li class="w-[calc(50%-0.375rem)] md:w-44">
+      <a class="group block text-quinta-umber no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-quinta-umber" href="{{ categoria.url }}">
+        <span class="block aspect-[3/4] overflow-hidden rounded-2xl bg-quinta-sand">
+          {%- if categoria.featured_image -%}
+            {{
+              categoria.featured_image
+              | image_url: width: 480
+              | image_tag:
+                class: 'block h-full! w-full object-cover transition-transform duration-500 group-hover:scale-105',
+                loading: 'lazy',
+                widths: '240, 360, 480',
+                sizes: '(min-width: 768px) 176px, 50vw'
+            }}
+          {%- endif -%}
+        </span>
+        <span class="mt-3 block text-center text-[12px] font-semibold uppercase tracking-[0.08em] group-hover:text-quinta-teal">
+          {{- categoria.title | escape -}}
+        </span>
+      </a>
+    </li>
+  {%- endfor -%}
+{%- endcapture -%}
+
+<div class="coleccion-vacia mx-auto! flex w-full max-w-4xl flex-col items-center py-6 text-center md:py-10">
+  <svg class="coleccion-vacia__perchero block h-auto! w-full max-w-[30rem]" viewBox="0 0 480 215" fill="none" aria-hidden="true">
+    <path class="stroke-quinta-umber" stroke-width="3" stroke-linecap="round" d="M24 12H456"/>
+
+    <g transform="translate(70 12)">
+      <g class="coleccion-vacia__prenda">
+        <path class="stroke-quinta-umber" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M-5 3a4 4 0 1 1 5 4v7M-26 27 0 14l26 13"/>
+        <path class="fill-quinta-teal stroke-quinta-umber" stroke-width="1.5" stroke-linejoin="round" d="M-14 24-26 32l6 18 7-4 2 24-23 124h68L11 70l2-24 7 4 6-18-12-8c-6 7-22 7-28 0Z"/>
+      </g>
+    </g>
+
+    <g transform="translate(155 12)">
+      <g class="coleccion-vacia__prenda">
+        <path class="stroke-quinta-umber" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M-5 3a4 4 0 1 1 5 4v7M-26 27 0 14l26 13"/>
+        <path class="fill-quinta-sand stroke-quinta-umber" stroke-width="1.5" stroke-linejoin="round" d="M-16 24-40 38l-5 54 14 2 3-36-2 66h60l-2-66 3 36 14-2-5-54-24-14c-7 8-25 8-32 0Z"/>
+      </g>
+    </g>
+
+    <g transform="translate(240 12)">
+      <g class="coleccion-vacia__prenda">
+        <path class="stroke-quinta-umber" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M-5 3a4 4 0 1 1 5 4v7M-26 27 0 14l26 13H-26"/>
+        <path class="fill-quinta-gold stroke-quinta-umber" stroke-width="1.5" stroke-linejoin="round" d="M-22 34h44l20 112h-84Z"/>
+        <path class="stroke-quinta-umber" stroke-width="1" stroke-linecap="round" d="m-10 42-8 96M10 42l8 96M0 42v96"/>
+      </g>
+    </g>
+
+    <g transform="translate(325 12)">
+      <g class="coleccion-vacia__prenda">
+        <path class="stroke-quinta-umber" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M-5 3a4 4 0 1 1 5 4v7M-26 27 0 14l26 13H-26"/>
+        <path class="fill-quinta-umber stroke-quinta-umber" stroke-width="1.5" stroke-linejoin="round" d="M-22 34h44l6 150H6L0 82l-6 102h-22Z"/>
+      </g>
+    </g>
+
+    <g transform="translate(410 12)">
+      <g class="coleccion-vacia__prenda coleccion-vacia__prenda--proxima">
+        <path class="stroke-quinta-umber" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M-5 3a4 4 0 1 1 5 4v7M-26 27 0 14l26 13"/>
+        <path class="stroke-quinta-umber" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="5 5" d="M-14 24-26 32l6 18 7-4 2 24-23 124h68L11 70l2-24 7 4 6-18-12-8c-6 7-22 7-28 0Z"/>
+      </g>
+    </g>
+
+    <path class="coleccion-vacia__destello fill-quinta-gold" d="m370 40 3 9 9 3-9 3-3 9-3-9-9-3 9-3Z"/>
+    <path class="coleccion-vacia__destello coleccion-vacia__destello--tarde fill-quinta-gold" d="m452 78 2 6 6 2-6 2-2 6-2-6-6-2 6-2Z"/>
+  </svg>
+
+  <h2 class="m-0 mt-8! font-display text-[26px] leading-9 font-medium text-quinta-umber md:text-[34px] md:leading-[44px]">
+    {{ 'grid_productos.coleccion_vacia.heading' | t }}
+  </h2>
+  <p class="m-0 mt-3! max-w-md text-sm leading-7 text-quinta-muted md:text-base">
+    {{ 'grid_productos.coleccion_vacia.text' | t }}
+  </p>
+
+  {% if tarjetas != blank %}
+    <h3 class="m-0 mt-10! text-[11px] font-semibold uppercase tracking-[0.14em] text-quinta-umber md:mt-12!">
+      {{ 'grid_productos.coleccion_vacia.recommended' | t }}
+    </h3>
+    <ul class="m-0 mt-5! flex w-full list-none flex-wrap justify-center gap-3 p-0 md:gap-5">
+      {{ tarjetas }}
+    </ul>
+  {% endif %}
+</div>
+
+{% stylesheet %}
+  .coleccion-vacia__prenda {
+    animation: coleccion-vacia-vaiven 4.5s ease-in-out infinite alternate;
+  }
+  g:nth-of-type(2) > .coleccion-vacia__prenda {
+    animation-delay: -1.2s;
+  }
+  g:nth-of-type(3) > .coleccion-vacia__prenda {
+    animation-delay: -2.6s;
+  }
+  g:nth-of-type(4) > .coleccion-vacia__prenda {
+    animation-delay: -0.6s;
+  }
+  g:nth-of-type(5) > .coleccion-vacia__prenda {
+    animation-delay: -3.4s;
+  }
+  .coleccion-vacia__destello {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: coleccion-vacia-destello 2.8s ease-in-out infinite;
+  }
+  .coleccion-vacia__destello--tarde {
+    animation-delay: -1.4s;
+  }
+  @keyframes coleccion-vacia-vaiven {
+    from {
+      transform: rotate(-3deg);
+    }
+    to {
+      transform: rotate(3deg);
+    }
+  }
+  @keyframes coleccion-vacia-destello {
+    0%,
+    100% {
+      opacity: 0.15;
+      transform: scale(0.7);
+    }
+    50% {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .coleccion-vacia__prenda,
+    .coleccion-vacia__destello {
+      animation: none;
+    }
+  }
+{% endstylesheet %}

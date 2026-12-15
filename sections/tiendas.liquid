@@ -1,0 +1,319 @@
+{% comment %}
+  Tiendas: galería de fotos de las tiendas (un slide por bloque) junto a un
+  panel con la información de la tienda activa. Al cambiar de slide, cambia
+  también la información de la derecha. En móvil la info va debajo de la imagen.
+{% endcomment %}
+
+{% assign total = section.blocks.size %}
+
+<section
+  id="tiendas-{{ section.id }}"
+  data-tiendas
+  class="tiendas tree-host container py-12 md:pt-4 md:pb-10"
+  aria-roledescription="carrusel"
+  aria-label="{{ section.settings.aria_label | escape }}"
+>
+  {% render 'tree-accent', side: section.settings.tree_side %}
+  <div class="mx-auto grid max-w-[var(--page-width)] items-center gap-8 md:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] md:gap-12">
+    {% comment %} Galería {% endcomment %}
+    <div class="relative min-w-0">
+      <div
+        data-tiendas-track
+        class="tiendas__track flex outline-none aspect-[4/3] snap-x snap-mandatory overflow-x-auto rounded-2xl bg-quinta-sand md:aspect-[3/2]"
+        tabindex="0"
+      >
+        {% for bloque in section.blocks %}
+          <div
+            class="relative h-full w-full shrink-0 snap-center"
+            role="group"
+            aria-roledescription="diapositiva"
+            aria-label="{{ forloop.index }} / {{ total }}"
+            data-tiendas-slide
+            {{ bloque.shopify_attributes }}
+          >
+            {% if bloque.settings.image != blank %}
+              {% assign carga = 'lazy' %}
+              {% if forloop.first %}
+                {% assign carga = 'eager' %}
+              {% endif %}
+              {{
+                bloque.settings.image
+                | image_url: width: 1600
+                | image_tag:
+                  loading: carga,
+                  sizes: '(min-width: 768px) 60vw, 100vw',
+                  alt: bloque.settings.name,
+                  class: 'absolute inset-0 h-full! w-full object-cover'
+              }}
+            {% else %}
+              {{ 'image' | placeholder_svg_tag: 'absolute inset-0 h-full! w-full object-cover' }}
+            {% endif %}
+          </div>
+        {% endfor %}
+      </div>
+
+      {% if total > 1 %}
+        <button
+          type="button"
+          data-tiendas-prev
+          class="absolute top-1/2 left-3 flex size-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-quinta-umber shadow-md backdrop-blur-sm outline-none transition-colors hover:bg-white focus-visible:bg-white border-0"
+          aria-label="Tienda anterior"
+        >
+          <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6" /></svg>
+        </button>
+        <button
+          type="button"
+          data-tiendas-next
+          class="absolute top-1/2 right-3 flex size-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-quinta-umber shadow-md backdrop-blur-sm outline-none transition-colors hover:bg-white focus-visible:bg-white border-0"
+          aria-label="Tienda siguiente"
+        >
+          <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+        </button>
+
+        <div class="absolute inset-x-0 bottom-3 flex justify-center gap-2">
+          {% for bloque in section.blocks %}
+            <button
+              type="button"
+              data-tiendas-dot
+              class="h-2 w-2 rounded-full bg-white/50 outline-none transition-all aria-[current=true]:w-6 aria-[current=true]:bg-white border-0"
+              aria-label="Ir a {{ bloque.settings.name | escape }}"
+            ></button>
+          {% endfor %}
+        </div>
+      {% endif %}
+    </div>
+
+    {% comment %} Información: todos los paneles ocupan la misma celda y solo se muestra el activo {% endcomment %}
+    <div class="grid min-w-0" aria-live="polite">
+      {% for bloque in section.blocks %}
+        <div
+          data-tiendas-info
+          class="tiendas__info relative z-10 col-start-1 row-start-1 rounded-2xl bg-quinta-canvas/95 p-5 shadow-[0_8px_30px_-12px_rgba(78,54,41,0.12)] backdrop-blur-sm transition-opacity duration-300 md:p-6 motion-reduce:transition-none"
+          {% unless forloop.first %}
+            aria-hidden="true" inert
+          {% endunless %}
+        >
+          {% if bloque.settings.eyebrow != blank %}
+            <p class="m-0 text-[11px] font-medium tracking-[0.2em] text-quinta-teal uppercase">{{ bloque.settings.eyebrow | escape }}</p>
+          {% endif %}
+
+          <h2 class="m-0 mt-2 font-display text-[28px] leading-9 font-medium tracking-[-0.01em] text-quinta-umber md:text-[40px] md:leading-12">
+            {{ bloque.settings.name | escape }}
+          </h2>
+
+          <div class="mt-5 flex flex-col gap-1.5 text-sm leading-6">
+            {% if bloque.settings.address != blank %}
+              <p class="m-0 font-medium text-quinta-umber">{{ bloque.settings.address | escape }}</p>
+            {% endif %}
+            {% if bloque.settings.hours != blank %}
+              <p class="m-0 text-quinta-umber/80">{{ bloque.settings.hours | escape }}</p>
+            {% endif %}
+            {% if bloque.settings.note != blank %}
+              <p class="m-0 font-medium text-quinta-teal">{{ bloque.settings.note | escape }}</p>
+            {% endif %}
+          </div>
+
+          {% if bloque.settings.primary_label != blank or bloque.settings.secondary_label != blank %}
+            <div class="mt-6 flex flex-wrap gap-3">
+              {% if bloque.settings.primary_label != blank %}
+                <a
+                  href="{{ bloque.settings.primary_url | default: '#' }}"
+                  class="inline-flex items-center rounded-full bg-quinta-umber px-6 py-3 text-xs font-semibold tracking-[0.12em] whitespace-nowrap text-quinta-canvas uppercase no-underline outline-none transition-colors hover:bg-quinta-teal focus-visible:bg-quinta-teal"
+                >
+                  {{ bloque.settings.primary_label | escape }}
+                </a>
+              {% endif %}
+              {% if bloque.settings.secondary_label != blank %}
+                <a
+                  href="{{ bloque.settings.secondary_url | default: '#' }}"
+                  class="inline-flex items-center rounded-full border border-quinta-umber/20 bg-white px-6 py-3 text-xs font-semibold tracking-[0.12em] whitespace-nowrap text-quinta-umber uppercase no-underline outline-none transition-colors hover:border-quinta-umber/40 hover:bg-quinta-sand focus-visible:border-quinta-umber/40"
+                >
+                  {{ bloque.settings.secondary_label | escape }}
+                </a>
+              {% endif %}
+            </div>
+          {% endif %}
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% stylesheet %}
+  .tiendas__track {
+    scrollbar-width: none;
+    scroll-behavior: smooth;
+  }
+  .tiendas__track::-webkit-scrollbar {
+    display: none;
+  }
+  .tiendas__info[aria-hidden='true'] {
+    opacity: 0;
+    pointer-events: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .tiendas__track {
+      scroll-behavior: auto;
+    }
+  }
+{% endstylesheet %}
+
+{% javascript %}
+  (function () {
+    function init(root) {
+      if (root.dataset.tiendasReady) return;
+      root.dataset.tiendasReady = 'true';
+
+      var track = root.querySelector('[data-tiendas-track]');
+      var infos = root.querySelectorAll('[data-tiendas-info]');
+      var dots = root.querySelectorAll('[data-tiendas-dot]');
+      var count = infos.length;
+      var current = -1;
+
+      function show(index) {
+        if (index === current) return;
+        current = index;
+        infos.forEach(function (info, i) {
+          if (i === index) {
+            info.removeAttribute('aria-hidden');
+            info.removeAttribute('inert');
+          } else {
+            info.setAttribute('aria-hidden', 'true');
+            info.setAttribute('inert', '');
+          }
+        });
+        dots.forEach(function (dot, i) {
+          if (i === index) dot.setAttribute('aria-current', 'true');
+          else dot.removeAttribute('aria-current');
+        });
+      }
+
+      function goTo(index) {
+        var target = (index + count) % count;
+        track.scrollTo({ left: target * track.clientWidth });
+      }
+
+      var frame;
+      track.addEventListener(
+        'scroll',
+        function () {
+          cancelAnimationFrame(frame);
+          frame = requestAnimationFrame(function () {
+            show(Math.round(track.scrollLeft / track.clientWidth));
+          });
+        },
+        { passive: true }
+      );
+
+      track.addEventListener('keydown', function (event) {
+        if (event.key === 'ArrowRight') goTo(current + 1);
+        else if (event.key === 'ArrowLeft') goTo(current - 1);
+        else return;
+        event.preventDefault();
+      });
+
+      var prev = root.querySelector('[data-tiendas-prev]');
+      var next = root.querySelector('[data-tiendas-next]');
+      if (prev) prev.addEventListener('click', function () { goTo(current - 1); });
+      if (next) next.addEventListener('click', function () { goTo(current + 1); });
+      dots.forEach(function (dot, i) {
+        dot.addEventListener('click', function () { goTo(i); });
+      });
+
+      // Mantiene el slide activo al redimensionar la ventana
+      window.addEventListener('resize', function () {
+        track.style.scrollBehavior = 'auto';
+        track.scrollLeft = Math.max(current, 0) * track.clientWidth;
+        track.style.scrollBehavior = '';
+      });
+
+      show(0);
+    }
+
+    function initAll() {
+      document.querySelectorAll('[data-tiendas]').forEach(init);
+    }
+
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initAll);
+    else initAll();
+    document.addEventListener('shopify:section:load', initAll);
+    document.addEventListener('shopify:block:select', function (event) {
+      var slide = event.target.closest('[data-tiendas-slide]');
+      var root = event.target.closest('[data-tiendas]');
+      if (!slide || !root) return;
+      var track = root.querySelector('[data-tiendas-track]');
+      track.scrollTo({ left: Array.prototype.indexOf.call(track.children, slide) * track.clientWidth });
+    });
+  })();
+{% endjavascript %}
+
+{% schema %}
+{
+  "name": "Tiendas",
+  "settings": [
+    {
+      "type": "select",
+      "id": "tree_side",
+      "label": "Árbol decorativo",
+      "options": [
+        { "value": "none", "label": "Sin árbol" },
+        { "value": "left", "label": "Izquierda" },
+        { "value": "right", "label": "Derecha" }
+      ],
+      "default": "right"
+    },
+    {
+      "type": "text",
+      "id": "aria_label",
+      "label": "Etiqueta de accesibilidad",
+      "default": "Nuestras tiendas"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "tienda",
+      "name": "Tienda",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Imagen de la tienda" },
+        {
+          "type": "text",
+          "id": "eyebrow",
+          "label": "Etiqueta superior",
+          "info": "Opcional. Déjalo vacío para ocultarla."
+        },
+        { "type": "text", "id": "name", "label": "Nombre", "default": "Costa del Este" },
+        {
+          "type": "text",
+          "id": "address",
+          "label": "Dirección",
+          "default": "Town Center, Av. Paseo del Mar, local R2-413, planta baja"
+        },
+        {
+          "type": "text",
+          "id": "hours",
+          "label": "Horario",
+          "default": "Lunes a sábado de 10:00 a. m. a 8:00 p. m. · Domingos de 11:00 a. m. a 7:00 p. m."
+        },
+        {
+          "type": "text",
+          "id": "note",
+          "label": "Nota destacada",
+          "default": "Teléfono: 397-3380 · WhatsApp: 6567-6334"
+        },
+        { "type": "header", "content": "Botones" },
+        { "type": "text", "id": "primary_label", "label": "Botón principal: texto", "default": "Llamar" },
+        { "type": "url", "id": "primary_url", "label": "Botón principal: enlace" },
+        { "type": "text", "id": "secondary_label", "label": "Botón secundario: texto", "default": "WhatsApp" },
+        { "type": "url", "id": "secondary_url", "label": "Botón secundario: enlace" }
+      ]
+    }
+  ],
+  "max_blocks": 12,
+  "presets": [
+    {
+      "name": "Tiendas",
+      "blocks": [{ "type": "tienda" }, { "type": "tienda" }]
+    }
+  ]
+}
+{% endschema %}

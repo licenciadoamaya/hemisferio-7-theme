@@ -1,0 +1,38 @@
+{% doc %}
+  Renders the brand tree illustration (arbol-de-fondo.svg, uploaded to Shopify Files)
+  as two small, fixed decorations pinned to opposite edges of the viewport:
+  bottom-left and top-right (mirrored).
+
+  Purely visual: hidden from assistive technologies, ignores pointer events and sits
+  behind the in-flow content (-z-10), so sections and text always paint above it.
+
+  @example
+  {% render 'background-tree' %}
+{% enddoc %}
+
+{% liquid
+  assign tree_url = 'arbol-de-fondo.svg' | file_url
+%}
+
+{% if tree_url != blank %}
+  <img
+    class="pointer-events-none fixed bottom-0 left-0 -z-10 w-28 opacity-30 select-none md:w-40 lg:w-52"
+    src="{{ tree_url }}"
+    alt=""
+    aria-hidden="true"
+    width="400"
+    height="400"
+    loading="lazy"
+    decoding="async"
+  >
+  <img
+    class="pointer-events-none fixed top-0 right-0 -z-10 w-28 -scale-x-100 opacity-30 select-none md:w-40 lg:w-52"
+    src="{{ tree_url }}"
+    alt=""
+    aria-hidden="true"
+    width="400"
+    height="400"
+    loading="lazy"
+    decoding="async"
+  >
+{% endif %}

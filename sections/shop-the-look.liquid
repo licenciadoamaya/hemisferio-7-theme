@@ -1,0 +1,579 @@
+{% comment %}
+  Shop the look: imagen de estilismo con puntos interactivos y lista de piezas
+  para añadir al carrito de forma individual o como look completo.
+  En móvil la lista va debajo de la imagen; en escritorio, a la derecha.
+{% endcomment %}
+
+{% liquid
+  assign piezas = 0
+  assign total_centimos = 0
+  for bloque in section.blocks
+    if bloque.settings.product != blank
+      assign piezas = piezas | plus: 1
+      assign variante = bloque.settings.product.selected_or_first_available_variant
+      if variante.available
+        assign total_centimos = total_centimos | plus: variante.price
+      endif
+    endif
+  endfor
+
+  assign descuento_centimos = section.settings.bundle_discount | times: 100
+%}
+
+<section
+  id="shop-look-{{ section.id }}"
+  data-shop-the-look
+  class="shop-look container py-12 md:pt-4 md:pb-10"
+  aria-labelledby="shop-look-titulo-{{ section.id }}"
+  data-currency="{{ cart.currency.iso_code }}"
+  data-discount="{{ descuento_centimos }}"
+  data-cart-add-url="{{ routes.cart_add_url }}.js"
+  data-cart-url="{{ routes.cart_url }}"
+  data-label-add="{{ 'shop_the_look.add' | t | escape }}"
+  data-label-remove="{{ 'shop_the_look.remove' | t | escape }}"
+  data-error-message="{{ 'shop_the_look.error' | t | escape }}"
+  data-empty-message="{{ 'shop_the_look.select_pieces' | t | escape }}"
+>
+  <div class="mx-auto max-w-[var(--page-width)]">
+    <header class="flex flex-col gap-4 pb-6 md:flex-row md:items-end md:justify-between md:gap-8">
+      <div class="min-w-0">
+        {% if section.settings.eyebrow != blank or section.settings.eyebrow_secondary != blank %}
+          <p class="m-0 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] font-semibold tracking-[0.14em] uppercase">
+            {% if section.settings.eyebrow != blank %}
+              <span class="text-quinta-teal">{{ section.settings.eyebrow | escape }}</span>
+            {% endif %}
+            {% if section.settings.eyebrow_secondary != blank %}
+              <span class="font-medium text-quinta-umber/50">{{ section.settings.eyebrow_secondary | escape }}</span>
+            {% endif %}
+          </p>
+        {% endif %}
+
+        <h2
+          id="shop-look-titulo-{{ section.id }}"
+          class="m-0 mt-2 font-display text-[28px] leading-9 font-medium tracking-[-0.01em] text-quinta-umber md:text-[40px] md:leading-12"
+        >
+          {{ section.settings.heading | escape }}
+        </h2>
+
+        {% if section.settings.subheading != blank %}
+          <p class="m-0 mt-2 max-w-xl text-sm leading-6 text-quinta-umber/60">{{ section.settings.subheading | escape }}</p>
+        {% endif %}
+      </div>
+
+      {% if piezas > 0 %}
+        <span
+          class="inline-flex w-fit shrink-0 items-center gap-2 rounded-full bg-quinta-sand/60 px-4 py-1.5 text-[11px] font-medium tracking-[0.14em] whitespace-nowrap text-quinta-umber uppercase"
+        >
+          <span class="size-1.5 bg-quinta-teal" aria-hidden="true"></span>
+          {{ 'shop_the_look.pieces_count' | t: count: piezas }}
+        </span>
+      {% endif %}
+    </header>
+
+    <div class="mt-8 grid gap-10 md:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] md:items-start md:gap-8">
+      {% comment %} Imagen del estilismo con puntos de compra {% endcomment %}
+      <div class="flex min-w-0 flex-col gap-3">
+        <div class="relative overflow-hidden rounded-2xl bg-quinta-sand"> 
+          {% if section.settings.image != blank %}
+            {{
+              section.settings.image
+              | image_url: width: 1400
+              | image_tag:
+                loading: 'lazy',
+                sizes: '(min-width: 768px) 55vw, 100vw',
+                class: 'block w-full h-auto!'
+            }}
+          {% endif %}
+
+          {% for bloque in section.blocks %}
+            {% if bloque.settings.product != blank %}
+              <button
+                type="button"
+                class="shop-look__hotspot absolute flex size-9 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white/95 text-lg leading-none text-quinta-umber shadow-md transition-transform duration-200 hover:scale-110 focus-visible:scale-110 motion-reduce:transition-none"
+                style="left: {{ bloque.settings.x }}%; top: {{ bloque.settings.y }}%"
+                aria-controls="shop-look-pieza-{{ bloque.id }}-{{ section.id }}"
+                aria-label="{{ 'shop_the_look.view_piece' | t: title: bloque.settings.product.title | escape }}"
+                data-look-hotspot
+              >
+                <span aria-hidden="true">+</span>
+              </button>
+            {% endif %}
+          {% endfor %}
+
+          {% if piezas > 0 %}
+            <div class="absolute inset-x-3 bottom-3 flex items-center justify-between gap-4 rounded-2xl bg-white/90 px-4 py-3 backdrop-blur-sm md:inset-x-5 md:bottom-5">
+              <p class="m-0 text-xs leading-5 font-medium tracking-[0.08em] text-quinta-umber uppercase md:text-[13px]">
+                {{ section.settings.look_title | escape }}
+              </p>
+              <p class="m-0 shrink-0 font-mono text-sm font-medium whitespace-nowrap text-quinta-teal">
+                {{ total_centimos | money }}
+              </p>
+            </div>
+          {% endif %}
+        </div>
+
+        {% if section.settings.look_label != blank %}
+          <div>
+            <p class="m-0 text-[11px] font-medium tracking-[0.16em] text-quinta-umber uppercase">{{ section.settings.look_label | escape }}</p>
+            {% if section.settings.look_sublabel != blank %}
+              <p class="m-0 text-xs text-quinta-umber/60">{{ section.settings.look_sublabel | escape }}</p>
+            {% endif %}
+          </div>
+        {% endif %}
+      </div>
+
+      {% comment %} Panel de piezas: lista, total y compra {% endcomment %}
+      <div class="overflow-hidden rounded-2xl bg-white">
+        <div class="flex items-start justify-between gap-4 px-5 pt-6 pb-4 md:px-6">
+          <div class="min-w-0">
+            <h3 class="m-0 font-display text-xl leading-7 font-medium text-quinta-umber md:text-2xl">
+              {{ section.settings.panel_title | escape }}
+            </h3>
+            {% if section.settings.panel_subtitle != blank %}
+              <p class="m-0 mt-1 text-xs text-quinta-umber/60">{{ section.settings.panel_subtitle | escape }}</p>
+            {% endif %}
+          </div>
+          {% if section.settings.pack_label != blank %}
+            <span class="shrink-0 text-[11px] font-semibold tracking-[0.12em] text-quinta-teal uppercase">
+              {{ section.settings.pack_label | escape }}
+            </span>
+          {% endif %}
+        </div>
+
+        <ul class="m-0 flex list-none flex-col gap-3 p-4 md:p-5">
+          {% for bloque in section.blocks %}
+            {% if bloque.settings.product != blank %}
+              {% liquid
+                assign producto = bloque.settings.product
+                assign variante = producto.selected_or_first_available_variant
+              %}
+              <li
+                id="shop-look-pieza-{{ bloque.id }}-{{ section.id }}"
+                class="shop-look__piece flex items-center gap-4 rounded-xl bg-quinta-canvas p-3 transition-shadow duration-300 md:p-4"
+                data-look-piece
+                data-variant-id="{{ variante.id }}"
+                data-price="{{ variante.price }}"
+                data-selected="{% if variante.available %}true{% else %}false{% endif %}"
+                {{ bloque.shopify_attributes }}
+              >
+                <div class="size-16 shrink-0 overflow-hidden rounded-lg bg-quinta-sand md:size-20">
+                  {% if producto.featured_image %}
+                    {{
+                      producto.featured_image
+                      | image_url: width: 240
+                      | image_tag:
+                        loading: 'lazy',
+                        sizes: '80px',
+                        alt: producto.title,
+                        class: 'size-full object-cover'
+                    }}
+                  {% endif %}
+                </div>
+
+                <div class="min-w-0 flex-1">
+                  {% if bloque.settings.eyebrow != blank %}
+                    <p class="m-0 text-[10px] font-medium tracking-[0.14em] text-quinta-umber/50 uppercase">
+                      {{ bloque.settings.eyebrow | escape }}
+                    </p>
+                  {% endif %}
+                  <a href="{{ producto.url }}" class="m-0 block text-[15px] leading-5 text-quinta-umber no-underline hover:text-quinta-teal">
+                    {{ producto.title | escape }}
+                  </a>
+                  <p class="m-0 mt-1 font-mono text-sm text-quinta-umber">{{ variante.price | money }}</p>
+                </div>
+
+                {% if variante.available %}
+                  <button
+                    type="button"
+                    class="shrink-0 rounded-full bg-quinta-umber/5 px-4 py-2 text-[11px] font-medium tracking-[0.12em] text-quinta-umber uppercase transition-colors hover:bg-quinta-umber hover:text-quinta-canvas aria-pressed:bg-quinta-umber aria-pressed:text-quinta-canvas"
+                    aria-pressed="true"
+                    data-look-toggle
+                  >
+                    {{ 'shop_the_look.remove' | t }}
+                  </button>
+                {% else %}
+                  <span class="shrink-0 text-[11px] font-medium tracking-[0.12em] text-quinta-umber/50 uppercase">
+                    {{ 'shop_the_look.sold_out' | t }}
+                  </span>
+                {% endif %}
+              </li>
+            {% endif %}
+          {% endfor %}
+        </ul>
+
+        <div class="flex flex-col gap-4 bg-quinta-canvas px-5 py-5 md:px-6">
+          <div class="flex items-baseline justify-between gap-4">
+            <p class="m-0 text-sm tracking-[0.04em] text-quinta-umber/70 uppercase">
+              {{ 'shop_the_look.total' | t }}
+            </p>
+            <p class="m-0 flex items-baseline gap-2 font-mono text-lg font-medium text-quinta-umber">
+              <s class="text-sm text-quinta-umber/50" data-look-total-before hidden></s>
+              <span data-look-total>{{ total_centimos | money }}</span>
+            </p>
+          </div>
+
+          {% if section.settings.bundle_note != blank %}
+            <p class="m-0 rounded-full bg-quinta-teal/10 px-4 py-2 text-center text-[11px] font-medium tracking-[0.1em] text-quinta-teal uppercase">
+              {{ section.settings.bundle_note | escape }}
+            </p>
+          {% endif %}
+
+          <button
+            type="button"
+            class="flex w-full items-center justify-center rounded-full bg-quinta-teal px-6 py-4 text-sm font-semibold tracking-[0.12em] text-white uppercase transition-colors hover:bg-quinta-teal-hover focus-visible:bg-quinta-teal-hover disabled:cursor-not-allowed disabled:opacity-50 motion-reduce:transition-none"
+            data-look-buy
+            data-look-cta
+            data-buy-label="{{ 'shop_the_look.buy_look' | t: total: '__TOTAL__' | escape }}"
+          >
+            {{ 'shop_the_look.buy_look' | t: total: total_centimos | money | escape }}
+          </button>
+
+          <p class="m-0 min-h-5 text-center text-xs text-quinta-umber/70" role="status" data-look-status></p>
+
+          {% if section.settings.advisor_link != blank %}
+            <a
+              href="{{ section.settings.advisor_link }}"
+              class="m-0 text-center text-xs font-medium tracking-[0.1em] text-quinta-umber uppercase underline underline-offset-4 hover:text-quinta-teal"
+            >
+              {{ 'shop_the_look.advisor' | t }}
+            </a>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  {% comment %} Barra fija: aparece al salir de la vista el botón principal {% endcomment %}
+  <div class="shop-look__sticky hidden fixed inset-x-0 bottom-0 z-40 bg-(--color-background)/95 px-[var(--page-margin)] py-3 shadow-[0_-8px_24px_-12px_rgba(78,54,41,0.2)] backdrop-blur-md md:block" data-look-sticky inert>
+    <div class="mx-auto flex max-w-[var(--page-width)] items-center justify-between gap-4">
+      <div class="min-w-0">
+        <p class="m-0 truncate text-xs font-semibold tracking-[0.1em] text-quinta-umber uppercase">
+          {{ 'shop_the_look.selected_look' | t }}
+        </p>
+        <p class="m-0 truncate text-[11px] text-quinta-umber/60">
+          {{ 'shop_the_look.pieces_count' | t: count: piezas }} · {{ 'shop_the_look.shipping_included' | t }}
+        </p>
+      </div>
+      <div class="flex shrink-0 items-center gap-4">
+        {% if section.settings.advisor_link != blank %}
+          <a href="{{ section.settings.advisor_link }}" class="hidden text-xs font-medium tracking-[0.1em] text-quinta-umber uppercase hover:text-quinta-teal md:inline">
+            {{ 'shop_the_look.advisor' | t }}
+          </a>
+        {% endif %}
+        <button
+          type="button"
+          class="rounded-full bg-quinta-teal px-5 py-3 text-xs font-semibold tracking-[0.12em] whitespace-nowrap text-white uppercase transition-colors hover:bg-quinta-teal-hover disabled:cursor-not-allowed disabled:opacity-50 md:px-6"
+          data-look-buy
+          data-buy-label="{{ 'shop_the_look.buy_now' | t: total: '__TOTAL__' | escape }}"
+        >
+          {{ 'shop_the_look.buy_now' | t: total: total_centimos | money | escape }}
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% stylesheet %}
+  /* Sin preflight de Tailwind, los botones conservan el borde y el contorno del navegador */
+  .shop-look button {
+    border: 0;
+    outline: none;
+  }
+
+  .shop-look__piece.is-active {
+    background-color: var(--color-quinta-sand);
+  }
+
+  .shop-look__piece[data-selected="false"] {
+    opacity: 0.6;
+  }
+
+  .shop-look__sticky {
+    transform: translateY(110%);
+    transition: transform 300ms ease;
+  }
+
+  .shop-look__sticky.is-visible {
+    transform: translateY(0);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .shop-look__sticky {
+      transition: none;
+    }
+  }
+{% endstylesheet %}
+
+{% javascript %}
+  (() => {
+    document.querySelectorAll('[data-shop-the-look]').forEach((root) => {
+      if (root.dataset.lookReady === 'true') return;
+      root.dataset.lookReady = 'true';
+
+      const piezas = Array.from(root.querySelectorAll('[data-look-piece]'));
+      const totalEl = root.querySelector('[data-look-total]');
+      const totalAntesEl = root.querySelector('[data-look-total-before]');
+      const botones = Array.from(root.querySelectorAll('[data-look-buy]'));
+      const estado = root.querySelector('[data-look-status]');
+      const sticky = root.querySelector('[data-look-sticky]');
+      const cta = root.querySelector('[data-look-cta]');
+      const descuento = Number(root.dataset.discount) || 0;
+      const formato = new Intl.NumberFormat(document.documentElement.lang || 'es', {
+        style: 'currency',
+        currency: root.dataset.currency || 'EUR'
+      });
+
+      const seleccionadas = () => piezas.filter((pieza) => pieza.dataset.selected === 'true');
+
+      const marcar = (pieza, seleccionada) => {
+        pieza.dataset.selected = String(seleccionada);
+        const boton = pieza.querySelector('[data-look-toggle]');
+
+        if (boton) {
+          boton.textContent = seleccionada ? root.dataset.labelRemove : root.dataset.labelAdd;
+          boton.setAttribute('aria-pressed', String(seleccionada));
+        }
+      };
+
+      const actualizar = () => {
+        const sel = seleccionadas();
+        const subtotal = sel.reduce((suma, pieza) => suma + Number(pieza.dataset.price), 0);
+        const aplicaPack = descuento > 0 && sel.length > 1 && sel.length === piezas.length;
+        const total = aplicaPack ? Math.max(0, subtotal - descuento) : subtotal;
+        const textoTotal = formato.format(total / 100);
+
+        totalEl.textContent = textoTotal;
+        totalAntesEl.hidden = !aplicaPack;
+        totalAntesEl.textContent = formato.format(subtotal / 100);
+
+        botones.forEach((boton) => {
+          boton.textContent = boton.dataset.buyLabel.replace('__TOTAL__', textoTotal);
+          boton.disabled = sel.length === 0;
+        });
+      };
+
+      piezas.forEach((pieza) => {
+        marcar(pieza, pieza.dataset.selected === 'true');
+
+        pieza.querySelector('[data-look-toggle]')?.addEventListener('click', () => {
+          marcar(pieza, pieza.dataset.selected !== 'true');
+          estado.textContent = '';
+          actualizar();
+        });
+      });
+
+      root.querySelectorAll('[data-look-hotspot]').forEach((hotspot) => {
+        hotspot.addEventListener('click', () => {
+          const pieza = document.getElementById(hotspot.getAttribute('aria-controls'));
+          if (!pieza) return;
+
+          piezas.forEach((item) => item.classList.toggle('is-active', item === pieza));
+
+          const comportamiento = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+          pieza.scrollIntoView({ behavior: comportamiento, block: 'nearest' });
+          pieza.querySelector('[data-look-toggle]')?.focus({ preventScroll: true });
+        });
+      });
+
+      const comprar = async () => {
+        const items = seleccionadas().map((pieza) => ({ id: Number(pieza.dataset.variantId), quantity: 1 }));
+
+        if (items.length === 0) {
+          estado.textContent = root.dataset.emptyMessage;
+          return;
+        }
+
+        botones.forEach((boton) => {
+          boton.disabled = true;
+        });
+        estado.textContent = '';
+
+        try {
+          const respuesta = await fetch(root.dataset.cartAddUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+            body: JSON.stringify({ items })
+          });
+
+          if (!respuesta.ok) throw new Error(`Cart add failed: ${respuesta.status}`);
+
+          if (document.querySelector('cart-drawer')) {
+            document.dispatchEvent(new CustomEvent('cart:updated'));
+            actualizar();
+          } else {
+            window.location.href = root.dataset.cartUrl;
+          }
+        } catch (error) {
+          estado.textContent = root.dataset.errorMessage;
+          actualizar();
+        }
+      };
+
+      botones.forEach((boton) => boton.addEventListener('click', comprar));
+
+      if (sticky && cta && 'IntersectionObserver' in window) {
+        let enSeccion = false;
+        let enCta = false;
+
+        const pintar = () => {
+          const visible = enSeccion && !enCta;
+          sticky.classList.toggle('is-visible', visible);
+          sticky.inert = !visible;
+        };
+
+        new IntersectionObserver(([entrada]) => {
+          enSeccion = entrada.isIntersecting;
+          pintar();
+        }).observe(root);
+
+        new IntersectionObserver(([entrada]) => {
+          enCta = entrada.isIntersecting;
+          pintar();
+        }).observe(cta);
+      }
+
+      actualizar();
+    });
+  })();
+{% endjavascript %}
+
+{% schema %}
+{
+  "name": "Shop the look",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Imagen del estilismo"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Etiqueta superior",
+      "default": "Editorial interactiva"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow_secondary",
+      "label": "Etiqueta secundaria",
+      "default": "Lookbook primavera"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Título",
+      "default": "Shop the look"
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Subtítulo",
+      "default": "Explora los puntos del estilismo para descubrir cada pieza de forma individual o adquirir el look completo."
+    },
+    {
+      "type": "text",
+      "id": "look_label",
+      "label": "Etiqueta sobre la imagen",
+      "default": "Boutique Quinta Estación"
+    },
+    {
+      "type": "text",
+      "id": "look_sublabel",
+      "label": "Subetiqueta sobre la imagen",
+      "default": "Colección de autor"
+    },
+    {
+      "type": "text",
+      "id": "look_title",
+      "label": "Nombre del look",
+      "default": "Estilismo completo edición limitada"
+    },
+    {
+      "type": "text",
+      "id": "panel_title",
+      "label": "Título del panel",
+      "default": "Piezas del estilismo"
+    },
+    {
+      "type": "text",
+      "id": "panel_subtitle",
+      "label": "Subtítulo del panel",
+      "default": "Añadir individualmente o en pack"
+    },
+    {
+      "type": "text",
+      "id": "pack_label",
+      "label": "Distintivo del pack",
+      "default": "Pack descuento"
+    },
+    {
+      "type": "text",
+      "id": "bundle_note",
+      "label": "Aviso de compra combinada",
+      "default": "Envío gratuito en compra combinada"
+    },
+    {
+      "type": "number",
+      "id": "bundle_discount",
+      "label": "Descuento del pack (€)",
+      "info": "Se aplica solo cuando están seleccionadas todas las piezas. Debe coincidir con el descuento configurado en Shopify.",
+      "default": 0
+    },
+    {
+      "type": "url",
+      "id": "advisor_link",
+      "label": "Enlace de asesoría con estilista"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "piece",
+      "name": "Pieza",
+      "settings": [
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Producto"
+        },
+        {
+          "type": "text",
+          "id": "eyebrow",
+          "label": "Etiqueta de la pieza",
+          "default": "Atelier"
+        },
+        {
+          "type": "range",
+          "id": "x",
+          "label": "Posición horizontal del punto",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "%",
+          "default": 50
+        },
+        {
+          "type": "range",
+          "id": "y",
+          "label": "Posición vertical del punto",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "%",
+          "default": 50
+        }
+      ]
+    }
+  ],
+  "max_blocks": 4,
+  "presets": [
+    {
+      "name": "Shop the look",
+      "blocks": [
+        { "type": "piece", "settings": { "eyebrow": "Atelier denim", "x": 47, "y": 45 } },
+        { "type": "piece", "settings": { "eyebrow": "Detalle cuerda", "x": 50, "y": 73 } },
+        { "type": "piece", "settings": { "eyebrow": "Artesanía", "x": 67, "y": 86 } }
+      ]
+    }
+  ]
+}
+{% endschema %}

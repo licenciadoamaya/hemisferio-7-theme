@@ -1,0 +1,373 @@
+{% comment %}
+  Carrito lateral. Se renderiza desde layout/theme.liquid en todas las páginas
+  menos /cart. Se abre con el botón de la bolsa o con el evento `cart:updated`
+  y vuelve a pedir la sección (Section Rendering API) al cambiar el carrito.
+
+  https://shopify.dev/docs/api/section-rendering
+{% endcomment %}
+
+{%- assign whatsapp_number = section.settings.whatsapp_number | strip -%}
+
+<cart-drawer
+  data-section-id="{{ section.id }}"
+  data-root-url="{{ routes.root_url }}"
+  data-change-url="{{ routes.cart_change_url }}.js"
+  data-cart-url="{{ routes.cart_url }}"
+  data-error-message="{{ 'cart_drawer.error' | t | escape }}"
+>
+  <dialog class="cart-drawer" scroll-lock aria-labelledby="cart-drawer-titulo">
+    <div
+      class="flex h-full flex-col text-quinta-umber"
+      data-cart-drawer-contenido
+      data-bolsa-etiqueta="{{ 'encabezado.cart' | t: count: cart.item_count | escape }}"
+    >
+      <header class="flex shrink-0 items-center justify-between gap-4 border-b border-quinta-sand px-5 py-4">
+        <h2 id="cart-drawer-titulo" class="m-0 font-display text-[22px] leading-7 font-medium text-quinta-umber">
+          {{ 'cart_drawer.title' | t: count: cart.item_count }}
+        </h2>
+        <button
+          type="button"
+          class="grid size-9 cursor-pointer place-items-center rounded-full border-0 bg-transparent p-0 text-quinta-umber outline-hidden hover:bg-quinta-sand/60 focus-visible:shadow-[0_0_0_3px_rgba(0,159,158,0.35)]"
+          aria-label="{{ 'cart_drawer.close' | t }}"
+          data-cart-drawer-close
+        >
+          {% render 'product-icon', name: 'x', class: 'size-4' %}
+        </button>
+      </header>
+
+      {%- if cart.item_count == 0 -%}
+        <div class="flex flex-1 flex-col items-center justify-center gap-4 px-6 text-center">
+          <span class="grid size-14 place-items-center rounded-full bg-quinta-sand/50 text-quinta-teal">
+            {% render 'product-icon', name: 'bag', class: 'size-6' %}
+          </span>
+          <p class="m-0 font-display text-[22px] leading-7 font-medium text-quinta-umber">{{ 'cart_page.empty.title' | t }}</p>
+          <p class="m-0 max-w-xs text-[14px] leading-6 text-quinta-umber/70">{{ 'cart_page.empty.text' | t }}</p>
+          <a
+            href="{{ routes.all_products_collection_url }}"
+            class="flex h-12 items-center justify-center rounded-full bg-quinta-teal px-6 text-[13px] font-semibold tracking-[0.08em] text-white uppercase no-underline outline-hidden transition-colors hover:bg-quinta-teal-hover focus-visible:shadow-[0_0_0_3px_rgba(0,159,158,0.35)]"
+          >
+            {{ 'cart_page.empty.cta' | t }}
+          </a>
+        </div>
+      {%- else -%}
+        {% comment %} Oculto por ahora: progreso de envío gratuito {% endcomment %}
+        {% comment %}
+          {% render 'cart-drawer-envio', threshold: section.settings.free_shipping_threshold %}
+        {% endcomment %}
+
+        <ul class="m-0 min-h-0 flex-1 list-none overflow-y-auto px-5 py-0" data-cart-drawer-lineas>
+          {%- for item in cart.items -%}
+            {% render 'cart-drawer-linea', item: item %}
+          {%- endfor -%}
+        </ul>
+
+        <footer class="flex shrink-0 flex-col gap-3 border-t border-quinta-sand px-5 pt-4 pb-5">
+          <p class="m-0 text-[12px] leading-4 text-red-700" role="alert" data-cart-drawer-error hidden></p>
+
+          {%- for discount in cart.cart_level_discount_applications -%}
+            <div class="flex items-center justify-between gap-4 text-[13px] leading-5 text-quinta-teal">
+              <span>{{ discount.title | escape }}</span>
+              <span class="font-semibold">−{{ discount.total_allocated_amount | money }}</span>
+            </div>
+          {%- endfor -%}
+
+          <div class="flex items-end justify-between gap-4">
+            <div class="flex flex-col">
+              <span class="text-[14px] leading-5 font-semibold text-quinta-umber">{{ 'cart_page.summary.total' | t }}</span>
+              <span class="text-[11px] leading-4 text-quinta-umber/50">{{ 'cart_page.summary.total_note' | t }}</span>
+            </div>
+            <span class="font-display text-[26px] leading-8 font-medium text-quinta-umber">{{ cart.total_price | money }}</span>
+          </div>
+
+          {%- if whatsapp_number != blank -%}
+            {%- capture whatsapp_url -%}{% render 'cart-whatsapp-url', whatsapp_number: whatsapp_number %}{%- endcapture -%}
+            <a
+              href="{{ whatsapp_url | strip }}"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="flex h-14 w-full items-center justify-center gap-2 rounded-full bg-quinta-teal px-6 text-[13px] font-semibold tracking-[0.08em] text-white uppercase no-underline outline-hidden transition-colors hover:bg-quinta-teal-hover focus-visible:shadow-[0_0_0_3px_rgba(0,159,158,0.35)]"
+            >
+              {% render 'product-icon', name: 'whatsapp', class: 'size-4' %}
+              {{- 'cart_page.summary.whatsapp' | t -}}
+            </a>
+          {%- else -%}
+            {%- form 'cart', cart -%}
+              <button
+                type="submit"
+                name="checkout"
+                class="flex h-14 w-full cursor-pointer items-center justify-center gap-2 rounded-full border-0 bg-quinta-teal px-6 text-[13px] font-semibold tracking-[0.08em] text-white uppercase outline-hidden transition-colors hover:bg-quinta-teal-hover focus-visible:shadow-[0_0_0_3px_rgba(0,159,158,0.35)]"
+              >
+                {% render 'product-icon', name: 'lock', class: 'size-4' %}
+                {{ 'cart_page.summary.checkout' | t }}
+              </button>
+            {%- endform -%}
+          {%- endif -%}
+
+          <a
+            href="{{ routes.cart_url }}"
+            class="self-center text-[12px] leading-4 text-quinta-umber/70 underline underline-offset-4 hover:text-quinta-teal"
+          >
+            {{ 'cart_drawer.view_cart' | t }}
+          </a>
+        </footer>
+      {%- endif -%}
+    </div>
+  </dialog>
+</cart-drawer>
+
+{% stylesheet %}
+  /* Sin preflight de Tailwind y con critical.css fuera de capas: el diálogo se estiliza aquí */
+  .cart-drawer {
+    position: fixed;
+    inset: 0 0 0 auto;
+    width: min(100vw, 28rem);
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background-color: var(--color-quinta-canvas);
+    box-shadow: -8px 0 32px -12px rgba(78, 54, 41, 0.25);
+    transform: translateX(100%);
+    transition:
+      transform 300ms ease,
+      overlay 300ms allow-discrete,
+      display 300ms allow-discrete;
+  }
+
+  .cart-drawer[open] {
+    transform: translateX(0);
+  }
+
+  .cart-drawer::backdrop {
+    background-color: rgba(78, 54, 41, 0);
+    transition:
+      background-color 300ms ease,
+      overlay 300ms allow-discrete,
+      display 300ms allow-discrete;
+  }
+
+  .cart-drawer[open]::backdrop {
+    background-color: rgba(78, 54, 41, 0.45);
+  }
+
+  @starting-style {
+    .cart-drawer[open] {
+      transform: translateX(100%);
+    }
+
+    .cart-drawer[open]::backdrop {
+      background-color: rgba(78, 54, 41, 0);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cart-drawer,
+    .cart-drawer::backdrop {
+      transition: none;
+    }
+  }
+{% endstylesheet %}
+
+{% javascript %}
+  if (!customElements.get('cart-drawer')) {
+    class CartDrawer extends HTMLElement {
+      connectedCallback() {
+        this.dialog = this.querySelector('dialog');
+        this.documentListeners = new AbortController();
+        const { signal } = this.documentListeners;
+
+        this.addEventListener('click', (event) => this.onClick(event));
+        this.addEventListener('change', (event) => this.onChange(event));
+
+        document.querySelectorAll('[data-bolsa]').forEach((bolsa) => bolsa.setAttribute('aria-haspopup', 'dialog'));
+
+        document.addEventListener('click', (event) => this.onBagClick(event), { signal });
+        document.addEventListener('cart:updated', () => this.onCartUpdated(), { signal });
+
+        // Al volver con el botón atrás la página puede venir de caché con un carrito antiguo.
+        window.addEventListener(
+          'pageshow',
+          (event) => {
+            if (event.persisted) this.refresh().catch(() => {});
+          },
+          { signal }
+        );
+
+        document.addEventListener(
+          'shopify:section:select',
+          (event) => {
+            if (event.detail.sectionId === this.dataset.sectionId) this.open();
+          },
+          { signal }
+        );
+        document.addEventListener(
+          'shopify:section:deselect',
+          (event) => {
+            if (event.detail.sectionId === this.dataset.sectionId) this.dialog.close();
+          },
+          { signal }
+        );
+      }
+
+      disconnectedCallback() {
+        this.documentListeners.abort();
+      }
+
+      open() {
+        if (!this.dialog.open) this.dialog.showModal();
+      }
+
+      onBagClick(event) {
+        const bolsa = event.target.closest('[data-bolsa]');
+        if (!bolsa || event.ctrlKey || event.metaKey || event.shiftKey) return;
+        event.preventDefault();
+        this.open();
+      }
+
+      async onCartUpdated() {
+        try {
+          await this.refresh();
+          this.open();
+        } catch (error) {
+          window.location.href = this.dataset.cartUrl;
+        }
+      }
+
+      onClick(event) {
+        if (event.target === this.dialog || event.target.closest('[data-cart-drawer-close]')) {
+          this.dialog.close();
+          return;
+        }
+
+        const step = event.target.closest('[data-qty-step]');
+        if (step) {
+          const line = step.closest('[data-line]');
+          const input = line.querySelector('[data-qty-input]');
+          const next = Math.max(1, Number(input.value || 1) + Number(step.dataset.qtyStep));
+          input.value = String(next);
+          this.changeLine(line.dataset.key, next);
+          return;
+        }
+
+        const remove = event.target.closest('[data-remove]');
+        if (remove) {
+          event.preventDefault();
+          this.changeLine(remove.closest('[data-line]').dataset.key, 0);
+        }
+      }
+
+      onChange(event) {
+        const input = event.target.closest('[data-qty-input]');
+        if (!input) return;
+        const quantity = Math.max(0, parseInt(input.value, 10) || 0);
+        this.changeLine(input.closest('[data-line]').dataset.key, quantity);
+      }
+
+      async changeLine(key, quantity) {
+        this.setBusy(true);
+        let errorMessage = '';
+
+        try {
+          const response = await fetch(this.dataset.changeUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+            body: JSON.stringify({ id: key, quantity }),
+          });
+          if (!response.ok) {
+            const error = await response.json().catch(() => ({}));
+            errorMessage = error.description || this.dataset.errorMessage;
+          }
+          await this.refresh();
+        } catch (error) {
+          errorMessage = this.dataset.errorMessage;
+        } finally {
+          this.setBusy(false);
+        }
+
+        this.showError(errorMessage);
+      }
+
+      async refresh() {
+        const response = await fetch(this.dataset.rootUrl + '?sections=' + encodeURIComponent(this.dataset.sectionId));
+        if (!response.ok) throw new Error('Cart drawer refresh failed: ' + response.status);
+
+        const sections = await response.json();
+        const html = new DOMParser().parseFromString(sections[this.dataset.sectionId], 'text/html');
+        const fresh = html.querySelector('[data-cart-drawer-contenido]');
+        const current = this.querySelector('[data-cart-drawer-contenido]');
+        if (!fresh || !current) throw new Error('Cart drawer content not found');
+
+        const restoreFocus = this.rememberFocus();
+        const scrollTop = this.querySelector('[data-cart-drawer-lineas]')?.scrollTop ?? 0;
+
+        current.replaceWith(fresh);
+
+        const lines = this.querySelector('[data-cart-drawer-lineas]');
+        if (lines) lines.scrollTop = scrollTop;
+        restoreFocus();
+
+        document.querySelectorAll('[data-bolsa-texto]').forEach((texto) => {
+          texto.textContent = fresh.dataset.bolsaEtiqueta;
+        });
+      }
+
+      // Al sustituir el contenido se pierde el foco: vuelve al mismo control de la línea o a cerrar.
+      rememberFocus() {
+        const active = document.activeElement;
+        const key = active?.closest?.('[data-line]')?.dataset.key;
+        let control = '';
+        if (key && active.dataset.qtyStep) control = '[data-qty-step="' + active.dataset.qtyStep + '"]';
+        else if (key && active.matches('[data-qty-input]')) control = '[data-qty-input]';
+
+        return () => {
+          if (!this.dialog.open) return;
+          const target = control
+            ? this.querySelector('[data-line][data-key="' + CSS.escape(key) + '"] ' + control)
+            : null;
+          (target || this.querySelector('[data-cart-drawer-close]'))?.focus();
+        };
+      }
+
+      showError(message) {
+        const error = this.querySelector('[data-cart-drawer-error]');
+        if (!error) return;
+        error.textContent = message;
+        error.hidden = !message;
+      }
+
+      setBusy(busy) {
+        const content = this.querySelector('[data-cart-drawer-contenido]');
+        content.setAttribute('aria-busy', String(busy));
+        content.style.opacity = busy ? '0.6' : '';
+        content.style.pointerEvents = busy ? 'none' : '';
+      }
+    }
+
+    customElements.define('cart-drawer', CartDrawer);
+  }
+{% endjavascript %}
+
+{% schema %}
+{
+  "name": "Carrito lateral",
+  "settings": [
+    { "type": "header", "content": "Envío gratuito" },
+    {
+      "type": "number",
+      "id": "free_shipping_threshold",
+      "label": "Importe mínimo para envío gratuito (0 desactiva la barra)",
+      "default": 50
+    },
+    { "type": "header", "content": "Compra" },
+    {
+      "type": "text",
+      "id": "whatsapp_number",
+      "label": "WhatsApp (prefijo internacional, sin +)",
+      "info": "Vacío muestra el botón de pago de Shopify",
+      "default": "50765676334"
+    }
+  ]
+}
+{% endschema %}

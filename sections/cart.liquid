@@ -1,0 +1,196 @@
+{% comment %}
+  Página de carrito (/cart). Compone bloques estáticos: progreso de envío,
+  líneas, producto recomendado, nota y resumen. Al cambiar cantidades vuelve a
+  pedir la sección (Section Rendering API) sin recargar la página.
+
+  https://shopify.dev/docs/storefronts/themes/architecture/templates/cart
+{% endcomment %}
+
+<cart-page
+  class="block"
+  data-section-id="{{ section.id }}"
+  data-change-url="{{ routes.cart_change_url }}.js"
+  data-add-url="{{ routes.cart_add_url }}.js"
+  data-discount-url="{{ routes.root_url }}discount/"
+  data-cart-url="{{ routes.cart_url }}"
+>
+  <div class="mx-auto w-full max-w-[var(--page-width)] px-[var(--page-margin)] pt-8 pb-16 md:pt-12 md:pb-24">
+    {% render 'cart-breadcrumb' %}
+
+    <header class="mt-6 mb-10 flex flex-col gap-2 md:mt-8 md:mb-14">
+      <h1 class="m-0 font-display text-[28px] leading-9 font-medium text-quinta-umber md:text-[40px] md:leading-12">
+        {{ section.settings.heading | escape }}
+      </h1>
+      {%- if section.settings.subheading != blank -%}
+        <p class="m-0 text-[14px] leading-6 text-quinta-umber/60">{{ section.settings.subheading | escape }}</p>
+      {%- endif -%}
+    </header>
+
+    {%- if cart.item_count == 0 -%}
+      {% render 'cart-vacio' %}
+    {%- else -%}
+      {%- form 'cart', cart, id: 'cart-form', class: 'flex flex-col gap-10 md:gap-14' -%}
+        {% comment %} Oculto por ahora: progreso de envío gratuito {% endcomment %}
+        {% comment %}
+          {% content_for 'block', type: '_cart-envio-gratis', id: 'envio' %}
+        {% endcomment %}
+
+        <div class="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-start lg:gap-12 xl:grid-cols-[minmax(0,1fr)_24rem] xl:gap-16">
+          <div class="flex min-w-0 flex-col gap-10 md:gap-12">
+            {% content_for 'block', type: '_cart-lineas', id: 'lineas' %}
+            {% content_for 'block', type: '_cart-recomendado', id: 'recomendado' %}
+            {% content_for 'block', type: '_cart-nota', id: 'nota' %}
+          </div>
+
+          <div class="lg:sticky lg:top-24">
+            {% content_for 'block', type: '_cart-resumen', id: 'resumen' %}
+          </div>
+        </div>
+      {%- endform -%}
+    {%- endif -%}
+  </div>
+</cart-page>
+
+{% javascript %}
+  if (!customElements.get('cart-page')) {
+    class CartPage extends HTMLElement {
+      connectedCallback() {
+        this.addEventListener('click', (event) => this.onClick(event));
+        this.addEventListener('change', (event) => this.onChange(event));
+        this.addEventListener('keydown', (event) => {
+          if (event.key === 'Enter' && event.target.matches('[data-discount-input]')) {
+            event.preventDefault();
+            this.applyDiscount();
+          }
+        });
+      }
+
+      onClick(event) {
+        const whatsapp = event.target.closest('[data-cart-whatsapp]');
+        if (whatsapp) {
+          const note = this.querySelector('textarea[name="note"]')?.value.trim();
+          const noteLine = note ? encodeURIComponent('\n\n' + whatsapp.dataset.noteLabel + ': ' + note) : '';
+          whatsapp.href = whatsapp.dataset.whatsappUrl + noteLine;
+          return;
+        }
+
+        const step = event.target.closest('[data-qty-step]');
+        if (step) {
+          const line = step.closest('[data-line]');
+          const input = line.querySelector('[data-qty-input]');
+          const next = Math.max(1, Number(input.value || 1) + Number(step.dataset.qtyStep));
+          input.value = String(next);
+          this.changeLine(line.dataset.key, next);
+          return;
+        }
+
+        const remove = event.target.closest('[data-remove]');
+        if (remove) {
+          event.preventDefault();
+          this.changeLine(remove.closest('[data-line]').dataset.key, 0);
+          return;
+        }
+
+        const add = event.target.closest('[data-add-variant]');
+        if (add) {
+          this.addVariant(add);
+          return;
+        }
+
+        if (event.target.closest('[data-discount-apply]')) this.applyDiscount();
+      }
+
+      onChange(event) {
+        const input = event.target.closest('[data-qty-input]');
+        if (!input) return;
+        const quantity = Math.max(0, parseInt(input.value, 10) || 0);
+        this.changeLine(input.closest('[data-line]').dataset.key, quantity);
+      }
+
+      applyDiscount() {
+        const code = this.querySelector('[data-discount-input]')?.value.trim();
+        if (!code) return;
+        window.location.href =
+          this.dataset.discountUrl + encodeURIComponent(code) + '?redirect=' + encodeURIComponent(this.dataset.cartUrl);
+      }
+
+      async changeLine(key, quantity) {
+        this.setBusy(true);
+        try {
+          await fetch(this.dataset.changeUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+            body: JSON.stringify({ id: key, quantity }),
+          });
+        } finally {
+          await this.refresh();
+        }
+      }
+
+      async addVariant(button) {
+        this.setBusy(true);
+        button.disabled = true;
+        try {
+          await fetch(this.dataset.addUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+            body: JSON.stringify({ id: Number(button.dataset.addVariant), quantity: 1 }),
+          });
+        } finally {
+          await this.refresh();
+        }
+      }
+
+      async refresh() {
+        try {
+          const response = await fetch(window.location.pathname + '?section_id=' + this.dataset.sectionId);
+          const html = new DOMParser().parseFromString(await response.text(), 'text/html');
+          const fresh = html.querySelector('cart-page');
+          if (fresh) this.innerHTML = fresh.innerHTML;
+          document.dispatchEvent(new CustomEvent('cart:updated'));
+        } catch (error) {
+          window.location.reload();
+        } finally {
+          this.setBusy(false);
+        }
+      }
+
+      setBusy(busy) {
+        this.setAttribute('aria-busy', String(busy));
+        this.style.opacity = busy ? '0.6' : '';
+        this.style.pointerEvents = busy ? 'none' : '';
+      }
+    }
+
+    customElements.define('cart-page', CartPage);
+  }
+{% endjavascript %}
+
+{% schema %}
+{
+  "name": "t:general.cart",
+  "settings": [
+    { "type": "header", "content": "Encabezado" },
+    { "type": "text", "id": "heading", "label": "Título", "default": "Tu cesta de compra" },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subtítulo",
+      "default": "Diseños con alma, inspirados en la frescura y elegancia de los tejidos naturales."
+    },
+    { "type": "header", "content": "Envío gratuito" },
+    {
+      "type": "number",
+      "id": "free_shipping_threshold",
+      "label": "Importe mínimo para envío gratuito (0 desactiva la barra)",
+      "default": 50
+    },
+    {
+      "type": "number",
+      "id": "shipping_saving",
+      "label": "Ahorro mostrado al alcanzarlo (coste del envío)",
+      "default": 4.5
+    }
+  ]
+}
+{% endschema %}

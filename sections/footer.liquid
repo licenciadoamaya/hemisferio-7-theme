@@ -1,0 +1,125 @@
+<footer class="footer full-width block! m-0! border-t border-[#e3d9cc] bg-[#f6efe4] text-quinta-muted">
+  <div class="mx-auto! w-full max-w-[var(--page-width)] px-[var(--page-margin)] pt-10 pb-6 md:pt-16 md:pb-8">
+    <div class="flex flex-col gap-8 lg:flex-row lg:gap-12">
+      <div class="footer__marca lg:w-64 lg:shrink-0">
+        {% render 'encabezado-logo', loading: 'lazy' %}
+        {% if section.settings.tagline != blank %}
+          <p class="mt-4 mb-0 max-w-[16rem] text-[14px] leading-relaxed">{{ section.settings.tagline | escape }}</p>
+        {% endif %}
+        {% render 'footer-social' %}
+      </div>
+
+      {% if section.settings.menu.links.size > 0 %}
+        <div class="grid grid-cols-2 gap-x-6 gap-y-8 lg:flex-1 lg:grid-cols-[repeat(auto-fit,minmax(9rem,1fr))]">
+          {% for column in section.settings.menu.links %}
+            {% if column.links.size > 0 %}
+              <nav aria-label="{{ column.title | escape }}">
+                <h3 class="font-display m-0 mb-4 text-[12px] font-medium uppercase tracking-[0.14em] text-quinta-umber">
+                  {{ column.title | escape }}
+                </h3>
+                <ul class="m-0 flex list-none flex-col gap-2 p-0">
+                  {% for link in column.links %}
+                    <li>
+                      <a
+                        class="text-[14px] text-quinta-muted no-underline hover:text-quinta-umber focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-quinta-umber"
+                        href="{{ link.url }}"
+                      >
+                        {{ link.title | escape }}
+                      </a>
+                    </li>
+                  {% endfor %}
+                </ul>
+              </nav>
+            {% else %}
+              <h3 class="font-display m-0 text-[12px] font-medium uppercase tracking-[0.14em]">
+                <a
+                  class="text-quinta-umber no-underline hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-quinta-umber"
+                  href="{{ column.url }}"
+                >
+                  {{ column.title | escape }}
+                </a>
+              </h3>
+            {% endif %}
+          {% endfor %}
+        </div>
+      {% endif %}
+
+      <div class="footer__newsletter lg:w-72 lg:shrink-0">
+        {% render 'footer-newsletter',
+          heading: section.settings.newsletter_heading,
+          text: section.settings.newsletter_text
+        %}
+      </div>
+    </div>
+
+    <div class="mt-8 flex flex-col gap-3 border-t border-[#e9dfd0] pt-5 md:mt-12 text-[13px] sm:flex-row sm:items-center sm:justify-between">
+      <p class="m-0">
+        &copy; {{ 'now' | date: '%Y' }} {{ shop.name | escape }}. {{ 'footer.rights' | t }}
+      </p>
+
+      {%- liquid
+        assign legal_links = shop.policies
+        if section.settings.legal_menu.links.size > 0
+          assign legal_links = section.settings.legal_menu.links
+        endif
+      -%}
+
+      {% if legal_links.size > 0 %}
+        <nav aria-label="{{ 'footer.legal_label' | t | escape }}">
+          <ul class="m-0 flex list-none flex-wrap gap-x-6 gap-y-2 p-0">
+            {% for link in legal_links %}
+              <li>
+                <a
+                  class="text-quinta-muted no-underline hover:text-quinta-umber focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-quinta-umber"
+                  href="{{ link.url }}"
+                >
+                  {{ link.title | escape }}
+                </a>
+              </li>
+            {% endfor %}
+          </ul>
+        </nav>
+      {% endif %}
+    </div>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "t:general.footer",
+  "settings": [
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "t:labels.footer_menu",
+      "info": "t:labels.footer_menu_info",
+      "default": "footer"
+    },
+    {
+      "type": "link_list",
+      "id": "legal_menu",
+      "label": "t:labels.legal_menu",
+      "info": "t:labels.legal_menu_info"
+    },
+    {
+      "type": "textarea",
+      "id": "tagline",
+      "label": "t:labels.footer_tagline",
+      "default": "Prendas atemporales que celebran la tranquilidad, el tacto orgánico y la belleza natural de las estaciones."
+    },
+    {
+      "type": "text",
+      "id": "newsletter_heading",
+      "label": "t:labels.newsletter_heading",
+      "default": "Club Quinta Estación"
+    },
+    {
+      "type": "textarea",
+      "id": "newsletter_text",
+      "label": "t:labels.newsletter_text",
+      "default": "Suscríbete y recibe todas nuestras novedades."
+    }
+  ],
+  "presets": [{ "name": "t:general.footer" }]
+}
+{% endschema %}

@@ -1,0 +1,319 @@
+{% comment %}
+  Grid de productos: encabezado opcional y rejilla de tarjetas (imagen con insignias,
+  valoración, título, precio, colores, tallas y compra rápida). El contenido de cada
+  tarjeta se compone con los bloques de la sección. Usa la colección elegida, o la
+  de la plantilla de colección, o todos los productos.
+{% endcomment %}
+
+{%- liquid
+  assign coleccion = section.settings.collection
+  if coleccion == blank
+    assign coleccion = collection
+  endif
+  if coleccion == blank
+    assign coleccion = collections.all
+  endif
+
+  case section.settings.columns_desktop
+    when '2'
+      assign clases_desktop = 'lg:grid-cols-2'
+    when '3'
+      assign clases_desktop = 'lg:grid-cols-3'
+    else
+      assign clases_desktop = 'lg:grid-cols-4'
+  endcase
+
+  case section.settings.columns_mobile
+    when '2'
+      assign clases_movil = 'grid-cols-2'
+    else
+      assign clases_movil = 'grid-cols-1'
+  endcase
+-%}
+
+<section
+  class="container flex justify-center py-12 md:pt-4 md:pb-10"
+  data-grid-productos
+  {% if section.settings.heading != blank %}aria-labelledby="grid-productos-titulo-{{ section.id }}"{% endif %}
+>
+  <div class="flex w-full flex-col gap-8">
+    {% if section.settings.eyebrow != blank or section.settings.heading != blank %}
+      <header class="flex flex-col items-start gap-3">
+        {% if section.settings.eyebrow != blank %}
+          <p class="m-0 text-[11px] font-semibold tracking-[0.14em] text-quinta-teal uppercase">
+            {{ section.settings.eyebrow | escape }}
+          </p>
+        {% endif %}
+        {% if section.settings.heading != blank %}
+          <h2
+            id="grid-productos-titulo-{{ section.id }}"
+            class="m-0 font-display text-[28px] leading-9 font-medium tracking-[-0.01em] text-quinta-umber md:text-[40px] md:leading-12"
+          >
+            {{ section.settings.heading | escape }}
+          </h2>
+        {% endif %}
+      </header>
+    {% endif %}
+
+    {% if coleccion.all_products_count == 0 %}
+      {% render 'coleccion-vacia',
+        categorias: section.settings.coleccion_vacia_categorias,
+        coleccion_actual: coleccion.handle
+      %}
+    {% else %}
+      {% paginate coleccion.products by section.settings.products_per_page %}
+        <ul class="m-0 grid list-none gap-3 p-0 md:gap-5 {{ clases_movil }} md:grid-cols-2 {{ clases_desktop }}">
+          {% for producto in coleccion.products %}
+            <li class="flex">
+              {% render 'grid-productos-tarjeta',
+                product: producto,
+                blocks: section.blocks,
+                section_id: section.id,
+                hover_image: section.settings.hover_image
+              %}
+            </li>
+          {% else %}
+            <li class="col-span-full py-12 text-center text-sm text-quinta-umber/60">
+              {{ 'grid_productos.empty' | t }}
+            </li>
+          {% endfor %}
+        </ul>
+
+        {% if section.settings.show_pagination %}
+          {% render 'grid-productos-paginacion', paginate: paginate %}
+        {% endif %}
+      {% endpaginate %}
+    {% endif %}
+  </div>
+</section>
+
+{% javascript %}
+  if (!window.gridProductosListo) {
+    window.gridProductosListo = true;
+
+    function setCardLinks(card, url) {
+      if (!card || !url) return;
+      card.querySelectorAll('[data-grid-media-link], [data-grid-title-link], [data-grid-cta]').forEach((link) => {
+        link.href = url;
+      });
+    }
+
+    function setCardImage(card, imageUrl) {
+      if (!card || !imageUrl) return;
+      card.querySelector('grid-media-carrusel')?.showImage(imageUrl);
+    }
+
+    document.body.addEventListener('change', (evento) => {
+      const colorInput = evento.target.closest('[data-grid-color]');
+      if (colorInput) {
+        const card = colorInput.closest('[data-grid-tarjeta]');
+        if (!card || colorInput.disabled) return;
+        setCardLinks(card, colorInput.getAttribute('data-url'));
+        setCardImage(card, colorInput.getAttribute('data-image'));
+        return;
+      }
+
+      const sizeInput = evento.target.closest('[data-grid-talla]');
+      if (!sizeInput) return;
+      const card = sizeInput.closest('[data-grid-tarjeta]');
+      setCardLinks(card, sizeInput.getAttribute('data-url'));
+    });
+  }
+{% endjavascript %}
+
+{% schema %}
+{
+  "name": "Grid de productos",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Texto superior"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Título"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Colección",
+      "info": "Si está vacío, usa la colección de la página o todos los productos."
+    },
+    {
+      "type": "range",
+      "id": "products_per_page",
+      "label": "Productos por página",
+      "min": 4,
+      "max": 48,
+      "step": 4,
+      "default": 12
+    },
+    {
+      "type": "checkbox",
+      "id": "show_pagination",
+      "label": "Mostrar paginación",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "columns_desktop",
+      "label": "Columnas en escritorio",
+      "default": "4",
+      "options": [
+        { "value": "2", "label": "2" },
+        { "value": "3", "label": "3" },
+        { "value": "4", "label": "4" }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "columns_mobile",
+      "label": "Columnas en móvil",
+      "default": "1",
+      "options": [
+        { "value": "1", "label": "1" },
+        { "value": "2", "label": "2" }
+      ]
+    },
+    {
+      "type": "checkbox",
+      "id": "hover_image",
+      "label": "Mostrar segunda imagen al pasar el cursor",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Colección vacía"
+    },
+    {
+      "type": "collection_list",
+      "id": "coleccion_vacia_categorias",
+      "label": "Categorías recomendadas",
+      "info": "Se muestran cuando la colección no tiene productos. Se omiten las categorías vacías.",
+      "limit": 6
+    }
+  ],
+  "blocks": [
+    {
+      "type": "insignias",
+      "name": "Insignias sobre la imagen",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "Etiqueta editorial: añade al producto la etiqueta \"insignia:Texto\"."
+        },
+        {
+          "type": "checkbox",
+          "id": "mostrar_descuento",
+          "label": "Mostrar porcentaje de descuento",
+          "default": true
+        }
+      ]
+    },
+    {
+      "type": "valoracion",
+      "name": "Valoración",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "Usa los metacampos de reseñas de Shopify (reviews.rating y reviews.rating_count)."
+        }
+      ]
+    },
+    {
+      "type": "titulo",
+      "name": "Título",
+      "limit": 1,
+      "settings": []
+    },
+    {
+      "type": "precio",
+      "name": "Precio y envío",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "envio_texto",
+          "label": "Texto de envío por defecto",
+          "info": "Déjalo vacío para ocultarlo. Un producto puede cambiarlo con la etiqueta \"envio:Texto\".",
+          "default": "Envío 24/48h"
+        }
+      ]
+    },
+    {
+      "type": "colores",
+      "name": "Colores",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "etiqueta",
+          "label": "Texto sobre los colores",
+          "default": "Color:"
+        },
+        {
+          "type": "textarea",
+          "id": "color_map",
+          "label": "Mapping de colores (Nombre:#hex)",
+          "info": "Un color por línea. El swatch nativo de Shopify tiene prioridad.",
+          "default": "Verde oliva:#6b7a3a\nCrudo:#e5ded0\nTerracota:#c4846c\nGris:#8a8a8a"
+        }
+      ]
+    },
+    {
+      "type": "tallas",
+      "name": "Tallas",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "etiqueta",
+          "label": "Texto sobre las tallas",
+          "default": "Seleccionar talla:"
+        }
+      ]
+    },
+    {
+      "type": "boton",
+      "name": "Compra rápida",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "texto",
+          "label": "Texto del botón",
+          "default": "Compra rápida"
+        },
+        {
+          "type": "select",
+          "id": "estilo",
+          "label": "Estilo",
+          "default": "filled",
+          "options": [
+            { "value": "filled", "label": "Relleno" },
+            { "value": "outline", "label": "Contorno" }
+          ]
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Grid de productos",
+      "blocks": [
+        { "type": "insignias" },
+        { "type": "valoracion" },
+        { "type": "titulo" },
+        { "type": "precio" },
+        { "type": "colores" },
+        { "type": "tallas" },
+        { "type": "boton" }
+      ]
+    }
+  ]
+}
+{% endschema %}

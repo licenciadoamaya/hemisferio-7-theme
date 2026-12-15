@@ -1,0 +1,115 @@
+{% doc %}
+  Cantidad, compra por WhatsApp con producto, opciones y cantidad en el mensaje y
+  botón nativo "Añadir a la cesta" como acción secundaria (principal si no hay
+  número de WhatsApp). Debe renderizarse dentro de `{% form 'product' %}` (el input `id` lo pone el
+  formulario). El stepper y la cantidad del enlace los gestiona <product-detalle>.
+
+  @param {product} product - Producto actual
+  @param {variant} variant - Variante seleccionada
+  @param {string} [whatsapp_number] - Número con prefijo internacional, sin "+"
+
+  @example
+  {% render 'product-botones-comprar', product: product, variant: variant, whatsapp_number: '34600000000' %}
+{% enddoc %}
+
+{%- liquid
+  assign compra_whatsapp = false
+  if variant.available and whatsapp_number != blank
+    assign compra_whatsapp = true
+  endif
+
+  if compra_whatsapp
+    assign numero = whatsapp_number | strip
+    assign intro = 'product_page.whatsapp_message' | t
+    assign etiqueta_producto = 'product_page.whatsapp_product' | t
+    assign etiqueta_cantidad = 'product_page.whatsapp_quantity' | t
+    assign etiqueta_enlace = 'product_page.whatsapp_link' | t
+
+    assign mensaje = intro | url_encode | append: '%0A%0A'
+    assign linea = etiqueta_producto | append: ': ' | append: product.title | url_encode
+    assign mensaje = mensaje | append: linea | append: '%0A'
+
+    unless product.has_only_default_variant
+      for option in product.options_with_values
+        assign linea = option.name | append: ': ' | append: variant.options[forloop.index0] | url_encode
+        assign mensaje = mensaje | append: linea | append: '%0A'
+      endfor
+    endunless
+
+    assign linea = etiqueta_cantidad | append: ': ' | url_encode
+    assign mensaje = mensaje | append: linea | append: '__CANTIDAD__%0A'
+    assign linea = etiqueta_enlace | append: ': ' | append: shop.url | append: variant.url | url_encode
+    assign mensaje = mensaje | append: linea | replace: '+', '%20'
+
+    assign whatsapp_url = 'https://wa.me/' | append: numero | append: '?text=' | append: mensaje
+  endif
+-%}
+
+<div class="flex flex-col gap-3">
+  <div class="flex items-center justify-between gap-4">
+    <label
+      class="text-[11px] font-semibold tracking-[0.08em] text-quinta-umber/70 uppercase"
+      for="product-qty-{{ product.id }}"
+    >
+      {{- 'product_page.quantity' | t -}}
+    </label>
+    <div class="flex h-12 shrink-0 items-center rounded-lg bg-white shadow-[0_2px_6px_-1px_rgba(78,54,41,0.05)]">
+      <button
+        type="button"
+        class="grid size-10 cursor-pointer place-items-center border-0 bg-transparent text-quinta-umber outline-hidden"
+        data-qty-step="-1"
+        aria-label="{{ 'product_page.decrease' | t }}"
+      >
+        {% render 'product-icon', name: 'minus', class: 'size-3.5' %}
+      </button>
+      <input
+        id="product-qty-{{ product.id }}"
+        type="number"
+        name="quantity"
+        value="1"
+        min="1"
+        inputmode="numeric"
+        class="h-10 w-10 border-0 bg-transparent p-0 text-center text-[13px] font-semibold text-quinta-umber outline-hidden [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none"
+        aria-label="{{ 'product_page.quantity' | t }}"
+        data-qty-input
+      >
+      <button
+        type="button"
+        class="grid size-10 cursor-pointer place-items-center border-0 bg-transparent text-quinta-umber outline-hidden"
+        data-qty-step="1"
+        aria-label="{{ 'product_page.increase' | t }}"
+      >
+        {% render 'product-icon', name: 'plus', class: 'size-3.5' %}
+      </button>
+    </div>
+  </div>
+
+  {%- if compra_whatsapp -%}
+    <a
+      href="{{ whatsapp_url | replace: '__CANTIDAD__', '1' }}"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="flex h-12 items-center justify-center gap-2 rounded-lg bg-quinta-teal px-6 text-[13px] font-semibold tracking-[0.08em] text-white uppercase no-underline outline-hidden transition-colors hover:bg-quinta-teal-hover focus-visible:shadow-[0_0_0_3px_rgba(0,159,158,0.35)]"
+      data-whatsapp-buy
+      data-whatsapp-url="{{ whatsapp_url | escape }}"
+    >
+      {% render 'product-icon', name: 'whatsapp', class: 'size-4' %}
+      {{- 'product_page.whatsapp_buy' | t -}}
+    </a>
+  {%- endif -%}
+
+  <button
+    type="submit"
+    class="flex h-12 cursor-pointer items-center justify-center gap-2 rounded-lg px-6 [font-family:inherit] text-[13px] font-semibold tracking-[0.08em] uppercase outline-hidden transition-colors disabled:cursor-not-allowed disabled:opacity-50 {% if compra_whatsapp %}border border-quinta-umber/30 bg-transparent text-quinta-umber hover:bg-quinta-sand/60 focus-visible:shadow-[0_0_0_3px_rgba(78,54,41,0.2)]{% else %}border-0 bg-quinta-teal text-white hover:bg-quinta-teal-hover focus-visible:shadow-[0_0_0_3px_rgba(0,159,158,0.35)]{% endif %}"
+    {% unless variant.available %}disabled{% endunless %}
+  >
+    {% render 'product-icon', name: 'bag', class: 'size-4' %}
+    {%- if variant.available -%}
+      {{ 'product_page.add_to_cart' | t }}
+    {%- else -%}
+      {{ 'product_page.unavailable' | t }}
+    {%- endif -%}
+  </button>
+
+  <p class="m-0 text-[12px] leading-4 text-red-700" role="alert" data-product-form-error hidden></p>
+</div>

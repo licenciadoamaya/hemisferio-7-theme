@@ -1,0 +1,44 @@
+{% doc %}
+  Imprime el enlace de WhatsApp con el detalle del carrito: prendas, opciones,
+  cantidades, precios y total. No incluye un enlace al carrito para no abrir la
+  compra por la web.
+
+  @param {string} whatsapp_number - Número con prefijo internacional, sin "+"
+
+  @example
+  {% capture whatsapp_url %}{% render 'cart-whatsapp-url', whatsapp_number: '34600000000' %}{% endcapture %}
+{% enddoc %}
+
+{%- liquid
+  assign etiqueta_cantidad = 'cart_page.summary.whatsapp_quantity' | t
+  assign etiqueta_precio = 'cart_page.summary.whatsapp_price' | t
+  assign etiqueta_enlace = 'cart_page.summary.whatsapp_link' | t
+  assign etiqueta_total = 'cart_page.summary.total' | t
+
+  assign mensaje = 'cart_page.summary.whatsapp_message' | t | url_encode | append: '%0A%0A'
+  for item in cart.items
+    assign linea = forloop.index | append: '. ' | append: item.product.title | url_encode
+    assign mensaje = mensaje | append: linea | append: '%0A'
+
+    unless item.product.has_only_default_variant
+      for option in item.options_with_values
+        assign linea = option.name | append: ': ' | append: option.value | url_encode
+        assign mensaje = mensaje | append: linea | append: '%0A'
+      endfor
+    endunless
+
+    assign linea = etiqueta_cantidad | append: ': ' | append: item.quantity | url_encode
+    assign mensaje = mensaje | append: linea | append: '%0A'
+    assign precio = item.final_line_price | money | strip_html
+    assign linea = etiqueta_precio | append: ': ' | append: precio | url_encode
+    assign mensaje = mensaje | append: linea | append: '%0A'
+    assign linea = etiqueta_enlace | append: ': ' | append: shop.url | append: item.url | url_encode
+    assign mensaje = mensaje | append: linea | append: '%0A%0A'
+  endfor
+
+  assign precio = cart.total_price | money | strip_html
+  assign linea = etiqueta_total | append: ': ' | append: precio | url_encode
+  assign mensaje = mensaje | append: linea | replace: '+', '%20'
+-%}
+
+{{- 'https://wa.me/' | append: whatsapp_number | append: '?text=' | append: mensaje -}}

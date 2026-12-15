@@ -1,0 +1,57 @@
+{% doc %}
+  Tarjeta de producto recomendado del carrito con botón de añadir.
+
+  @param {product} product - Producto recomendado
+  @param {string} [badge] - Texto de la insignia (por defecto "Oferta carrito")
+  @param {string} [description] - Texto breve bajo el título
+
+  @example
+  {% render 'cart-oferta', product: block.settings.product, badge: 'Oferta carrito' %}
+{% enddoc %}
+
+{%- liquid
+  assign offer_variant = product.selected_or_first_available_variant
+  assign offer_badge = badge | default: 'cart_page.offer_badge' | t
+-%}
+
+<article class="flex flex-col gap-5 rounded-xl bg-quinta-sand/35 p-5 sm:flex-row sm:items-center sm:justify-between">
+  <div class="flex min-w-0 items-center gap-4">
+    <a href="{{ product.url }}" class="block aspect-[3/4] w-16 shrink-0 overflow-hidden rounded-lg bg-white" tabindex="-1" aria-hidden="true">
+      {%- if product.featured_image -%}
+        {{ product.featured_image | image_url: width: 200 | image_tag: loading: 'lazy', width: 64, class: 'size-full h-full! object-contain' }}
+      {%- endif -%}
+    </a>
+
+    <div class="flex min-w-0 flex-col items-start gap-1">
+      <span class="rounded-full bg-quinta-teal/10 px-2.5 py-0.5 text-[10px] leading-3.5 font-semibold tracking-[0.1em] text-quinta-teal uppercase">
+        {{- offer_badge | escape -}}
+      </span>
+      <a href="{{ product.url }}" class="text-[15px] leading-6 font-medium text-quinta-umber no-underline hover:text-quinta-teal">
+        {{- product.title | escape -}}
+      </a>
+      {%- if description != blank -%}
+        <p class="m-0 text-[12px] leading-4 text-quinta-umber/60">{{ description | escape }}</p>
+      {%- endif -%}
+      <p class="m-0 flex items-baseline gap-2 text-[15px] leading-6 font-semibold text-quinta-teal">
+        {{ offer_variant.price | money }}
+        {%- if offer_variant.compare_at_price > offer_variant.price -%}
+          <s class="text-[12px] font-normal text-quinta-umber/50">{{ offer_variant.compare_at_price | money }}</s>
+        {%- endif -%}
+      </p>
+    </div>
+  </div>
+
+  <button
+    type="button"
+    class="flex h-10 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-lg border-0 bg-quinta-teal px-5 text-[13px] font-semibold text-white outline-hidden transition-colors hover:bg-quinta-teal-hover focus-visible:shadow-[0_0_0_3px_rgba(0,159,158,0.35)] disabled:cursor-not-allowed disabled:opacity-50"
+    data-add-variant="{{ offer_variant.id }}"
+    {% unless offer_variant.available %}disabled{% endunless %}
+  >
+    {% render 'product-icon', name: 'plus', class: 'size-3.5' %}
+    {%- if offer_variant.available -%}
+      {{ 'cart_page.add_for' | t: price: offer_variant.price | money }}
+    {%- else -%}
+      {{ 'cart_page.unavailable' | t }}
+    {%- endif -%}
+  </button>
+</article>

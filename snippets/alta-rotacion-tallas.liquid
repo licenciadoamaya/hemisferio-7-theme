@@ -1,0 +1,65 @@
+{% doc %}
+  Selector de tallas: una opción por talla (opción llamada "Talla" o "Size"), sin repetir
+  aunque haya varios colores. Cada talla apunta a su primera variante disponible.
+  Si el producto no tiene opción de talla, deja un campo oculto con la variante elegida.
+
+  @param {product} product - Producto con variantes
+
+  @example
+  {% render 'alta-rotacion-tallas', product: product %}
+{% enddoc %}
+
+{% liquid
+  assign opcion_talla = product.options_by_name['Talla'] | default: product.options_by_name['Size']
+  assign variante_seleccionada = product.selected_or_first_available_variant
+%}
+
+{% if product.has_only_default_variant or opcion_talla == blank %}
+  <input type="hidden" name="id" value="{{ variante_seleccionada.id }}">
+{% else %}
+  {% assign indice_talla = opcion_talla.position | minus: 1 %}
+
+  <fieldset class="m-0 flex min-w-0 flex-wrap items-center gap-2 border-0 p-0">
+    <legend class="sr-only">{{ 'alta_rotacion.size' | t }}</legend>
+    <span class="text-[10px] tracking-[0.12em] text-quinta-umber/60 uppercase" aria-hidden="true">
+      {{ 'alta_rotacion.size' | t }}
+    </span>
+
+    {% for talla in opcion_talla.values %}
+      {% liquid
+        assign encontrada = false
+        assign disponible = false
+        assign id_talla = ''
+        for variante in product.variants
+          if variante.options[indice_talla] == talla
+            if encontrada == false
+              assign id_talla = variante.id
+              assign encontrada = true
+            endif
+            if variante.available
+              if disponible == false
+                assign id_talla = variante.id
+                assign disponible = true
+              endif
+            endif
+          endif
+        endfor
+      %}
+      <label class="cursor-pointer">
+        <input
+          type="radio"
+          name="id"
+          value="{{ id_talla }}"
+          class="peer sr-only"
+          {% if talla == variante_seleccionada.options[indice_talla] %}checked{% endif %}
+          {% unless disponible %}disabled{% endunless %}
+        >
+        <span
+          class="flex min-h-8 items-center justify-center whitespace-nowrap rounded-full bg-quinta-sand/50 px-4 py-1 text-xs font-medium text-quinta-umber transition-colors duration-200 hover:bg-quinta-sand peer-checked:bg-quinta-teal peer-checked:text-white peer-focus-visible:ring-2 peer-focus-visible:ring-quinta-teal peer-disabled:cursor-not-allowed peer-disabled:opacity-40 peer-disabled:line-through motion-reduce:transition-none"
+        >
+          {{ talla | escape }}
+        </span>
+      </label>
+    {% endfor %}
+  </fieldset>
+{% endif %}

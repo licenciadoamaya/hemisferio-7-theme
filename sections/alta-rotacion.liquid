@@ -1,0 +1,275 @@
+{% comment %}
+  Prendas seleccionadas de alta rotación: título a la derecha, pestañas de colección
+  y rejilla de tres columnas en escritorio. La primera pestaña se renderiza en Liquid;
+  el resto consulta la colección con la Section Rendering API (sección alta-rotacion-grid).
+{% endcomment %}
+
+{% liquid
+  assign primer_bloque = section.blocks | first
+
+  if primer_bloque.settings.collection != blank
+    assign productos = primer_bloque.settings.collection.products
+    assign url_boton = primer_bloque.settings.collection.url
+  else
+    assign productos = collections.all.products
+    assign url_boton = routes.all_products_collection_url
+  endif
+%}
+
+<section
+  class="container flex justify-center py-12 md:pt-4 md:pb-10"
+  aria-labelledby="alta-rotacion-titulo-{{ section.id }}"
+  data-alta-rotacion
+  data-error-message="{{ 'alta_rotacion.error' | t | escape }}"
+>
+  <div class="flex w-full flex-col gap-8">
+    <div class="flex flex-col items-start gap-3 text-left">
+      {% if section.settings.eyebrow != blank %}
+        <p class="m-0 text-[11px] font-semibold tracking-[0.14em] text-quinta-teal uppercase">
+          {{ section.settings.eyebrow | escape }}
+        </p>
+      {% endif %}
+
+      <h2
+        id="alta-rotacion-titulo-{{ section.id }}"
+        class="m-0 font-display text-[28px] leading-9 font-medium tracking-[-0.01em] text-quinta-umber md:text-[40px] md:leading-12"
+      >
+        {{ section.settings.heading | escape }}
+      </h2>
+
+      <span class="h-px w-24 bg-quinta-umber/20" aria-hidden="true"></span>
+    </div>
+
+    <div
+      role="tablist"
+      aria-label="{{ section.settings.heading | escape }}"
+      class="flex flex-wrap justify-start gap-2"
+    >
+      {% for bloque in section.blocks %}
+        {% if bloque.settings.label != blank %}
+          {% liquid
+            assign handle = 'all'
+            assign url_coleccion = routes.all_products_collection_url
+            if bloque.settings.collection != blank
+              assign handle = bloque.settings.collection.handle
+              assign url_coleccion = bloque.settings.collection.url
+            endif
+          %}
+          <button
+            type="button"
+            role="tab"
+            id="alta-rotacion-tab-{{ bloque.id }}-{{ section.id }}"
+            aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"
+            aria-controls="alta-rotacion-panel-{{ section.id }}"
+            data-alta-rotacion-tab
+            data-handle="{{ handle | escape }}"
+            data-url="{{ url_coleccion }}"
+            class="inline-flex h-10 shrink-0 cursor-pointer items-center rounded-full border-0 bg-quinta-sand/50 px-5 font-[inherit] text-[11px] font-medium tracking-[0.14em] whitespace-nowrap text-quinta-umber uppercase transition-colors duration-200 hover:bg-quinta-sand focus-visible:ring-2 focus-visible:ring-quinta-teal aria-selected:bg-quinta-umber aria-selected:text-white motion-reduce:transition-none"
+          >
+            {{ bloque.settings.label | escape }}
+          </button>
+        {% endif %}
+      {% endfor %}
+    </div>
+
+    <div
+      id="alta-rotacion-panel-{{ section.id }}"
+      role="tabpanel"
+      aria-labelledby="alta-rotacion-tab-{{ primer_bloque.id }}-{{ section.id }}"
+      class="transition-opacity duration-200 motion-reduce:transition-none"
+      data-alta-rotacion-panel
+    >
+      {% render 'alta-rotacion-lista', products: productos %}
+    </div>
+
+    {% if section.settings.button_label != blank %}
+      {% liquid
+        assign clases_boton = 'border border-quinta-umber bg-transparent text-quinta-umber hover:bg-quinta-umber hover:text-white'
+        if section.settings.button_style == 'filled'
+          assign clases_boton = 'border border-quinta-umber bg-quinta-umber text-white hover:bg-quinta-umber/85'
+        endif
+      %}
+      <div class="flex justify-center">
+        <a
+          href="{{ url_boton }}"
+          data-alta-rotacion-ver
+          class="inline-flex h-12 items-center rounded-full px-8 text-[11px] font-medium tracking-[0.14em] whitespace-nowrap uppercase no-underline transition-colors duration-200 motion-reduce:transition-none {{ clases_boton }}"
+        >
+          {{ section.settings.button_label | escape }}
+        </a>
+      </div>
+    {% endif %}
+
+    <p class="sr-only" role="status" data-alta-rotacion-status></p>
+  </div>
+</section>
+
+{% javascript %}
+  (() => {
+    document.querySelectorAll('[data-alta-rotacion]').forEach((root) => {
+      const panel = root.querySelector('[data-alta-rotacion-panel]');
+      const pestanas = [...root.querySelectorAll('[data-alta-rotacion-tab]')];
+      const estado = root.querySelector('[data-alta-rotacion-status]');
+      const verTodo = root.querySelector('[data-alta-rotacion-ver]');
+      const cache = new Map();
+      let peticion = 0;
+
+      if (!panel || pestanas.length === 0) return;
+
+      const anunciar = (mensaje) => {
+        if (estado) estado.textContent = mensaje;
+      };
+
+      const seleccionada = pestanas.find((pestana) => pestana.getAttribute('aria-selected') === 'true');
+      if (seleccionada) cache.set(seleccionada.dataset.handle, panel.innerHTML);
+
+      const cargar = async (handle) => {
+        if (cache.has(handle)) return cache.get(handle);
+
+        const respuesta = await fetch(`/collections/${handle}?section_id=alta-rotacion-grid`);
+        if (!respuesta.ok) throw new Error(`Collection request failed: ${respuesta.status}`);
+
+        const documento = new DOMParser().parseFromString(await respuesta.text(), 'text/html');
+        const lista = documento.querySelector('[data-alta-rotacion-lista]');
+        if (!lista) throw new Error('Missing product list');
+
+        cache.set(handle, lista.outerHTML);
+        return lista.outerHTML;
+      };
+
+      const mostrar = async (pestana) => {
+        const actual = ++peticion;
+
+        pestanas.forEach((item) => item.setAttribute('aria-selected', String(item === pestana)));
+        panel.setAttribute('aria-labelledby', pestana.id);
+        if (verTodo) verTodo.href = pestana.dataset.url;
+        panel.setAttribute('aria-busy', 'true');
+        panel.classList.add('opacity-40');
+
+        try {
+          const html = await cargar(pestana.dataset.handle);
+          if (actual !== peticion) return;
+          panel.innerHTML = html;
+        } catch (error) {
+          if (actual !== peticion) return;
+          const aviso = document.createElement('p');
+          aviso.className = 'col-span-full m-0 py-12 text-center text-sm text-quinta-umber/60';
+          aviso.textContent = root.dataset.errorMessage;
+          panel.replaceChildren(aviso);
+          anunciar(root.dataset.errorMessage);
+        } finally {
+          if (actual === peticion) {
+            panel.removeAttribute('aria-busy');
+            panel.classList.remove('opacity-40');
+          }
+        }
+      };
+
+      pestanas.forEach((pestana) => {
+        pestana.addEventListener('click', () => mostrar(pestana));
+      });
+
+      root.addEventListener('submit', async (evento) => {
+        const formulario = evento.target;
+        if (!formulario.matches('[data-alta-rotacion-form]')) return;
+
+        evento.preventDefault();
+
+        const boton = formulario.querySelector('[data-alta-rotacion-add]');
+        if (!boton || boton.disabled) return;
+
+        const textoOriginal = boton.textContent;
+        boton.disabled = true;
+
+        try {
+          const respuesta = await fetch(`${formulario.action}.js`, {
+            method: 'POST',
+            headers: { Accept: 'application/json' },
+            body: new URLSearchParams(new FormData(formulario))
+          });
+
+          if (!respuesta.ok) throw new Error(`Cart add failed: ${respuesta.status}`);
+
+          boton.textContent = boton.dataset.labelAdded;
+          document.dispatchEvent(new CustomEvent('cart:updated'));
+          anunciar(boton.dataset.labelAdded);
+        } catch (error) {
+          anunciar(root.dataset.errorMessage);
+          boton.textContent = textoOriginal;
+        } finally {
+          setTimeout(() => {
+            boton.textContent = textoOriginal;
+            boton.disabled = false;
+          }, 1600);
+        }
+      });
+    });
+  })();
+{% endjavascript %}
+
+{% schema %}
+{
+  "name": "Alta rotación",
+  "max_blocks": 6,
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Texto superior",
+      "default": "Catálogo editorial"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Título",
+      "default": "Prendas seleccionadas de alta rotación"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Texto del botón",
+      "default": "Ver todas las piezas atelier"
+    },
+    {
+      "type": "select",
+      "id": "button_style",
+      "label": "Estilo del botón",
+      "default": "outline",
+      "options": [
+        { "value": "outline", "label": "Contorno (se rellena al pasar el cursor)" },
+        { "value": "filled", "label": "Relleno" }
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "type": "tab",
+      "name": "Pestaña",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Texto de la pestaña",
+          "default": "Más demandados"
+        },
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Colección"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Alta rotación",
+      "blocks": [
+        { "type": "tab", "settings": { "label": "Más demandados" } },
+        { "type": "tab", "settings": { "label": "Recién llegados" } },
+        { "type": "tab", "settings": { "label": "Lino puro" } },
+        { "type": "tab", "settings": { "label": "Edición gala" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

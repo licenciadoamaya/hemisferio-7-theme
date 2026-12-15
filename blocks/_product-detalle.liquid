@@ -1,0 +1,229 @@
+{% doc %}
+  Columna de detalle del producto. Compone los snippets product-* dentro del
+  formulario nativo de Shopify. Al cambiar de opción vuelve a pedir la sección
+  (Section Rendering API) para actualizar precio, stock y botones.
+
+  @example
+  {% content_for 'block', type: '_product-detalle', id: 'detalle' %}
+{% enddoc %}
+
+{%- liquid
+  assign current_variant = product.selected_or_first_available_variant
+  assign eyebrow = product.metafields.custom.eyebrow.value | default: block.settings.eyebrow
+  assign size_dialog_id = 'size-guide-' | append: section.id
+-%}
+
+<product-detalle
+  class="block"
+  data-section-id="{{ section.id }}"
+  data-variants="{{ product.variants | json | escape }}"
+  data-add-url="{{ routes.cart_add_url }}.js"
+  data-add-error="{{ 'product_page.add_error' | t | escape }}"
+  {{ block.shopify_attributes }}
+>
+  <div class="flex flex-col gap-6" data-dynamic>
+    {% render 'product-title',
+      product: product,
+      variant: current_variant,
+      eyebrow: eyebrow
+    %}
+
+    {% render 'product-info-bar', variant: current_variant %}
+
+    {%- form 'product', product, id: 'product-form', class: 'flex flex-col gap-6' -%}
+      <input type="hidden" name="id" value="{{ current_variant.id }}" data-variant-id>
+
+      {% render 'product-color', product: product, color_map: block.settings.color_map %}
+      {% render 'product-variants', product: product, dialog_id: size_dialog_id %}
+      {% render 'product-botones-comprar',
+        product: product,
+        variant: current_variant,
+        whatsapp_number: block.settings.whatsapp_number
+      %}
+    {%- endform -%}
+
+    {% unless current_variant.available %}
+      {% render 'product-aviso-disponibilidad', product: product, variant: current_variant %}
+    {% endunless %}
+
+    {% render 'product-secure-payment' %}
+    {% render 'product-adition-icons-info' %}
+    {% render 'product-general-info-store', variant: current_variant %}
+    {% render 'product-info-accordions',
+      product: product,
+      care_text: block.settings.care_text,
+      shipping_text: block.settings.shipping_text
+    %}
+  </div>
+</product-detalle>
+
+{% javascript %}
+  if (!customElements.get('product-detalle')) {
+    class ProductDetalle extends HTMLElement {
+      connectedCallback() {
+        this.variants = JSON.parse(this.dataset.variants || '[]');
+
+        this.addEventListener('change', (event) => {
+          if (event.target.matches('[data-option-input]')) this.onOptionChange();
+        });
+
+        // Con carrito lateral añade por AJAX; sin él, el formulario envía de forma nativa.
+        this.addEventListener('submit', (event) => {
+          if (event.target.matches('#product-form') && document.querySelector('cart-drawer')) this.addToCart(event);
+        });
+
+        // Enter en la cantidad compra por WhatsApp en vez de añadir a la cesta.
+        this.addEventListener('keydown', (event) => {
+          if (event.key !== 'Enter' || !event.target.matches('[data-qty-input]')) return;
+          const whatsapp = this.querySelector('[data-whatsapp-buy]');
+          if (!whatsapp) return;
+          event.preventDefault();
+          whatsapp.click();
+        });
+
+        this.addEventListener('click', (event) => {
+          const whatsapp = event.target.closest('[data-whatsapp-buy]');
+          if (whatsapp) {
+            const quantity = Math.max(1, Math.floor(Number(this.querySelector('[data-qty-input]')?.value)) || 1);
+            whatsapp.href = whatsapp.dataset.whatsappUrl.replace('__CANTIDAD__', String(quantity));
+            return;
+          }
+
+          const step = event.target.closest('[data-qty-step]');
+          if (step) {
+            const input = this.querySelector('[data-qty-input]');
+            const next = Math.max(1, Number(input.value || 1) + Number(step.dataset.qtyStep));
+            input.value = String(next);
+            return;
+          }
+
+          const open = event.target.closest('[data-size-guide-open]');
+          if (open) {
+            document.getElementById(open.dataset.sizeGuideOpen)?.showModal();
+            return;
+          }
+
+          const close = event.target.closest('[data-dialog-close]');
+          if (close) {
+            close.closest('dialog')?.close();
+            return;
+          }
+
+          if (event.target instanceof HTMLDialogElement) event.target.close();
+        });
+      }
+
+      async addToCart(event) {
+        event.preventDefault();
+
+        const form = event.target;
+        const button = form.querySelector('[type="submit"]');
+        const error = form.querySelector('[data-product-form-error]');
+        button.disabled = true;
+        error.hidden = true;
+
+        try {
+          const response = await fetch(this.dataset.addUrl, {
+            method: 'POST',
+            headers: { Accept: 'application/json' },
+            body: new URLSearchParams(new FormData(form)),
+          });
+
+          if (response.ok) {
+            document.dispatchEvent(new CustomEvent('cart:updated'));
+          } else {
+            const body = await response.json().catch(() => ({}));
+            error.textContent = body.description || this.dataset.addError;
+            error.hidden = false;
+          }
+        } catch (failure) {
+          error.textContent = this.dataset.addError;
+          error.hidden = false;
+        } finally {
+          button.disabled = false;
+        }
+      }
+
+      selectedVariant() {
+        const selected = [];
+        this.querySelectorAll('[data-option-input]:checked').forEach((input) => {
+          selected[Number(input.dataset.position) - 1] = input.value;
+        });
+        return this.variants.find((variant) =>
+          variant.options.every((value, i) => value === selected[i])
+        );
+      }
+
+      async onOptionChange() {
+        const variant = this.selectedVariant();
+        if (!variant) return;
+
+        const qty = this.querySelector('[data-qty-input]')?.value || '1';
+        const url = new URL(window.location.href);
+        url.searchParams.set('variant', variant.id);
+        window.history.replaceState({}, '', url);
+
+        if (variant.featured_image && variant.featured_image.position) {
+          document.dispatchEvent(
+            new CustomEvent('product-galeria:goto', {
+              detail: { sectionId: this.dataset.sectionId, index: variant.featured_image.position - 1 },
+            })
+          );
+        }
+
+        try {
+          const response = await fetch(
+            window.location.pathname + '?variant=' + variant.id + '&section_id=' + this.dataset.sectionId
+          );
+          const html = new DOMParser().parseFromString(await response.text(), 'text/html');
+          const fresh = html.querySelector('product-detalle [data-dynamic]');
+          const current = this.querySelector('[data-dynamic]');
+          if (fresh && current) {
+            current.innerHTML = fresh.innerHTML;
+            const input = this.querySelector('[data-qty-input]');
+            if (input) input.value = qty;
+          }
+        } catch (error) {
+          /* Si falla, la variante ya está en la URL y en el campo id. */
+          const idInput = this.querySelector('[data-variant-id]');
+          if (idInput) idInput.value = variant.id;
+        }
+      }
+    }
+
+    customElements.define('product-detalle', ProductDetalle);
+  }
+{% endjavascript %}
+
+{% schema %}
+{
+  "name": "Detalle de producto",
+  "settings": [
+    { "type": "header", "content": "Encabezado" },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Texto superior (metafield custom.eyebrow tiene prioridad)",
+      "default": "Quinta Estación Colección"
+    },
+    { "type": "header", "content": "Colores y compra" },
+    {
+      "type": "textarea",
+      "id": "color_map",
+      "label": "Mapping de colores (un color por línea: Nombre:#hex)",
+      "default": "Verde oliva:#6b7a3a\nCrudo:#e5ded0\nTerracota:#c4846c"
+    },
+    {
+      "type": "text",
+      "id": "whatsapp_number",
+      "label": "WhatsApp (prefijo internacional, sin +)",
+      "info": "Vacío muestra el botón «Añadir a la cesta»",
+      "default": "50765676334"
+    },
+
+    { "type": "header", "content": "Contenido" },
+    { "type": "richtext", "id": "care_text", "label": "Guía de cuidados (vacío usa el texto por defecto)" },
+    { "type": "richtext", "id": "shipping_text", "label": "Envíos y devoluciones (vacío usa el texto por defecto)" }
+  ]
+}
+{% endschema %}

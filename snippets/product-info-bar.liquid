@@ -1,0 +1,25 @@
+{% doc %}
+  Barra de precio: precio y estado de stock.
+
+  @param {variant} variant - Variante seleccionada
+
+  @example
+  {% render 'product-info-bar', variant: variant %}
+{% enddoc %}
+
+<div class="flex flex-col gap-3">
+  <div class="flex flex-wrap items-baseline justify-between gap-2">
+    <p class="m-0 flex flex-wrap items-baseline gap-3">
+      <span class="text-[22px] leading-7 font-semibold text-quinta-umber">{{ variant.price | money }}</span>
+      {%- if variant.compare_at_price > variant.price -%}
+        <s class="text-[14px] text-quinta-umber/50">{{ variant.compare_at_price | money }}</s>
+      {%- endif -%}
+    </p>
+
+    {%- if variant.available -%}
+      <span class="rounded-full bg-quinta-teal/10 px-3 py-1 text-[11px] font-semibold text-quinta-teal">{{ 'product_page.in_stock' | t }}</span>
+    {%- else -%}
+      <span class="rounded-full bg-quinta-umber/10 px-3 py-1 text-[11px] font-semibold text-quinta-umber">{{ 'product_page.sold_out' | t }}</span>
+    {%- endif -%}
+  </div>
+</div>

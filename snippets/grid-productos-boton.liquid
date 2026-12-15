@@ -1,0 +1,29 @@
+{% doc %}
+  Botón de compra rápida. En esta fase lleva a la página del producto, con la talla
+  elegida en la tarjeta (el script de la sección actualiza el enlace al cambiar de talla).
+
+  @param {string} url - Destino inicial del botón
+  @param {string} [label] - Texto del botón
+  @param {string} [style] - 'filled' (por defecto) u 'outline'
+
+  @example
+  {% render 'grid-productos-boton', url: product.url, label: 'Compra rápida' %}
+{% enddoc %}
+
+{%- liquid
+  assign clases = 'border-quinta-teal bg-quinta-teal text-white hover:border-quinta-teal-hover hover:bg-quinta-teal-hover'
+  if style == 'outline'
+    assign clases = 'border-quinta-umber bg-transparent text-quinta-umber hover:bg-quinta-umber hover:text-white'
+  endif
+-%}
+
+<a
+  href="{{ url }}"
+  class="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full border px-2 text-center text-[11px] leading-tight font-semibold tracking-[0.04em] uppercase no-underline md:text-[12px] md:tracking-[0.1em] md:whitespace-nowrap transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-quinta-umber motion-reduce:transition-none {{ clases }}"
+  data-grid-cta
+>
+  {% if label != blank %}{{ label | escape }}{% else %}{{ 'grid_productos.quick_buy' | t }}{% endif %}
+  <svg class="size-3.5 shrink-0 max-md:hidden!" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M2 8h12M9 3l5 5-5 5" />
+  </svg>
+</a>

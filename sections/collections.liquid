@@ -1,0 +1,47 @@
+{% comment %}
+  This section is used in the list-collections template to render a list of
+  collections. Las colecciones sin imagen no se muestran.
+
+  https://shopify.dev/docs/storefronts/themes/architecture/templates/collection
+{% endcomment %}
+
+<div class="py-10 md:py-14">
+  <h1 class="m-0 font-display text-[34px] leading-10 font-medium tracking-[-0.01em] text-quinta-umber md:text-[52px] md:leading-[60px]">
+    {{ 'collections.title' | t }}
+  </h1>
+
+  <ul class="m-0 mt-8 grid list-none grid-cols-2 gap-x-4 gap-y-8 p-0 md:mt-12 md:grid-cols-3 md:gap-x-6 md:gap-y-10 lg:grid-cols-4">
+    {% for collection in collections %}
+      {% if collection.featured_image %}
+        <li>
+          <a class="group flex flex-col gap-3 text-quinta-umber no-underline" href="{{ collection.url }}">
+            <div class="aspect-[4/5] overflow-hidden rounded-2xl bg-quinta-sand/40">
+              {{
+                collection.featured_image
+                | image_url: width: 800, height: 1000, crop: 'center'
+                | image_tag:
+                  loading: 'lazy',
+                  alt: '',
+                  widths: '400, 600, 800',
+                  sizes: '(min-width: 1024px) 23vw, (min-width: 768px) 31vw, 46vw',
+                  class: 'size-full h-full! object-cover transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transition-none'
+              }}
+            </div>
+
+            <h2 class="m-0 font-display text-base leading-6 font-medium transition-colors duration-200 group-hover:text-quinta-teal md:text-lg">
+              {{ collection.title | escape }}
+            </h2>
+          </a>
+        </li>
+      {% endif %}
+    {% endfor %}
+  </ul>
+</div>
+
+{% schema %}
+{
+  "name": "t:general.collections_grid",
+  "settings": [],
+  "presets": [{ "name": "t:general.collections_grid" }]
+}
+{% endschema %}

@@ -1,0 +1,36 @@
+{% doc %}
+  Renders the cart icon with the item count for the Quinta header.
+
+  @example
+  {% content_for 'block', type: '_quinta-header-cart', id: 'cart' %}
+{% enddoc %}
+
+<a
+  class="quinta-header__icon quinta-header-cart"
+  href="{{ routes.cart_url }}"
+  aria-label="{{ 'header.cart_count' | t: count: cart.item_count }}"
+  {{ block.shopify_attributes }}
+>
+  {{ 'icon-cart.svg' | inline_asset_content }}
+
+  {% if cart.item_count > 0 %}
+    <span class="quinta-header-cart__count" aria-hidden="true">{{ cart.item_count }}</span>
+  {% endif %}
+</a>
+
+{% stylesheet %}
+  .quinta-header-cart__count {
+    position: absolute;
+    top: -0.375rem;
+    left: calc(100% - 0.375rem);
+    font-size: 0.6875rem;
+    line-height: 1;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:general.cart",
+  "presets": [{ "name": "t:general.cart" }]
+}
+{% endschema %}

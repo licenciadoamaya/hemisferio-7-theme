@@ -1,0 +1,52 @@
+{% doc %}
+  Renders the brand tree illustration (arbol-de-fondo.svg, from Shopify Files) as a
+  decorative detail anchored to a side of the parent section.
+
+  The parent must be `position: relative` with `isolation: isolate` (class `tree-host`),
+  so the tree sits behind the section content but above the page background.
+  Purely visual: hidden from assistive technologies and ignores pointer events.
+
+  @param {string} [side] - 'left' or 'right'. Anything else renders nothing
+
+  @example
+  {% render 'tree-accent', side: section.settings.tree_side %}
+{% enddoc %}
+
+{% if side == 'left' or side == 'right' %}
+  {% assign tree_url = 'arbol-de-fondo.svg' | file_url %}
+  {% if tree_url != blank %}
+    <img
+      class="tree-accent tree-accent--{{ side }}"
+      src="{{ tree_url }}"
+      alt=""
+      aria-hidden="true"
+      width="441"
+      height="590"
+      loading="lazy"
+      decoding="async"
+    >
+  {% endif %}
+{% endif %}
+
+{% stylesheet %}
+  .tree-host {
+    position: relative;
+    isolation: isolate;
+  }
+  .tree-accent {
+    position: absolute;
+    bottom: 0;
+    z-index: -1;
+    width: clamp(9rem, 28vw, 22rem);
+    height: auto;
+    pointer-events: none;
+    user-select: none;
+  }
+  .tree-accent--left {
+    left: 0;
+  }
+  .tree-accent--right {
+    right: 0;
+    transform: scaleX(-1);
+  }
+{% endstylesheet %}

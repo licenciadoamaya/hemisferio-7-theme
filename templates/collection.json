@@ -1,0 +1,174 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "collection",
+      "disabled": true,
+      "settings": {}
+    },
+    "collection_titulos_D7iNpa": {
+      "type": "collection-titulos",
+      "blocks": {
+        "categoria_dNp8wr": {
+          "type": "categoria",
+          "settings": {
+            "titulo": "Más vendidos",
+            "url": "",
+            "activo": true,
+            "destacado": false
+          }
+        },
+        "categoria_f8mLXL": {
+          "type": "categoria",
+          "settings": {
+            "titulo": "Novedades SS25",
+            "url": "",
+            "activo": false,
+            "destacado": false
+          }
+        },
+        "categoria_fbJ3fc": {
+          "type": "categoria",
+          "settings": {
+            "titulo": "Edición gala",
+            "url": "",
+            "activo": false,
+            "destacado": false
+          }
+        },
+        "categoria_k6cWcz": {
+          "type": "categoria",
+          "settings": {
+            "titulo": "Prendas de atelier",
+            "url": "",
+            "activo": false,
+            "destacado": false
+          }
+        },
+        "categoria_tnx4dL": {
+          "type": "categoria",
+          "settings": {
+            "titulo": "Accesorios & bolsos",
+            "url": "",
+            "activo": false,
+            "destacado": false
+          }
+        },
+        "categoria_meHX8W": {
+          "type": "categoria",
+          "settings": {
+            "titulo": "Packs ahorro -25€",
+            "url": "",
+            "activo": false,
+            "destacado": true
+          }
+        }
+      },
+      "block_order": [
+        "categoria_dNp8wr",
+        "categoria_f8mLXL",
+        "categoria_fbJ3fc",
+        "categoria_k6cWcz",
+        "categoria_tnx4dL",
+        "categoria_meHX8W"
+      ],
+      "name": "Título de colección",
+      "settings": {
+        "eyebrow": "Lanzamiento",
+        "heading_italic": "",
+        "mostrar_categorias": false,
+        "menu_categorias": "menu-principal-categorias",
+        "mostrar_filtros": true,
+        "filtros_texto": "Filtros",
+        "mostrar_contador": true,
+        "mostrar_orden": true,
+        "orden_texto": "Ordenar por:"
+      }
+    },
+    "grid_productos": {
+      "type": "grid-productos",
+      "blocks": {
+        "insignias": {
+          "type": "insignias",
+          "settings": {
+            "mostrar_descuento": true
+          }
+        },
+        "valoracion": {
+          "type": "valoracion",
+          "settings": {}
+        },
+        "titulo": {
+          "type": "titulo",
+          "settings": {}
+        },
+        "precio": {
+          "type": "precio",
+          "settings": {
+            "envio_texto": "Envío 24/48h"
+          }
+        },
+        "colores": {
+          "type": "colores",
+          "settings": {
+            "etiqueta": "Color:",
+            "color_map": "Verde oliva:#6b7a3a\nCrudo:#e5ded0\nTerracota:#c4846c\nGris:#8a8a8a"
+          }
+        },
+        "tallas": {
+          "type": "tallas",
+          "settings": {
+            "etiqueta": "Seleccionar talla:"
+          }
+        },
+        "boton": {
+          "type": "boton",
+          "settings": {
+            "texto": "Compra rápida",
+            "estilo": "filled"
+          }
+        }
+      },
+      "block_order": [
+        "insignias",
+        "valoracion",
+        "titulo",
+        "precio",
+        "colores",
+        "tallas",
+        "boton"
+      ],
+      "settings": {
+        "eyebrow": "",
+        "heading": "",
+        "collection": "",
+        "products_per_page": 12,
+        "show_pagination": true,
+        "columns_desktop": "4",
+        "columns_mobile": "1",
+        "hover_image": true,
+        "coleccion_vacia_categorias": [
+          "everyday-essentials",
+          "wedding",
+          "work-wear",
+          "it-girl-s-closet",
+          "vacation",
+          "style-inspo"
+        ]
+      }
+    }
+  },
+  "order": [
+    "main",
+    "collection_titulos_D7iNpa",
+    "grid_productos"
+  ]
+}

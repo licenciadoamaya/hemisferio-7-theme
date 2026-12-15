@@ -1,0 +1,22 @@
+{% doc %}
+  Renders the blocks placed to the left of the logo in the Quinta header.
+
+  @example
+  {% content_for 'block', type: '_quinta-header-left', id: 'left' %}
+{% enddoc %}
+
+<div class="quinta-header__slot quinta-header__slot--left" {{ block.shopify_attributes }}>
+  {% content_for 'blocks' %}
+</div>
+
+{% schema %}
+{
+  "name": "t:general.left_column",
+  "blocks": [
+    { "type": "@theme" },
+    { "type": "_quinta-header-menu" },
+    { "type": "_quinta-header-account" },
+    { "type": "_quinta-header-cart" }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,30 @@
+{% doc %}
+  Campo de código de descuento. No pertenece al formulario del carrito: el
+  código se aplica con la ruta nativa /discount/CODIGO (lo gestiona <cart-page>).
+
+  @example
+  {% render 'cart-descuento' %}
+{% enddoc %}
+
+<div class="flex flex-col gap-2">
+  <label for="cart-discount-code" class="text-[11px] leading-4 font-semibold tracking-[0.08em] text-quinta-umber uppercase">
+    {{ 'cart_page.discount.label' | t }}
+  </label>
+  <div class="flex gap-2">
+    <input
+      id="cart-discount-code"
+      type="text"
+      autocomplete="off"
+      placeholder="{{ 'cart_page.discount.placeholder' | t }}"
+      class="h-10 min-w-0 flex-1 rounded-lg border-0 bg-white px-3 text-[13px] text-quinta-umber shadow-[0_2px_6px_-1px_rgba(78,54,41,0.05)] outline-hidden placeholder:text-quinta-umber/40 focus-visible:shadow-[0_0_0_3px_rgba(0,159,158,0.35)]"
+      data-discount-input
+    >
+    <button
+      type="button"
+      class="h-10 shrink-0 cursor-pointer rounded-lg border-0 bg-quinta-umber px-4 text-[13px] font-semibold text-white outline-hidden transition-opacity hover:opacity-90 focus-visible:shadow-[0_0_0_3px_rgba(78,54,41,0.35)]"
+      data-discount-apply
+    >
+      {{ 'cart_page.discount.apply' | t }}
+    </button>
+  </div>
+</div>

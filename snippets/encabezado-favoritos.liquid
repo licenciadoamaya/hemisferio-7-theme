@@ -1,0 +1,23 @@
+{% doc %}
+  Icono de favoritos (corazón) del encabezado.
+
+  @param {string} [url] - Destino del enlace (por defecto '#')
+
+  @example
+  {% render 'encabezado-favoritos', url: section.settings.favoritos_url %}
+{% enddoc %}
+
+<a
+  class="inline-flex h-10 w-10 shrink-0 items-center justify-center text-[#4e3427]"
+  href="{{ url | default: '#' }}"
+  aria-label="{{ 'encabezado.wishlist' | t | escape }}"
+>
+  <svg class="h-[22px]! w-[22px]" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+    <path
+      d="M10 16.25S3.25 12.4 3.25 7.75A3.25 3.25 0 0 1 10 6.1a3.25 3.25 0 0 1 6.75 1.65c0 4.65-6.75 8.5-6.75 8.5Z"
+      stroke="currentColor"
+      stroke-width="1.5"
+      stroke-linejoin="round"
+    />
+  </svg>
+</a>

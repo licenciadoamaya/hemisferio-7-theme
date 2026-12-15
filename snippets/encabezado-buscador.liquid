@@ -1,0 +1,475 @@
+{% doc %}
+  Buscador del encabezado. Se implementa como custom element <encabezado-buscador>.
+
+  El campo del encabezado actúa como disparador: al hacer clic (o empezar a
+  escribir) abre un buscador a pantalla completa (<dialog>) con:
+  - Búsquedas sugeridas (configurables) y búsquedas recientes (localStorage).
+  - Resultados predictivos vía Section Rendering API (/search/suggest con
+    section_id=buscador-predictivo), con orden por relevancia o precio. Los
+    productos usan la tarjeta del grid de colección.
+
+  En la plantilla de búsqueda, ambos campos muestran el término buscado y la
+  página no pinta un segundo buscador.
+
+  Antes de navegar a la página de búsqueda emite el evento
+  `encabezado-buscador:buscar` (cancelable, con `detail.termino`). Si el
+  listener llama a `preventDefault()`, no se navega.
+
+  @param {string} [suggestions] - Búsquedas sugeridas separadas por comas
+
+  @example
+  {% render 'encabezado-buscador', suggestions: 'Lino, Vestidos, Camisas' %}
+{% enddoc %}
+
+{%- liquid
+  assign sugerencias = suggestions | split: ','
+  assign termino_actual = ''
+  if template.name == 'search'
+    assign termino_actual = search.terms
+  endif
+-%}
+
+<encabezado-buscador
+  class="block w-full"
+  data-suggest-url="{{ routes.predictive_search_url }}"
+  data-search-url="{{ routes.search_url }}"
+  data-section-id="buscador-predictivo"
+  data-msg-error="{{ 'encabezado.search.error' | t | escape }}"
+>
+  {%- comment -%} Disparador: campo de solo lectura que abre el buscador a pantalla completa {%- endcomment -%}
+  <form
+    class="flex h-10 w-full md:h-11 items-center gap-2 rounded-full border border-[#d9cdbf] bg-[#f8f4ee] pl-4 pr-1.5 max-md:pr-4 focus-within:border-[#4e3427]"
+    action="{{ routes.search_url }}"
+    method="get"
+    role="search"
+    data-disparador
+  >
+    <svg class="h-[18px]! w-[18px] shrink-0 text-[#8a7d70]" aria-hidden="true" viewBox="0 0 20 20" fill="none">
+      <circle cx="9" cy="9" r="6" stroke="currentColor" stroke-width="1.5" />
+      <path d="M13.5 13.5 17 17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+    </svg>
+
+    <input
+      class="w-0 min-w-0 flex-1 cursor-text appearance-none border-0 bg-transparent p-0 text-[15px]! outline-none placeholder:text-[#a99c8e] [&::-webkit-search-cancel-button]:hidden"
+      type="search"
+      name="q"
+      value="{{ termino_actual | escape }}"
+      readonly
+      placeholder="{{ 'encabezado.search.placeholder' | t | escape }}"
+      aria-label="{{ 'encabezado.search.label' | t | escape }}"
+      aria-haspopup="dialog"
+      autocomplete="off"
+      data-campo-disparador
+    >
+
+    <button
+      class="max-md:hidden h-8 shrink-0 cursor-pointer rounded-full border-0 bg-[#4e3427] px-[1.125rem] text-[11px] font-semibold uppercase tracking-[0.14em] text-white hover:opacity-85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4e3427]"
+      type="submit"
+    >
+      {{ 'encabezado.search.submit' | t }}
+    </button>
+  </form>
+
+  <dialog
+    class="buscador-dialogo bg-quinta-canvas text-quinta-umber"
+    aria-label="{{ 'encabezado.search.label' | t | escape }}"
+    data-dialogo
+  >
+    <div class="flex h-full flex-col">
+      <div class="border-b border-quinta-umber/10 px-[var(--page-margin)] py-4 md:py-6">
+        <form
+          class="mx-auto flex w-full max-w-[1360px] items-center gap-3 border-b border-quinta-umber/30 pb-3 focus-within:border-quinta-teal md:gap-4"
+          action="{{ routes.search_url }}"
+          method="get"
+          role="search"
+          data-formulario
+        >
+          <svg class="h-6 w-6 shrink-0 text-quinta-umber/60" aria-hidden="true" viewBox="0 0 20 20" fill="none">
+            <circle cx="9" cy="9" r="6" stroke="currentColor" stroke-width="1.5" />
+            <path d="M13.5 13.5 17 17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+          </svg>
+
+          <input
+            class="min-w-0 flex-1 appearance-none border-0 bg-transparent p-0 font-display text-2xl text-quinta-umber outline-none placeholder:text-quinta-umber/40 md:text-[28px] [&::-webkit-search-cancel-button]:hidden"
+            type="search"
+            name="q"
+            value="{{ termino_actual | escape }}"
+            placeholder="{{ 'encabezado.search.placeholder' | t | escape }}"
+            aria-label="{{ 'encabezado.search.label' | t | escape }}"
+            autocomplete="off"
+            autocapitalize="off"
+            spellcheck="false"
+            enterkeyhint="search"
+            data-input
+          >
+
+          <button
+            class="hidden h-9 shrink-0 cursor-pointer rounded-lg border-0 bg-transparent px-2 text-xs font-semibold uppercase tracking-[0.1em] text-quinta-umber/70 hover:text-quinta-umber focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-quinta-teal"
+            type="button"
+            data-limpiar
+          >
+            {{ 'encabezado.search.clear' | t }}
+          </button>
+
+          <button
+            class="inline-flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full border border-quinta-umber/20 bg-transparent text-quinta-umber hover:bg-quinta-sand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-quinta-teal"
+            type="button"
+            aria-label="{{ 'encabezado.search.close' | t | escape }}"
+            data-cerrar
+          >
+            <svg class="h-[18px] w-[18px]" aria-hidden="true" viewBox="0 0 20 20" fill="none">
+              <path d="M5 5l10 10M15 5 5 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+            </svg>
+          </button>
+        </form>
+      </div>
+
+      <div class="flex-1 overflow-y-auto overscroll-contain px-[var(--page-margin)] py-8 md:py-12">
+        <div class="mx-auto w-full max-w-[1360px]">
+          {%- comment -%} Estado inicial: sugerencias y recientes {%- endcomment -%}
+          <div class="grid gap-10 md:grid-cols-2" data-inicio>
+            {%- if sugerencias.size > 0 -%}
+              <section aria-labelledby="buscador-sugeridas-{{ section.id }}">
+                <h2
+                  id="buscador-sugeridas-{{ section.id }}"
+                  class="m-0 mb-4 text-[11px] font-semibold uppercase tracking-[0.1em] text-quinta-gold"
+                >
+                  {{ 'encabezado.search.suggestions_title' | t }}
+                </h2>
+                <ul class="m-0 flex list-none flex-wrap gap-2 p-0">
+                  {%- for sugerencia in sugerencias -%}
+                    {%- assign termino = sugerencia | strip -%}
+                    {%- if termino != blank -%}
+                      <li>
+                        <a
+                          class="inline-block rounded-lg bg-quinta-sand px-4 py-2 text-sm text-quinta-umber no-underline hover:bg-quinta-teal hover:text-white"
+                          href="{{ routes.search_url }}?q={{ termino | url_encode }}"
+                          data-termino="{{ termino | escape }}"
+                        >
+                          {{ termino }}
+                        </a>
+                      </li>
+                    {%- endif -%}
+                  {%- endfor -%}
+                </ul>
+              </section>
+            {%- endif -%}
+
+            <section hidden data-recientes aria-labelledby="buscador-recientes-{{ section.id }}">
+              <div class="mb-4 flex items-center justify-between gap-4">
+                <h2
+                  id="buscador-recientes-{{ section.id }}"
+                  class="m-0 text-[11px] font-semibold uppercase tracking-[0.1em] text-quinta-gold"
+                >
+                  {{ 'encabezado.search.recent_title' | t }}
+                </h2>
+                <button
+                  class="cursor-pointer border-0 bg-transparent p-0 text-xs text-quinta-umber/70 underline hover:text-quinta-umber"
+                  type="button"
+                  data-borrar-recientes
+                >
+                  {{ 'encabezado.search.recent_clear' | t }}
+                </button>
+              </div>
+              <ul class="m-0 flex list-none flex-col p-0" data-lista-recientes></ul>
+            </section>
+          </div>
+
+          {%- comment -%} Resultados predictivos (HTML de la Section Rendering API) {%- endcomment -%}
+          <div hidden aria-live="polite" data-resultados></div>
+        </div>
+      </div>
+    </div>
+  </dialog>
+</encabezado-buscador>
+
+{% stylesheet %}
+  /*
+   * critical.css no usa @layer, así que gana a las utilidades de Tailwind:
+   * lo que dependa de ello (hidden, imágenes, fondo) va aquí, sin capa.
+   */
+  encabezado-buscador [hidden] {
+    display: none !important;
+  }
+  .buscador-dialogo {
+    width: 100vw;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background-color: #fdfbf7;
+    color: #4e3629;
+  }
+  .buscador-dialogo[open] {
+    animation: buscador-entrada 0.2s ease-out;
+  }
+  .buscador-dialogo::backdrop {
+    background: rgba(78, 54, 41, 0.4);
+  }
+  html:has(.buscador-dialogo[open]) {
+    overflow: hidden;
+  }
+  .buscador-enlace {
+    display: block;
+    width: 100%;
+    text-align: left;
+  }
+  @keyframes buscador-entrada {
+    from {
+      opacity: 0;
+      transform: translateY(-8px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .buscador-dialogo[open] {
+      animation: none;
+    }
+  }
+{% endstylesheet %}
+
+{% javascript %}
+  (() => {
+    const CLAVE_RECIENTES = 'quinta:busquedas-recientes';
+    const MAX_RECIENTES = 5;
+    const MIN_CARACTERES = 2;
+    const RETARDO_MS = 250;
+
+    class EncabezadoBuscador extends HTMLElement {
+      connectedCallback() {
+        this.disparador = this.querySelector('[data-disparador]');
+        this.campoDisparador = this.querySelector('[data-campo-disparador]');
+        this.dialogo = this.querySelector('[data-dialogo]');
+        this.formulario = this.querySelector('[data-formulario]');
+        this.input = this.querySelector('[data-input]');
+        this.btnLimpiar = this.querySelector('[data-limpiar]');
+        this.btnCerrar = this.querySelector('[data-cerrar]');
+        this.inicio = this.querySelector('[data-inicio]');
+        this.resultados = this.querySelector('[data-resultados]');
+        this.recientes = this.querySelector('[data-recientes]');
+        this.listaRecientes = this.querySelector('[data-lista-recientes]');
+        this.temporizador = null;
+        this.controlador = null;
+        this.ultimoTermino = '';
+
+        this.abrir = this.abrir.bind(this);
+        this.alEnviar = this.alEnviar.bind(this);
+        this.alEscribir = this.alEscribir.bind(this);
+        this.alPulsarClave = this.alPulsarClave.bind(this);
+        this.alHacerClicEnDialogo = this.alHacerClicEnDialogo.bind(this);
+        this.alCambiar = this.alCambiar.bind(this);
+
+        this.campoDisparador.addEventListener('click', this.abrir);
+        this.campoDisparador.addEventListener('keydown', this.alPulsarClave);
+        this.disparador.addEventListener('submit', (e) => {
+          e.preventDefault();
+          this.abrir();
+        });
+        this.formulario.addEventListener('submit', this.alEnviar);
+        this.input.addEventListener('input', this.alEscribir);
+        this.btnLimpiar.addEventListener('click', () => {
+          this.input.value = '';
+          this.alEscribir();
+          this.input.focus();
+        });
+        this.btnCerrar.addEventListener('click', () => this.dialogo.close());
+        this.dialogo.addEventListener('click', this.alHacerClicEnDialogo);
+        this.resultados.addEventListener('change', this.alCambiar);
+        this.dialogo.addEventListener('close', () => this.cancelarPeticion());
+        this.querySelector('[data-borrar-recientes]').addEventListener('click', () => {
+          this.guardarRecientes([]);
+          this.pintarRecientes();
+        });
+      }
+
+      disconnectedCallback() {
+        clearTimeout(this.temporizador);
+        this.cancelarPeticion();
+      }
+
+      abrir(termino = '') {
+        if (!this.dialogo.open) this.dialogo.showModal();
+        if (typeof termino === 'string' && termino) {
+          this.input.value = termino;
+        }
+        this.pintarRecientes();
+        this.alEscribir();
+        this.input.focus();
+        this.input.setSelectionRange(this.input.value.length, this.input.value.length);
+      }
+
+      // El campo del encabezado es de solo lectura: al teclear, abre y pasa el carácter
+      // (a continuación del término buscado, si la página de búsqueda lo precargó).
+      alPulsarClave(evento) {
+        if (evento.ctrlKey || evento.metaKey || evento.altKey) return;
+        if (evento.key.length === 1 && evento.key !== ' ') {
+          evento.preventDefault();
+          this.abrir(this.campoDisparador.value + evento.key);
+        }
+      }
+
+      alHacerClicEnDialogo(evento) {
+        const enlace = evento.target.closest('a');
+        if (!enlace) return;
+        const termino = enlace.dataset.termino;
+        if (termino) this.guardarReciente(termino);
+      }
+
+      alCambiar(evento) {
+        const selector = evento.target.closest('[data-orden]');
+        if (selector) this.ordenar(selector.value);
+      }
+
+      alEnviar(evento) {
+        const termino = this.input.value.trim();
+
+        if (!termino) {
+          evento.preventDefault();
+          this.input.focus();
+          return;
+        }
+
+        const emitido = this.dispatchEvent(
+          new CustomEvent('encabezado-buscador:buscar', {
+            bubbles: true,
+            cancelable: true,
+            detail: { termino },
+          })
+        );
+
+        if (!emitido) {
+          evento.preventDefault();
+          return;
+        }
+
+        this.guardarReciente(termino);
+      }
+
+      alEscribir() {
+        const termino = this.input.value.trim();
+        this.btnLimpiar.classList.toggle('hidden', !this.input.value);
+        clearTimeout(this.temporizador);
+
+        if (termino.length < MIN_CARACTERES) {
+          this.cancelarPeticion();
+          this.ultimoTermino = '';
+          this.resultados.hidden = true;
+          this.resultados.innerHTML = '';
+          this.inicio.hidden = false;
+          return;
+        }
+
+        this.temporizador = setTimeout(() => this.buscar(termino), RETARDO_MS);
+      }
+
+      cancelarPeticion() {
+        if (this.controlador) this.controlador.abort();
+        this.controlador = null;
+      }
+
+      // Section Rendering API sobre la Predictive Search API
+      async buscar(termino) {
+        if (termino === this.ultimoTermino) return;
+        this.cancelarPeticion();
+        this.controlador = new AbortController();
+
+        const params = new URLSearchParams({
+          q: termino,
+          section_id: this.dataset.sectionId,
+          'resources[type]': 'product,query,collection',
+          'resources[limit]': '8',
+          'resources[limit_scope]': 'each',
+          'resources[options][unavailable_products]': 'last',
+        });
+
+        this.inicio.hidden = true;
+        this.resultados.hidden = false;
+        this.resultados.setAttribute('aria-busy', 'true');
+
+        try {
+          const respuesta = await fetch(`${this.dataset.suggestUrl}?${params}`, {
+            signal: this.controlador.signal,
+          });
+          if (!respuesta.ok) throw new Error(String(respuesta.status));
+
+          const html = await respuesta.text();
+          const documento = new DOMParser().parseFromString(html, 'text/html');
+          const seccion = documento.querySelector('[data-seccion-buscador]') || documento.body;
+
+          this.ultimoTermino = termino;
+          this.resultados.innerHTML = seccion.innerHTML;
+        } catch (error) {
+          if (error.name === 'AbortError') return;
+          this.resultados.textContent = this.dataset.msgError;
+        } finally {
+          this.resultados.removeAttribute('aria-busy');
+        }
+      }
+
+      ordenar(criterio) {
+        const rejilla = this.resultados.querySelector('[data-productos]');
+        if (!rejilla) return;
+
+        const tarjetas = [...rejilla.querySelectorAll('[data-producto]')];
+        tarjetas.sort((a, b) => {
+          if (criterio === 'precio-asc') return a.dataset.precio - b.dataset.precio;
+          if (criterio === 'precio-desc') return b.dataset.precio - a.dataset.precio;
+          return a.dataset.indice - b.dataset.indice;
+        });
+        tarjetas.forEach((tarjeta) => rejilla.appendChild(tarjeta));
+      }
+
+      leerRecientes() {
+        try {
+          const lista = JSON.parse(localStorage.getItem(CLAVE_RECIENTES) || '[]');
+          return Array.isArray(lista) ? lista : [];
+        } catch (error) {
+          return [];
+        }
+      }
+
+      guardarRecientes(lista) {
+        try {
+          localStorage.setItem(CLAVE_RECIENTES, JSON.stringify(lista));
+        } catch (error) {
+          /* almacenamiento no disponible */
+        }
+      }
+
+      guardarReciente(termino) {
+        const limpio = termino.trim();
+        if (!limpio) return;
+        const lista = this.leerRecientes().filter((t) => t.toLowerCase() !== limpio.toLowerCase());
+        lista.unshift(limpio);
+        this.guardarRecientes(lista.slice(0, MAX_RECIENTES));
+      }
+
+      pintarRecientes() {
+        const lista = this.leerRecientes();
+        this.listaRecientes.replaceChildren();
+        this.recientes.hidden = lista.length === 0;
+
+        lista.forEach((termino) => {
+          const item = document.createElement('li');
+          const enlace = document.createElement('a');
+          enlace.href = `${this.dataset.searchUrl}?q=${encodeURIComponent(termino)}`;
+          enlace.dataset.termino = termino;
+          enlace.textContent = termino;
+          enlace.className =
+            'buscador-enlace block border-b border-quinta-umber/10 py-3 text-[15px] text-quinta-umber! no-underline hover:text-quinta-teal!';
+          item.appendChild(enlace);
+          this.listaRecientes.appendChild(item);
+        });
+      }
+    }
+
+    if (!customElements.get('encabezado-buscador')) {
+      customElements.define('encabezado-buscador', EncabezadoBuscador);
+    }
+  })();
+{% endjavascript %}

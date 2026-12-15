@@ -1,0 +1,469 @@
+{% comment %}
+  Encabezado de colección: etiqueta, título y descripción de la colección,
+  píldoras de categorías (ocultas por defecto) y barra de herramientas con
+  filtros reales (Search & Discovery), filtros activos, contador y orden.
+{% endcomment %}
+
+{%- liquid
+  assign categorias = section.blocks | where: 'type', 'categoria'
+  assign total = collection.products_count
+  assign filtros = collection.filters
+  assign menu_categorias = section.settings.menu_categorias
+  if menu_categorias == blank
+    assign menu_categorias = linklists['menu-principal-qe']
+  endif
+  assign hay_panel = false
+  if filtros.size > 0 or menu_categorias.links.size > 0
+    assign hay_panel = true
+  endif
+  assign coleccion_vacia = false
+  if collection.all_products_count == 0
+    assign coleccion_vacia = true
+    assign hay_panel = false
+  endif
+  assign filtros_activos = 0
+  for filtro in filtros
+    case filtro.type
+      when 'price_range'
+        if filtro.min_value.value != null or filtro.max_value.value != null
+          assign filtros_activos = filtros_activos | plus: 1
+        endif
+      else
+        assign filtros_activos = filtros_activos | plus: filtro.active_values.size
+    endcase
+  endfor
+  assign sort_by = collection.sort_by | default: collection.default_sort_by
+-%}
+
+<section
+  class="container py-16 md:py-24"
+  aria-labelledby="collection-titulos-{{ section.id }}"
+>
+  <header class="mx-auto! flex max-w-5xl flex-col items-center text-center">
+    {% if section.settings.eyebrow != blank %}
+      <p class="m-0 text-[11px] font-semibold uppercase tracking-[0.2em] text-quinta-gold">
+        {{ section.settings.eyebrow | escape }}
+      </p>
+    {% endif %}
+
+    <h1
+      class="m-0 mt-5! font-display text-[34px] leading-10 font-medium tracking-[-0.01em] text-quinta-umber md:text-[52px] md:leading-[60px]"
+      id="collection-titulos-{{ section.id }}"
+    >
+      {{- collection.title | escape }}
+      {% if section.settings.heading_italic != blank %}
+        <em class="font-normal italic">{{ section.settings.heading_italic | escape }}</em>
+      {% endif -%}
+    </h1>
+
+    {% if collection.description != blank %}
+      <div class="collection-descripcion mt-6! max-w-xl text-sm leading-7 text-quinta-umber/60 md:text-base md:leading-8">
+        {{ collection.description }}
+      </div>
+    {% endif %}
+  </header>
+
+  {% if section.settings.mostrar_categorias and categorias.size > 0 %}
+    <nav class="mt-10! md:mt-14!" aria-label="Categorías">
+      <ul class="m-0 flex list-none flex-wrap items-center justify-center gap-3 p-0 md:gap-4">
+        {% for bloque in categorias %}
+          {%- liquid
+            assign es_activo = bloque.settings.activo
+            if bloque.settings.url != blank and bloque.settings.url == request.path
+              assign es_activo = true
+            endif
+          -%}
+          <li {{ bloque.shopify_attributes }}>
+            <a
+              href="{{ bloque.settings.url | default: '#' }}"
+              class="inline-flex items-center rounded-full border px-6 py-3 text-[11px] font-semibold uppercase tracking-[0.08em] no-underline transition-colors
+                {% if es_activo %}
+                  border-quinta-teal bg-quinta-teal text-white
+                {% elsif bloque.settings.destacado %}
+                  border-quinta-gold/60 bg-quinta-sand/70 text-quinta-umber hover:bg-quinta-sand
+                {% else %}
+                  border-quinta-umber/10 bg-white text-quinta-umber hover:border-quinta-teal hover:text-quinta-teal
+                {% endif %}"
+              {% if es_activo %}aria-current="page"{% endif %}
+            >
+              {{ bloque.settings.titulo | escape }}
+            </a>
+          </li>
+        {% endfor %}
+      </ul>
+    </nav>
+  {% endif %}
+
+  {% unless coleccion_vacia %}
+  <div
+    class="mt-14! flex flex-wrap items-center gap-x-6 gap-y-4 border-b border-quinta-umber/10 pb-8 md:mt-20!"
+  >
+    {% if section.settings.mostrar_filtros and hay_panel %}
+      <button
+        type="button"
+        class="inline-flex cursor-pointer items-center gap-2 rounded-full border border-quinta-umber/30 bg-transparent px-5 py-2.5 text-[11px] font-semibold uppercase tracking-[0.08em] text-quinta-umber transition-colors hover:border-quinta-teal hover:text-quinta-teal"
+        aria-haspopup="dialog"
+        data-collection-filtros
+      >
+        <svg class="size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M22 3H2l8 9.46V19l4 2v-8.54L22 3z" />
+        </svg>
+        {{ section.settings.filtros_texto | escape }}
+        {%- if filtros_activos > 0 %} ({{ filtros_activos }}){% endif %}
+      </button>
+    {% endif %}
+
+    {% if filtros_activos > 0 %}
+      <ul class="m-0 flex list-none flex-wrap items-center gap-2 p-0">
+        {% for filtro in filtros %}
+          {% if filtro.type == 'price_range' %}
+            {% if filtro.min_value.value != null or filtro.max_value.value != null %}
+              <li>
+                <a
+                  href="{{ filtro.url_to_remove }}"
+                  class="inline-flex items-center gap-2 rounded-full border border-quinta-teal bg-quinta-teal/10 px-3 py-1.5 text-xs text-quinta-umber no-underline hover:bg-quinta-teal/20"
+                >
+                  {{ filtro.min_value.value | default: 0 | money_without_trailing_zeros }}
+                  –
+                  {{ filtro.max_value.value | default: filtro.range_max | money_without_trailing_zeros }}
+                  <span aria-hidden="true">×</span>
+                  <span class="sr-only">Quitar filtro</span>
+                </a>
+              </li>
+            {% endif %}
+          {% else %}
+            {% for valor in filtro.active_values %}
+              <li>
+                <a
+                  href="{{ valor.url_to_remove }}"
+                  class="inline-flex items-center gap-2 rounded-full border border-quinta-teal bg-quinta-teal/10 px-3 py-1.5 text-xs text-quinta-umber no-underline hover:bg-quinta-teal/20"
+                >
+                  {{ valor.label | escape }}
+                  <span aria-hidden="true">×</span>
+                  <span class="sr-only">Quitar filtro</span>
+                </a>
+              </li>
+            {% endfor %}
+          {% endif %}
+        {% endfor %}
+        <li>
+          <a href="{{ collection.url }}{% if collection.sort_by %}?sort_by={{ collection.sort_by }}{% endif %}" class="text-xs text-quinta-umber/60 underline hover:text-quinta-teal">
+            Limpiar todo
+          </a>
+        </li>
+      </ul>
+    {% endif %}
+
+    <div class="flex w-full flex-wrap items-center gap-x-6 gap-y-3 md:ml-auto! md:w-auto">
+      {% if section.settings.mostrar_contador %}
+        <p class="m-0 text-xs text-quinta-umber/60" aria-live="polite">
+          <strong class="font-semibold text-quinta-umber">{{ total }}</strong>
+          {{ total | pluralize: 'prenda', 'prendas' }}
+        </p>
+      {% endif %}
+
+      {% if section.settings.mostrar_orden and collection.sort_options.size > 0 %}
+        <label class="flex items-center gap-2 text-xs text-quinta-umber/60">
+          {{ section.settings.orden_texto | escape }}
+          <select
+            class="cursor-pointer rounded-lg border border-quinta-umber/15 bg-white px-3 py-2 text-xs text-quinta-umber"
+            data-collection-orden
+          >
+            {% for opcion in collection.sort_options %}
+              <option value="{{ opcion.value }}" {% if opcion.value == sort_by %}selected{% endif %}>
+                {{ opcion.name | escape }}
+              </option>
+            {% endfor %}
+          </select>
+        </label>
+      {% endif %}
+    </div>
+  </div>
+  {% endunless %}
+</section>
+
+{% if section.settings.mostrar_filtros and hay_panel %}
+  <dialog
+    class="collection-filtros fixed inset-y-0 right-0 left-auto m-0 h-dvh max-h-none w-full max-w-md border-0 bg-white p-0 text-quinta-umber shadow-2xl"
+    aria-label="{{ section.settings.filtros_texto | escape }}"
+    data-collection-filtros-dialog
+  >
+    <form method="get" action="{{ collection.url }}" class="flex h-full flex-col">
+      {% if collection.sort_by %}
+        <input type="hidden" name="sort_by" value="{{ collection.sort_by | escape }}">
+      {% endif %}
+
+      <div class="flex items-center justify-between border-b border-quinta-umber/10 px-6 py-5">
+        <h2 class="m-0 font-display text-2xl font-medium">{{ section.settings.filtros_texto | escape }}</h2>
+        <button type="button" class="cursor-pointer border-0 bg-transparent p-2 text-2xl leading-none text-quinta-umber" data-collection-filtros-cerrar aria-label="Cerrar">
+          &times;
+        </button>
+      </div>
+
+      <div class="flex-1 overflow-y-auto px-6 py-4">
+        {% for filtro in filtros %}
+          <fieldset class="m-0 border-0 border-b border-quinta-umber/10 p-0 py-5">
+            <legend class="float-left mb-3 w-full p-0 text-[11px] font-semibold uppercase tracking-[0.12em]">
+              {{ filtro.label | escape }}
+            </legend>
+
+            {% case filtro.type %}
+              {% when 'price_range' %}
+                <div class="clear-both flex items-center gap-3">
+                  <label class="flex flex-1 flex-col gap-1 text-xs text-quinta-umber/60">
+                    Desde
+                    <input
+                      type="number"
+                      name="{{ filtro.min_value.param_name }}"
+                      value="{% if filtro.min_value.value %}{{ filtro.min_value.value | divided_by: 100.0 }}{% endif %}"
+                      min="0"
+                      max="{{ filtro.range_max | divided_by: 100.0 | ceil }}"
+                      placeholder="0"
+                      class="rounded-lg border border-quinta-umber/15 px-3 py-2 text-sm"
+                    >
+                  </label>
+                  <label class="flex flex-1 flex-col gap-1 text-xs text-quinta-umber/60">
+                    Hasta
+                    <input
+                      type="number"
+                      name="{{ filtro.max_value.param_name }}"
+                      value="{% if filtro.max_value.value %}{{ filtro.max_value.value | divided_by: 100.0 }}{% endif %}"
+                      min="0"
+                      max="{{ filtro.range_max | divided_by: 100.0 | ceil }}"
+                      placeholder="{{ filtro.range_max | divided_by: 100.0 | ceil }}"
+                      class="rounded-lg border border-quinta-umber/15 px-3 py-2 text-sm"
+                    >
+                  </label>
+                </div>
+              {% else %}
+                <ul class="clear-both m-0 flex list-none flex-col gap-2 p-0">
+                  {% for valor in filtro.values %}
+                    <li>
+                      <label class="flex items-center gap-3 text-sm {% if valor.count == 0 and valor.active == false %}opacity-40{% else %}cursor-pointer{% endif %}">
+                        <input
+                          type="checkbox"
+                          name="{{ valor.param_name }}"
+                          value="{{ valor.value | escape }}"
+                          class="size-4 accent-quinta-teal"
+                          {% if valor.active %}checked{% endif %}
+                          {% if valor.count == 0 and valor.active == false %}disabled{% endif %}
+                        >
+                        {{ valor.label | escape }}
+                        <span class="text-quinta-umber/40">({{ valor.count }})</span>
+                      </label>
+                    </li>
+                  {% endfor %}
+                </ul>
+            {% endcase %}
+          </fieldset>
+        {% endfor %}
+
+        {% if menu_categorias.links.size > 0 %}
+          <nav class="border-b border-quinta-umber/10 py-5" aria-label="Categorías">
+            <p class="m-0 mb-3 text-[11px] font-semibold uppercase tracking-[0.12em]">Categorías</p>
+            <ul class="m-0 flex list-none flex-col gap-2 p-0">
+              {% for principal in menu_categorias.links %}
+                {% for hijo in principal.links %}
+                  <li>
+                    <a
+                      href="{{ hijo.url }}"
+                      class="text-sm no-underline hover:text-quinta-teal {% if hijo.current %}font-semibold text-quinta-teal{% else %}text-quinta-umber{% endif %}"
+                      {% if hijo.current %}aria-current="page"{% endif %}
+                    >
+                      {{ hijo.title | escape }}
+                    </a>
+                    {% if hijo.links.size > 0 %}
+                      <ul class="m-0 mt-2 flex list-none flex-col gap-2 border-l border-quinta-umber/10 p-0 pl-4">
+                        {% for nieto in hijo.links %}
+                          <li>
+                            <a
+                              href="{{ nieto.url }}"
+                              class="text-sm no-underline hover:text-quinta-teal {% if nieto.current %}font-semibold text-quinta-teal{% else %}text-quinta-umber/70{% endif %}"
+                              {% if nieto.current %}aria-current="page"{% endif %}
+                            >
+                              {{ nieto.title | escape }}
+                            </a>
+                          </li>
+                        {% endfor %}
+                      </ul>
+                    {% endif %}
+                  </li>
+                {% endfor %}
+              {% endfor %}
+            </ul>
+          </nav>
+        {% endif %}
+      </div>
+
+      <div class="flex gap-3 border-t border-quinta-umber/10 px-6 py-4">
+        <a
+          href="{{ collection.url }}{% if collection.sort_by %}?sort_by={{ collection.sort_by }}{% endif %}"
+          class="inline-flex flex-1 items-center justify-center rounded-full border border-quinta-umber/30 px-5 py-3 text-[11px] font-semibold uppercase tracking-[0.08em] text-quinta-umber no-underline"
+        >
+          Limpiar
+        </a>
+        <button
+          type="submit"
+          class="flex-1 cursor-pointer rounded-full border border-quinta-teal bg-quinta-teal px-5 py-3 text-[11px] font-semibold uppercase tracking-[0.08em] text-white"
+        >
+          Aplicar
+        </button>
+      </div>
+    </form>
+  </dialog>
+{% endif %}
+
+{% stylesheet %}
+  .collection-descripcion p {
+    margin: 0 0 1em;
+  }
+  .collection-descripcion > :last-child {
+    margin-bottom: 0;
+  }
+  .collection-descripcion a {
+    text-decoration: underline;
+  }
+  .collection-filtros::backdrop {
+    background: rgb(0 0 0 / 0.4);
+  }
+{% endstylesheet %}
+
+<script>
+  (function () {
+    var root = document.querySelector('#shopify-section-{{ section.id }}');
+    if (!root) return;
+
+    var select = root.querySelector('[data-collection-orden]');
+    if (select) {
+      select.addEventListener('change', function () {
+        var url = new URL(window.location.href);
+        url.searchParams.set('sort_by', select.value);
+        url.searchParams.delete('page');
+        window.location.href = url.toString();
+      });
+    }
+
+    var dialog = root.querySelector('[data-collection-filtros-dialog]');
+    var abrir = root.querySelector('[data-collection-filtros]');
+    if (!dialog || !abrir) return;
+    abrir.addEventListener('click', function () {
+      dialog.showModal();
+    });
+    dialog.querySelector('[data-collection-filtros-cerrar]').addEventListener('click', function () {
+      dialog.close();
+    });
+    dialog.addEventListener('click', function (e) {
+      if (e.target === dialog) dialog.close();
+    });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Título de colección",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Encabezado"
+    },
+    {
+      "type": "paragraph",
+      "content": "El título y la descripción se toman de la colección. El título SEO y la meta descripción se editan en «Listado en motores de búsqueda» de cada colección. Los filtros se configuran en la app Search & Discovery."
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Etiqueta superior",
+      "default": "Colección esencial"
+    },
+    {
+      "type": "text",
+      "id": "heading_italic",
+      "label": "Texto en cursiva tras el título",
+      "info": "Opcional. Se añade al título de la colección."
+    },
+    {
+      "type": "checkbox",
+      "id": "mostrar_categorias",
+      "label": "Mostrar píldoras de categorías",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "Barra de herramientas"
+    },
+    {
+      "type": "link_list",
+      "id": "menu_categorias",
+      "label": "Menú de categorías",
+      "info": "Se muestran los subelementos del menú (no los principales) como filtro «Categorías»."
+    },
+    {
+      "type": "checkbox",
+      "id": "mostrar_filtros",
+      "label": "Mostrar botón de filtros",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "filtros_texto",
+      "label": "Texto del botón de filtros",
+      "default": "Filtros"
+    },
+    {
+      "type": "checkbox",
+      "id": "mostrar_contador",
+      "label": "Mostrar contador de prendas",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "mostrar_orden",
+      "label": "Mostrar selector de orden",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "orden_texto",
+      "label": "Etiqueta de orden",
+      "default": "Ordenar por:"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "categoria",
+      "name": "Categoría",
+      "settings": [
+        {
+          "type": "text",
+          "id": "titulo",
+          "label": "Título",
+          "default": "Más vendidos"
+        },
+        {
+          "type": "url",
+          "id": "url",
+          "label": "Enlace"
+        },
+        {
+          "type": "checkbox",
+          "id": "activo",
+          "label": "Activa",
+          "default": false
+        },
+        {
+          "type": "checkbox",
+          "id": "destacado",
+          "label": "Estilo destacado (dorado)",
+          "default": false
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Título de colección"
+    }
+  ]
+}
+{% endschema %}

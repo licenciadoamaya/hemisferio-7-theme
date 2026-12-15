@@ -1,0 +1,135 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin language editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "general": {
+    "404": "No encontrado",
+    "account": "Cuenta",
+    "article": "Artículo",
+    "block": "Bloque",
+    "blog": "Blog",
+    "cart": "Carrito",
+    "collection": "Colección",
+    "collections": "Colecciones",
+    "collection_card": "Tarjeta de colección",
+    "collections_grid": "Cuadrícula de colecciones",
+    "colors": "Colores",
+    "column": "Columna",
+    "brand": "Marca",
+    "content": "Contenido",
+    "custom_section": "Sección personalizada",
+    "fonts": "Fuentes",
+    "footer": "Pie de página",
+    "group": "Grupo",
+    "header": "Encabezado",
+    "layout": "Diseño",
+    "left_column": "Columna izquierda",
+    "main": "Principal",
+    "menu": "Menú",
+    "page": "Página",
+    "password": "Contraseña",
+    "primary": "Principal",
+    "product": "Producto",
+    "main_header": "Encabezado principal",
+    "quinta_header": "Encabezado Quinta",
+    "right_column": "Columna derecha",
+    "row": "Fila",
+    "search": "Buscar",
+    "secondary": "Secundario",
+    "section": "Sección",
+    "settings": "Ajustes",
+    "sidebar": "Barra lateral",
+    "social_media": "Redes sociales",
+    "text": "Texto",
+    "theme": "Tema",
+    "typography": "Tipografía"
+  },
+  "labels": {
+    "alignment": "Alineación",
+    "background": "Fondo",
+    "favicon": "Favicon",
+    "favicon_info": "Se muestra en la pestaña del navegador. Usa un PNG cuadrado de al menos 64×64 px.",
+    "foreground": "Primer plano",
+    "grid_gap": "Espaciado de la cuadrícula",
+    "grid_item_width": "Ancho del elemento",
+    "input_corner_radius": "Radio de las esquinas del campo",
+    "layout_direction": "Dirección del diseño",
+    "logo": "Logo",
+    "logo_width": "Ancho del logo",
+    "size_advice_link": "Enlace del botón de WhatsApp (opcional, reemplaza al número)",
+    "wishlist_link": "Enlace de lista de deseos",
+    "menu": "Menú",
+    "whatsapp_number": "Número de WhatsApp",
+    "whatsapp_number_info": "Prefijo internacional sin +. Déjalo vacío para ocultar el botón del menú.",
+    "password_eyebrow": "Texto superior",
+    "password_heading": "Título",
+    "password_subheading": "Texto de apoyo",
+    "password_show_access": "Mostrar formulario de acceso del personal",
+    "suggested_searches": "Búsquedas sugeridas (separadas por comas)",
+    "extra_menu": "Menú adicional",
+    "extra_menu_info": "Se muestra como último ítem del menú móvil. En escritorio agrega un icono de menú al final de la navegación que abre todas las categorías.",
+    "extra_menu_label": "Texto del ítem del menú adicional",
+    "mega_menu_features": "Tarjetas destacadas del mega menú",
+    "mega_feature_1_image": "Imagen del destacado 1",
+    "mega_feature_1_eyebrow": "Texto superior del destacado 1",
+    "mega_feature_1_title": "Título del destacado 1",
+    "mega_feature_1_link": "Enlace del destacado 1",
+    "mega_feature_2_image": "Imagen del destacado 2",
+    "mega_feature_2_eyebrow": "Texto superior del destacado 2",
+    "mega_feature_2_title": "Título del destacado 2",
+    "mega_feature_2_link": "Enlace del destacado 2",
+    "customer_account_menu": "Menú de cuenta de cliente",
+    "padding": "Relleno",
+    "page_margin": "Margen de página",
+    "page_width": "Ancho de página",
+    "show_border": "Mostrar borde",
+    "show_payment_icons": "Mostrar iconos de pago",
+    "sticky_header": "Encabezado fijo",
+    "text_style": "Estilo de texto",
+    "text": "Texto",
+    "footer_menu": "Menú de columnas",
+    "footer_menu_info": "Cada enlace principal se convierte en una columna.",
+    "legal_menu": "Menú legal",
+    "legal_menu_info": "Si está vacío, se muestran automáticamente las políticas de la tienda.",
+    "footer_tagline": "Descripción de la marca",
+    "newsletter_heading": "Título del newsletter",
+    "newsletter_text": "Texto del newsletter",
+    "social_info": "Los iconos aparecen en el footer solo para las redes con URL.",
+    "social_instagram": "URL de Instagram",
+    "social_facebook": "URL de Facebook",
+    "social_tiktok": "URL de TikTok",
+    "social_pinterest": "URL de Pinterest",
+    "social_youtube": "URL de YouTube",
+    "social_x": "URL de X"
+  },
+  "options": {
+    "alignment": {
+      "left": "Izquierda",
+      "center": "Centro",
+      "right": "Derecha"
+    },
+    "direction": {
+      "horizontal": "Horizontal",
+      "vertical": "Vertical"
+    },
+    "page_width": {
+      "narrow": "Estrecho",
+      "wide": "Ancho"
+    },
+    "size": {
+      "large": "Grande",
+      "small": "Pequeño"
+    },
+    "text_style": {
+      "title": "Título",
+      "subtitle": "Subtítulo",
+      "normal": "Texto normal"
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{% doc %}
+  Rejilla de tarjetas de alta rotación. Se usa en la sección principal y en la sección
+  de listado que responde a la API de colecciones.
+
+  @param {array} products - Productos a mostrar (se muestran seis, en dos filas de tres)
+
+  @example
+  {% render 'alta-rotacion-lista', products: collection.products %}
+{% enddoc %}
+
+<ul class="m-0 grid list-none grid-cols-1 gap-6 p-0 md:grid-cols-3" data-alta-rotacion-lista>
+  {% for producto in products limit: 6 %}
+    <li class="flex">
+      {% render 'alta-rotacion-tarjeta', product: producto %}
+    </li>
+  {% else %}
+    <li class="col-span-full py-12 text-center text-sm text-quinta-umber/60">
+      {{ 'alta_rotacion.empty' | t }}
+    </li>
+  {% endfor %}
+</ul>

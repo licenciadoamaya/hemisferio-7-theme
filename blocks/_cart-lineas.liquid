@@ -1,0 +1,28 @@
+{% doc %}
+  Cabecera de columnas y listado de líneas del carrito.
+
+  @example
+  {% content_for 'block', type: '_cart-lineas', id: 'lineas' %}
+{% enddoc %}
+
+<div class="flex flex-col gap-5" {{ block.shopify_attributes }}>
+  <div class="hidden grid-cols-[minmax(0,1fr)_6rem_8rem_6rem] gap-x-0 px-4 text-[11px] leading-4 font-semibold tracking-[0.08em] text-quinta-umber/70 uppercase md:grid">
+    <span>{{ 'cart_page.columns.item' | t }}</span>
+    <span class="text-center">{{ 'cart_page.columns.price' | t }}</span>
+    <span class="text-center">{{ 'cart_page.columns.quantity' | t }}</span>
+    <span class="text-right">{{ 'cart_page.columns.subtotal' | t }}</span>
+  </div>
+
+  <ul class="m-0 flex list-none flex-col gap-4 p-0">
+    {%- for item in cart.items -%}
+      {% render 'cart-linea', item: item %}
+    {%- endfor -%}
+  </ul>
+</div>
+
+{% schema %}
+{
+  "name": "Líneas del carrito",
+  "settings": []
+}
+{% endschema %}

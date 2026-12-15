@@ -1,0 +1,37 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+ {
+  "sections": {
+    "main": {
+      "type": "404",
+      "settings": {}
+    },
+    "sugerencias": {
+      "type": "grid-productos",
+      "blocks": {
+        "insignias": { "type": "insignias", "settings": {} },
+        "titulo": { "type": "titulo", "settings": {} },
+        "precio": { "type": "precio", "settings": {} },
+        "boton": { "type": "boton", "settings": {} }
+      },
+      "block_order": ["insignias", "titulo", "precio", "boton"],
+      "settings": {
+        "heading": "También te puede interesar",
+        "products_per_page": 4,
+        "show_pagination": false,
+        "columns_mobile": "1"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "sugerencias"
+  ]
+}

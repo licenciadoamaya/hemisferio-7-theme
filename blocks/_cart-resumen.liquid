@@ -1,0 +1,126 @@
+{% doc %}
+  Resumen del pedido: importes, descuento, total, compra por WhatsApp con el
+  detalle del carrito (botón de pago y pagos rápidos nativos si no hay número)
+  y tarjetas de confianza. Debe renderizarse dentro del formulario del carrito
+  (`{% form 'cart' %}`). La nota del cliente la añade <cart-page> al hacer clic.
+
+  @example
+  {% content_for 'block', type: '_cart-resumen', id: 'resumen' %}
+{% enddoc %}
+
+{%- liquid
+  assign threshold_cents = section.settings.free_shipping_threshold | times: 100
+  assign free_shipping = false
+  if threshold_cents > 0 and cart.total_price >= threshold_cents
+    assign free_shipping = true
+  endif
+
+  assign whatsapp_number = block.settings.whatsapp_number | strip
+  if whatsapp_number != blank
+    capture whatsapp_url
+      render 'cart-whatsapp-url', whatsapp_number: whatsapp_number
+    endcapture
+    assign whatsapp_url = whatsapp_url | strip
+  endif
+-%}
+
+<aside class="flex flex-col gap-7 rounded-2xl bg-quinta-sand/40 p-6 md:p-8" {{ block.shopify_attributes }}>
+  <h2 class="m-0 font-display text-[22px] leading-[30px] font-medium text-quinta-umber">{{ 'cart_page.summary.title' | t }}</h2>
+
+  <dl class="m-0 flex flex-col gap-4 text-[14px] leading-5 text-quinta-umber/80">
+    <div class="flex items-center justify-between gap-4">
+      <dt>{{ 'cart_page.summary.subtotal' | t }}</dt>
+      <dd class="m-0 font-semibold text-quinta-umber">{{ cart.items_subtotal_price | money }}</dd>
+    </div>
+
+    {%- for discount in cart.cart_level_discount_applications -%}
+      <div class="flex items-center justify-between gap-4 text-quinta-teal">
+        <dt class="flex items-center gap-1.5">
+          {% render 'product-icon', name: 'check', class: 'size-3.5' %}
+          {{ discount.title | escape }}
+        </dt>
+        <dd class="m-0 font-semibold">−{{ discount.total_allocated_amount | money }}</dd>
+      </div>
+    {%- endfor -%}
+
+    <div class="flex items-center justify-between gap-4">
+      <dt>{{ 'cart_page.summary.shipping' | t }}</dt>
+      <dd class="m-0 font-semibold text-quinta-umber">
+        {%- if free_shipping -%}
+          {{ 'cart_page.summary.free' | t }}
+        {%- else -%}
+          <span class="text-[12px] font-normal text-quinta-umber/60">{{ 'cart_page.summary.calculated' | t }}</span>
+        {%- endif -%}
+      </dd>
+    </div>
+
+    {%- if cart.taxes_included or shop.taxes_included -%}
+      <p class="m-0 text-[11px] leading-4 text-quinta-umber/50">{{ 'cart_page.summary.taxes_included' | t }}</p>
+    {%- endif -%}
+  </dl>
+
+  {% render 'cart-descuento' %}
+
+  <div class="flex items-end justify-between gap-4">
+    <div class="flex flex-col">
+      <span class="text-[14px] leading-5 font-semibold text-quinta-umber">{{ 'cart_page.summary.total' | t }}</span>
+      <span class="text-[11px] leading-4 text-quinta-umber/50">{{ 'cart_page.summary.total_note' | t }}</span>
+    </div>
+    <span class="font-display text-[32px] leading-10 font-medium text-quinta-umber" data-cart-total>{{ cart.total_price | money }}</span>
+  </div>
+
+  {%- if whatsapp_number != blank -%}
+    <a
+      href="{{ whatsapp_url }}"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="flex h-14 w-full items-center justify-center gap-2 rounded-full bg-quinta-teal px-6 text-[13px] font-semibold tracking-[0.08em] text-white uppercase no-underline outline-hidden transition-colors hover:bg-quinta-teal-hover focus-visible:shadow-[0_0_0_3px_rgba(0,159,158,0.35)]"
+      data-cart-whatsapp
+      data-whatsapp-url="{{ whatsapp_url }}"
+      data-note-label="{{ 'cart_page.summary.whatsapp_note' | t | escape }}"
+    >
+      {% render 'product-icon', name: 'whatsapp', class: 'size-4' %}
+      {{- 'cart_page.summary.whatsapp' | t -}}
+    </a>
+  {%- else -%}
+    <button
+      type="submit"
+      name="checkout"
+      class="flex h-14 w-full cursor-pointer items-center justify-center gap-2 rounded-full border-0 bg-quinta-teal px-6 text-[13px] font-semibold tracking-[0.08em] text-white uppercase outline-hidden transition-colors hover:bg-quinta-teal-hover focus-visible:shadow-[0_0_0_3px_rgba(0,159,158,0.35)]"
+    >
+      {% render 'product-icon', name: 'lock', class: 'size-4' %}
+      {{ 'cart_page.summary.checkout' | t }}
+    </button>
+
+    {%- if additional_checkout_buttons -%}
+      <div class="flex flex-col gap-4">
+        <p class="m-0 text-center text-[11px] leading-4 tracking-[0.08em] text-quinta-umber/50 uppercase">{{ 'cart_page.summary.express' | t }}</p>
+        <div>{{ content_for_additional_checkout_buttons }}</div>
+      </div>
+    {%- endif -%}
+  {%- endif -%}
+
+  <a
+    href="{{ routes.all_products_collection_url }}"
+    class="self-center text-[12px] leading-4 text-quinta-umber/70 underline underline-offset-4 hover:text-quinta-teal"
+  >
+    {{ 'cart_page.summary.continue' | t }}
+  </a>
+
+  {% render 'cart-garantias' %}
+</aside>
+
+{% schema %}
+{
+  "name": "Resumen del pedido",
+  "settings": [
+    {
+      "type": "text",
+      "id": "whatsapp_number",
+      "label": "WhatsApp (prefijo internacional, sin +)",
+      "info": "Vacío muestra el botón de pago de Shopify",
+      "default": "50765676334"
+    }
+  ]
+}
+{% endschema %}

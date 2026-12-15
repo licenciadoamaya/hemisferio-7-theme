@@ -1,0 +1,358 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin language editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "404": {
+    "title": "404",
+    "not_found": "We couldn't find this page",
+    "description": "The link may have changed or the page may no longer exist. Use the search bar or keep browsing the store.",
+    "back_to_shopping": "View all products",
+    "back_home": "Go to home page"
+  },
+  "blog": {
+    "article_comments": "Comments",
+    "article_metadata_html": "{{ date }} by {{ author }}",
+    "comment_form_body": "Comment",
+    "comment_form_email": "Email",
+    "comment_form_name": "Name",
+    "comment_form_submit": "Post",
+    "comment_form_title": "Add a comment"
+  },
+  "cart": {
+    "checkout": "Checkout",
+    "title": "Cart",
+    "update": "Update",
+    "remove": "Remove"
+  },
+  "cart_drawer": {
+    "title": "Tu cesta ({{ count }})",
+    "close": "Cerrar cesta",
+    "view_cart": "Ver cesta completa",
+    "error": "No se pudo actualizar la cesta. Inténtalo de nuevo."
+  },
+  "cart_page": {
+    "breadcrumb_label": "Ruta de navegación",
+    "home": "Inicio",
+    "breadcrumb_current": "Bolsa de la compra",
+    "remove": "Eliminar",
+    "decrease": "Reducir cantidad de {{ title }}",
+    "increase": "Aumentar cantidad de {{ title }}",
+    "quantity": "Cantidad de {{ title }}",
+    "offer_badge": "Oferta carrito",
+    "add_for": "Añadir por {{ price }}",
+    "unavailable": "Agotado",
+    "note_placeholder": "Escribe aquí notas adicionales para nuestro taller...",
+    "columns": {
+      "item": "Prenda / artículo",
+      "price": "Precio",
+      "quantity": "Cantidad",
+      "subtotal": "Subtotal"
+    },
+    "shipping": {
+      "reached_title": "Tienes envío express 24h gratuito",
+      "reached_text": "Tu pedido supera el importe mínimo para disfrutar de envío prioritario sin coste.",
+      "missing_title": "Te faltan {{ amount }} para el envío gratuito",
+      "missing_text": "Añade más prendas para disfrutar de envío express 24h sin coste.",
+      "saving": "Ahorras {{ amount }}",
+      "percent": "{{ percent }}% conseguido"
+    },
+    "discount": {
+      "label": "Código de descuento",
+      "placeholder": "Introduce tu código",
+      "apply": "Aplicar"
+    },
+    "summary": {
+      "title": "Resumen del pedido",
+      "subtotal": "Subtotal de artículos",
+      "shipping": "Envío",
+      "free": "Gratis",
+      "calculated": "Se calcula en el pago",
+      "taxes_included": "Impuestos incluidos",
+      "total": "Total estimado",
+      "total_note": "Envío calculado según destino final",
+      "checkout": "Tramitar pedido seguro",
+      "whatsapp": "Comprar por WhatsApp",
+      "whatsapp_message": "Quiero comprar estos productos que vi en la tienda en línea:",
+      "whatsapp_quantity": "Cantidad",
+      "whatsapp_price": "Precio",
+      "whatsapp_link": "Enlace",
+      "whatsapp_note": "Nota",
+      "express": "O pago rápido en 1 clic",
+      "continue": "Continuar viendo la colección"
+    },
+    "trust": {
+      "shipping_title": "Envío 24h garantizado",
+      "shipping_text": "Recíbelo mañana con seguimiento en tiempo real",
+      "payment_title": "Pago seguro SSL 256-bit",
+      "payment_text": "Transacciones cifradas y protegidas",
+      "returns_title": "Devolución fácil 30 días",
+      "returns_text": "Prueba en casa sin compromiso, recogidas gratuitas"
+    },
+    "empty": {
+      "title": "Tu cesta está vacía",
+      "text": "Descubre nuestras prendas de lino y encuentra tu próximo favorito.",
+      "cta": "Explorar colección"
+    }
+  },
+  "customers": {
+    "login": {
+      "email": "Email",
+      "password": "Password",
+      "submit": "Sign in",
+      "title": "Login"
+    }
+  },
+  "collections": {
+    "title": "Collections"
+  },
+  "confirmacion_envio": {
+    "title": "¡Gracias por tu interés!",
+    "text": "Recibimos tu información. Pronto estaremos en contacto contigo.",
+    "action": "Entendido",
+    "close": "Cerrar"
+  },
+  "gift_card": {
+    "add_to_apple_wallet": "Add to Apple Wallet",
+    "card": "Gift card",
+    "expired": "This gift card has expired",
+    "expires_on": "Expires on {{ expires_on }}",
+    "use_at_checkout": "Use this gift card at checkout"
+  },
+  "encabezado": {
+    "actions_label": "Header actions",
+    "cart": "Carrito ({{ count }})",
+    "menu": {
+      "label": "Menú",
+      "open": "Abrir menú",
+      "close": "Cerrar menú",
+      "expand": "Mostrar submenú de {{ title }}",
+      "collapse": "Ocultar submenú de {{ title }}",
+      "view_all": "Ver todo"
+    },
+    "search": {
+      "label": "Buscar el producto ideal para ti",
+      "placeholder": "Buscar el producto ideal para ti...",
+      "submit": "Buscar",
+      "close": "Cerrar búsqueda",
+      "clear": "Borrar",
+      "suggestions_title": "Búsquedas sugeridas",
+      "recent_title": "Búsquedas recientes",
+      "recent_clear": "Borrar historial",
+      "queries_title": "Sugerencias",
+      "collections_title": "Colecciones",
+      "products_title": "Productos",
+      "sort_label": "Ordenar por",
+      "sort_relevance": "Relevancia",
+      "sort_price_asc": "Precio: menor a mayor",
+      "sort_price_desc": "Precio: mayor a menor",
+      "view_all": "Ver todos los resultados para «{{ terms }}»",
+      "no_results": "No encontramos resultados para «{{ terms }}»",
+      "no_results_hint": "Revisa la ortografía o prueba con otra palabra.",
+      "error": "No pudimos completar la acción. Inténtalo de nuevo."
+    },
+    "whatsapp_chat": "Hablar por WhatsApp",
+    "wishlist": "Lista de deseos",
+    "whatsapp": "Asesoría por WhatsApp",
+    "whatsapp_message": "Hola, me gustaría recibir asesoría desde la tienda online."
+  },
+  "capsula": {
+    "buy_now": "Comprar ahora",
+    "view_collection": "Ver colección",
+    "view_product": "Ver ficha"
+  },
+  "header": {
+    "menu": "Menu",
+    "cart_count": {
+      "one": "Cart, {{ count }} item",
+      "other": "Cart, {{ count }} items"
+    }
+  },
+  "footer": {
+    "rights": "Todos los derechos reservados.",
+    "legal_label": "Enlaces legales",
+    "social_link": "Visitar {{ platform }} (se abre en una pestaña nueva)",
+    "newsletter": {
+      "heading": "Club Quinta Estación",
+      "placeholder": "Introduce tu correo...",
+      "email_label": "Correo electrónico",
+      "submit": "Suscribirme",
+      "success": "¡Gracias por suscribirte!",
+      "error": "No se pudo completar la suscripción. Inténtalo de nuevo."
+    }
+  },
+  "password": {
+    "eyebrow": "Próximamente",
+    "title": "Estamos preparando algo especial",
+    "subtitle": "Déjanos tu correo y te avisamos cuando la tienda esté lista.",
+    "email_label": "Correo electrónico",
+    "email_placeholder": "tu@correo.com",
+    "notify": "Avisarme cuando esté disponible",
+    "success": "¡Listo! Te avisaremos cuando abramos.",
+    "error": "No pudimos guardar tu correo. Inténtalo de nuevo.",
+    "whatsapp": "Contactar por WhatsApp",
+    "whatsapp_message": "Hola, me gustaría saber más sobre el lanzamiento de la tienda.",
+    "password": "Contraseña de acceso",
+    "enter": "Entrar",
+    "staff_access": "¿Tienes acceso?"
+  },
+  "search": {
+    "title": "Search",
+    "results_heading": "Results for “{{ terms }}”",
+    "results_count": {
+      "one": "{{ count }} result",
+      "other": "{{ count }} results"
+    },
+    "empty_heading": "What are you looking for?",
+    "empty_hint": "Type in the search bar above to find garments, collections and articles.",
+    "no_results": "No results found for “{{ terms }}”",
+    "type_article": "Article",
+    "type_page": "Page"
+  },
+  "product_page": {
+    "breadcrumb_label": "Ruta de navegación",
+    "home": "Inicio",
+    "gallery": {
+      "zoom": "Zoom",
+      "close": "Cerrar",
+      "image_n": "Imagen {{ n }}",
+      "thumbnails": "Miniaturas de la galería"
+    },
+    "fomo_stock": "Últimas {{ count }} unidades en talla {{ size }}",
+    "fomo_stock_no_size": "Últimas {{ count }} unidades",
+    "fomo_viewers": "{{ count }} personas explorando esta pieza",
+    "reviews": "({{ count }} reseñas)",
+    "rating_label": "Valoración {{ rating }} de 5",
+    "sku": "Ref. {{ sku }}",
+    "in_stock": "En stock",
+    "sold_out": "Agotado",
+    "installments_html": "o 3 plazos de <strong>{{ amount }}</strong> sin intereses.",
+    "more_info": "Más info",
+    "color": "Color",
+    "size": "Talla",
+    "size_guide": "Guía de tallas",
+    "size_note": "La modelo mide 1,74 m y lleva la talla {{ size }}. Corte holgado con caída fluida.",
+    "quantity": "Cantidad",
+    "decrease": "Reducir cantidad",
+    "increase": "Aumentar cantidad",
+    "add_to_cart": "Añadir a la cesta",
+    "add_error": "No se pudo añadir a la cesta. Inténtalo de nuevo.",
+    "unavailable": "No disponible",
+    "notify": {
+      "title": "Notificarme cuando esté disponible",
+      "text": "Déjanos tu correo y te avisaremos cuando vuelva.",
+      "email_label": "Correo electrónico",
+      "placeholder": "tu@correo.com",
+      "submit": "Notificarme",
+      "error": "No pudimos registrar tu correo. Inténtalo de nuevo.",
+      "note": "Pidió aviso de disponibilidad: {{ product }}"
+    },
+    "whatsapp_buy": "Comprar por WhatsApp",
+    "whatsapp_message": "Quiero comprar este producto que vi en la tienda en línea:",
+    "whatsapp_product": "Producto",
+    "whatsapp_quantity": "Cantidad",
+    "whatsapp_link": "Enlace",
+    "secure": {
+      "shipping": "Envío 24/48hrs",
+      "payment": "Pago SSL seguro",
+      "returns": "Devolución 30d",
+      "trial": "Prueba en casa"
+    },
+    "benefits": {
+      "shipping_title": "Envío 24/48h",
+      "shipping_text": "Gratis desde 70€",
+      "exchange_title": "Cambio fácil",
+      "exchange_text": "30 días de plazo",
+      "sustainable_title": "Calidad garantizada",
+      "sustainable_text": "Lino europeo puro"
+    },
+    "store_info": "Atención personalizada en tienda y por WhatsApp de lunes a sábado.",
+    "store": {
+      "whatsapp_hours": "Atención personalizada por WhatsApp: lunes a sábado de 10:00 a. m. a 6:00 p. m. y domingos de 11:00 a. m. a 7:00 p. m.",
+      "view_availability": "Ver disponibilidad en tiendas",
+      "view_map": "Ver en el mapa",
+      "in_stock": "Disponible",
+      "out_of_stock": "Agotado"
+    },
+    "accordions": {
+      "description": "Descripción y composición",
+      "wash": "Washing instructions",
+      "care": "Guía de cuidados del lino",
+      "care_text": "Lavar a 30 °C con colores similares. No usar lejía. Secar al aire y planchar a temperatura media con el tejido ligeramente húmedo.",
+      "shipping": "Envíos y devoluciones",
+      "shipping_text": "Entregas de 24 a 48 horas en Ciudad de Panamá. Cambios dentro de los 30 días, con prendas sin uso y en perfectas condiciones."
+    }
+  },
+  "alta_rotacion": {
+    "add_to_cart": "Add to bag",
+    "added": "Added to bag",
+    "sold_out": "Sold out",
+    "size": "Size",
+    "empty": "No products available in this selection.",
+    "error": "Something went wrong. Please try again."
+  },
+  "grid_productos": {
+    "discount": "-{{ percent }}%",
+    "sold_out": "Agotado",
+    "wishlist": "Añadir a favoritos",
+    "wishlist_modal_eyebrow": "Favoritos",
+    "wishlist_modal_title": "Crea una cuenta para conocer este y más beneficios",
+    "wishlist_modal_text": "Guarda tus piezas favoritas, recibe novedades de cápsula y accede a beneficios exclusivos de Quinta Estación.",
+    "wishlist_modal_register": "Crear cuenta",
+    "wishlist_modal_later": "Ahora no",
+    "wishlist_modal_close": "Cerrar",
+    "rating": "Valoración {{ rating }} de 5",
+    "reviews": "{{ count }} opiniones",
+    "size": "Talla",
+    "quick_buy": "Compra rápida",
+    "empty": "No hay productos en esta colección.",
+    "coleccion_vacia": {
+      "heading": "Estamos preparando nuevas prendas",
+      "text": "Muy pronto agregaremos piezas nuevas a esta colección. Mientras tanto, te invitamos a descubrir otras categorías.",
+      "recommended": "Te puede interesar"
+    },
+    "pagination": "Paginación",
+    "previous": "Anterior",
+    "next": "Siguiente",
+    "photos": "Fotos del producto",
+    "photo_go": "Ver foto {{ current }} de {{ total }}",
+    "shipping_default": "Envío 24/48h",
+    "color": "Color",
+    "color_label": "Color:",
+    "size_label": "Select size:"
+  },
+  "main_slide": {
+    "previous": "Diapositiva anterior",
+    "next": "Diapositiva siguiente",
+    "go_to": "Ir a la diapositiva {{ index }}",
+    "slide_label": "{{ index }} de {{ total }}",
+    "play_video": "Reproducir video",
+    "video_title": "Video del carrusel"
+  },
+  "ocasion_editorial": {
+    "section_label": "Ocasión editorial"
+  },
+  "shop_the_look": {
+    "add": "Añadir",
+    "remove": "Quitar",
+    "sold_out": "Agotado",
+    "error": "No se pudo añadir al carrito. Inténtalo de nuevo.",
+    "select_pieces": "Selecciona al menos una pieza.",
+    "view_piece": "Ver {{ title }}",
+    "total": "Total del look",
+    "buy_look": "Comprar look completo ({{ total }})",
+    "buy_now": "Comprar ahora · {{ total }}",
+    "advisor": "Consultar con estilista",
+    "selected_look": "Estilismo seleccionado",
+    "shipping_included": "Envío incluido",
+    "pieces_count": {
+      "one": "{{ count }} pieza coordinada",
+      "other": "{{ count }} piezas coordinadas"
+    }
+  }
+}

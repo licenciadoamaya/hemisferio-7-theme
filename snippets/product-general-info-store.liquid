@@ -1,0 +1,75 @@
+{% doc %}
+  Horario de WhatsApp y disponibilidad en tiendas según inventario real
+  de la variante (`store_availabilities`).
+
+  @param {variant} variant - Variante seleccionada
+
+  @example
+  {% render 'product-general-info-store', variant: product.selected_or_first_available_variant %}
+{% enddoc %}
+
+{%- liquid
+  assign store_availabilities = variant.store_availabilities
+  assign has_stores = false
+  if store_availabilities.size > 0
+    assign has_stores = true
+  endif
+-%}
+
+<div class="flex flex-col gap-2 text-[12px] leading-5 text-quinta-umber/70">
+  <p class="m-0 flex items-start gap-2">
+    {% render 'product-icon', name: 'whatsapp', class: 'mt-0.5 size-4 shrink-0 text-quinta-teal' %}
+    <span>{{ 'product_page.store.whatsapp_hours' | t }}</span>
+  </p>
+
+  {%- if has_stores -%}
+    <details class="group/stores rounded-xl bg-quinta-sand/50 open:bg-quinta-sand/70">
+      <summary class="flex cursor-pointer list-none items-center gap-2 px-3 py-2.5 font-semibold text-quinta-teal outline-hidden marker:content-none [&::-webkit-details-marker]:hidden">
+        {% render 'product-icon', name: 'home', class: 'size-4 shrink-0' %}
+        <span class="flex-1 text-left">{{ 'product_page.store.view_availability' | t }}</span>
+        <span class="transition-transform duration-200 group-open/stores:rotate-180">
+          {% render 'product-icon', name: 'chevron', class: 'size-3.5' %}
+        </span>
+      </summary>
+
+      <ul class="m-0 flex list-none flex-col gap-2 border-t border-quinta-umber/10 p-0 px-3 py-3">
+        {%- for availability in store_availabilities -%}
+          {%- liquid
+            assign location = availability.location
+            assign maps_url = location.metafields.custom.link_de_google_map.value.url
+          -%}
+          <li class="flex items-start justify-between gap-3">
+            <div class="min-w-0 flex flex-col gap-0.5">
+              <span class="font-semibold text-quinta-umber">{{ location.name | escape }}</span>
+              {%- if location.address.summary != blank -%}
+                <span class="text-[11px] leading-4 text-quinta-umber/50">{{ location.address.summary | escape }}</span>
+              {%- endif -%}
+              {%- if availability.pick_up_enabled -%}
+                {%- if availability.pick_up_time != blank -%}
+                  <span class="text-[11px] leading-4 text-quinta-umber/50">{{ availability.pick_up_time | escape }}</span>
+                {%- endif -%}
+              {%- endif -%}
+              {%- if maps_url != blank -%}
+                <a
+                  href="{{ maps_url | escape }}"
+                  class="mt-0.5 w-fit text-[11px] font-semibold text-quinta-teal no-underline underline-offset-2 hover:underline"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {{ 'product_page.store.view_map' | t }}
+                </a>
+              {%- endif -%}
+            </div>
+            <span class="shrink-0 rounded-full px-2.5 py-1 text-[10px] font-semibold tracking-[0.04em] uppercase {% if availability.available %}bg-quinta-teal/10 text-quinta-teal{% else %}bg-red-700/10 text-red-700{% endif %}">
+              {%- if availability.available -%}
+                {{ 'product_page.store.in_stock' | t }}
+              {%- else -%}
+                {{ 'product_page.store.out_of_stock' | t }}
+              {%- endif -%}
+            </span>
+          </li>
+        {%- endfor -%}
+      </ul>
+    </details>
+  {%- endif -%}
+</div>

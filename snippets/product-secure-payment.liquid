@@ -1,0 +1,23 @@
+{% doc %}
+  Chips de confianza: envío 24/48hrs, pago seguro y devolución.
+
+  @example
+  {% render 'product-secure-payment' %}
+{% enddoc %}
+
+<ul class="m-0 grid list-none grid-cols-2 gap-2 p-0 sm:grid-cols-3">
+  {%- assign chips = 'truck:shipping,lock:payment,refresh:returns' | split: ',' -%}
+  {%- for chip in chips -%}
+    {%- assign parts = chip | split: ':' -%}
+    <li class="flex items-center gap-2 rounded-lg bg-quinta-sand/50 px-3 py-2 text-[10px] leading-3.5 font-medium tracking-[0.04em] text-quinta-umber uppercase">
+      {% render 'product-icon', name: parts[0], class: 'size-4 text-quinta-teal' %}
+      <span>
+        {%- case parts[1] -%}
+          {%- when 'shipping' -%}{{ 'product_page.secure.shipping' | t }}
+          {%- when 'payment' -%}{{ 'product_page.secure.payment' | t }}
+          {%- when 'returns' -%}{{ 'product_page.secure.returns' | t }}
+        {%- endcase -%}
+      </span>
+    </li>
+  {%- endfor -%}
+</ul>

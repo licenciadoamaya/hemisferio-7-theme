@@ -1,0 +1,28 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "type": "footer",
+  "name": "t:general.footer",
+  "sections": {
+    "footer": {
+      "type": "footer",
+      "settings": {
+        "menu": "footer",
+        "legal_menu": "menu-legal",
+        "tagline": "Prendas atemporales que celebran la tranquilidad, el tacto orgánico y la belleza natural de las estaciones.",
+        "newsletter_heading": "Club Quinta Estación",
+        "newsletter_text": "Suscríbete y recibe todas nuestras novedades."
+      }
+    }
+  },
+  "order": [
+    "footer"
+  ]
+}

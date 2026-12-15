@@ -1,0 +1,135 @@
+{% doc %}
+  Tarjeta de producto del grid: imagen con insignias y corazón, y debajo los bloques
+  de la sección en el orden elegido (valoración, título, precio, colores, tallas, botón).
+  Sin bloques (p. ej. el buscador predictivo, que se pide por API) muestra todas
+  las partes con sus valores por defecto.
+
+  El cambio de color actualiza la imagen en cliente con data-image y solo
+  ?variant= en los enlaces (sin peticiones HTML ni view=).
+
+  @param {product} product - Producto a mostrar
+  @param {object} [blocks] - Bloques de la sección (section.blocks)
+  @param {string} section_id - Id de la sección, para ids únicos
+  @param {boolean} [hover_image] - Muestra la segunda imagen al pasar el cursor
+  @param {string} [sizes] - Atributo sizes de la imagen
+
+  @example
+  {% render 'grid-productos-tarjeta', product: product, blocks: section.blocks, section_id: section.id %}
+{% enddoc %}
+
+{%- liquid
+  assign uid = section_id | append: '-' | append: product.id
+  assign media_id = 'grid-media-' | append: uid
+  assign variante_inicial = product.selected_or_first_available_variant
+  assign url_inicial = product.url
+  unless product.has_only_default_variant
+    assign url_inicial = product.url | append: '?variant=' | append: variante_inicial.id
+  endunless
+  assign sizes_imagen = sizes | default: '(min-width: 1024px) 25vw, 50vw'
+  assign imagen_inicial = product.featured_image | default: product.images.first
+
+  if blocks == blank
+    assign tipos = 'valoracion,titulo,precio,colores,tallas,boton' | split: ','
+    assign mostrar_insignias = true
+    assign mostrar_descuento = true
+  else
+    assign tipos = blocks | map: 'type'
+    assign bloque_insignias = blocks | where: 'type', 'insignias' | first
+    if bloque_insignias
+      assign mostrar_insignias = true
+      assign mostrar_descuento = bloque_insignias.settings.mostrar_descuento
+    endif
+  endif
+-%}
+
+<article
+  class="flex h-full w-full flex-col gap-3 rounded-3xl border border-quinta-umber/10 bg-white p-3"
+  data-grid-tarjeta
+>
+  <div class="group relative aspect-[3/4] overflow-hidden rounded-2xl bg-quinta-sand/60">
+    <div id="{{ media_id }}">
+      {% render 'grid-productos-media',
+        product: product,
+        sizes: sizes_imagen,
+        hover_image: hover_image
+      %}
+    </div>
+
+    {% if mostrar_insignias %}
+      {% render 'grid-productos-insignias',
+        product: product,
+        show_discount: mostrar_descuento
+      %}
+    {% endif %}
+
+    {%- liquid
+      assign favorito_imagen = ''
+      if imagen_inicial
+        assign favorito_imagen = imagen_inicial | image_url: width: 400, height: 533, crop: 'center'
+      endif
+    -%}
+    {% render 'grid-productos-favorito',
+      product: product,
+      url: url_inicial,
+      image_url: favorito_imagen
+    %}
+  </div>
+
+  <div class="flex flex-1 flex-col gap-3 px-1 pb-1">
+    {%- for tipo in tipos -%}
+      {%- liquid
+        if blocks == blank
+          assign ajustes = nil
+        else
+          assign ajustes = blocks[forloop.index0].settings
+        endif
+      -%}
+      {%- case tipo -%}
+        {%- when 'valoracion' -%}
+          {% render 'grid-productos-valoracion', product: product %}
+        {%- when 'titulo' -%}
+          <h3 class="m-0 min-h-12 font-display text-base leading-6 font-medium text-quinta-umber">
+            <a href="{{ url_inicial }}" class="line-clamp-2 text-quinta-umber no-underline hover:text-quinta-teal" data-grid-title-link>{{ product.title | escape }}</a>
+          </h3>
+        {%- when 'precio' -%}
+          {%- liquid
+            if ajustes
+              assign envio = ajustes.envio_texto
+            else
+              assign envio = 'grid_productos.shipping_default' | t
+            endif
+          -%}
+          {% render 'grid-productos-precio', product: product, shipping_label: envio %}
+        {%- when 'colores' -%}
+          {%- liquid
+            if ajustes
+              assign etiqueta_colores = ajustes.etiqueta
+              assign mapa_colores = ajustes.color_map
+            else
+              assign etiqueta_colores = 'grid_productos.color_label' | t
+              assign mapa_colores = ''
+            endif
+          -%}
+          {% render 'grid-productos-colores',
+            product: product,
+            label: etiqueta_colores,
+            color_map: mapa_colores,
+            uid: uid
+          %}
+        {%- when 'tallas' -%}
+          {%- liquid
+            if ajustes
+              assign etiqueta_tallas = ajustes.etiqueta
+            else
+              assign etiqueta_tallas = 'grid_productos.size_label' | t
+            endif
+          -%}
+          {% render 'grid-productos-tallas', product: product, label: etiqueta_tallas, uid: uid %}
+        {%- when 'boton' -%}
+          <div class="mt-auto pt-1">
+            {% render 'grid-productos-boton', url: url_inicial, label: ajustes.texto, style: ajustes.estilo %}
+          </div>
+      {%- endcase -%}
+    {%- endfor -%}
+  </div>
+</article>

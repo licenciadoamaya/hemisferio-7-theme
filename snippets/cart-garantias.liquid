@@ -1,0 +1,34 @@
+{% doc %}
+  Tarjetas de confianza del resumen del carrito: envío, pago seguro y devolución.
+
+  @example
+  {% render 'cart-garantias' %}
+{% enddoc %}
+
+<ul class="m-0 flex list-none flex-col gap-3 p-0">
+  {%- assign items = 'truck:shipping,shield:payment,refresh:returns' | split: ',' -%}
+  {%- for entry in items -%}
+    {%- assign parts = entry | split: ':' -%}
+    <li class="flex items-center gap-3 rounded-xl bg-white/70 p-3">
+      <span class="grid size-9 shrink-0 place-items-center rounded-full bg-quinta-sand text-quinta-umber">
+        {% render 'product-icon', name: parts[0], class: 'size-4' %}
+      </span>
+      <span class="flex flex-col">
+        <span class="text-[12px] leading-4 font-semibold text-quinta-umber">
+          {%- case parts[1] -%}
+            {%- when 'shipping' -%}{{ 'cart_page.trust.shipping_title' | t }}
+            {%- when 'payment' -%}{{ 'cart_page.trust.payment_title' | t }}
+            {%- when 'returns' -%}{{ 'cart_page.trust.returns_title' | t }}
+          {%- endcase -%}
+        </span>
+        <span class="text-[11px] leading-4 text-quinta-umber/60">
+          {%- case parts[1] -%}
+            {%- when 'shipping' -%}{{ 'cart_page.trust.shipping_text' | t }}
+            {%- when 'payment' -%}{{ 'cart_page.trust.payment_text' | t }}
+            {%- when 'returns' -%}{{ 'cart_page.trust.returns_text' | t }}
+          {%- endcase -%}
+        </span>
+      </span>
+    </li>
+  {%- endfor -%}
+</ul>

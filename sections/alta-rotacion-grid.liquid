@@ -1,0 +1,14 @@
+{% comment %}
+  Solo devuelve la lista de tarjetas de la colección de la URL actual.
+  La consulta la hace la sección alta-rotacion al cambiar de pestaña:
+  /collections/{handle}?section_id=alta-rotacion-grid
+{% endcomment %}
+
+{% render 'alta-rotacion-lista', products: collection.products %}
+
+{% schema %}
+{
+  "name": "Alta rotación (listado)",
+  "settings": []
+}
+{% endschema %}

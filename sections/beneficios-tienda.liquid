@@ -1,0 +1,167 @@
+{% comment %}
+  Barra de beneficios de compra: envío, cambios, probador en tienda y pago seguro.
+  En móvil forma una rejilla de 2 columnas; en escritorio, una fila de 4 columnas.
+{% endcomment %}
+
+<section
+  class="container tree-host pt-0 pb-6 md:pb-8"
+  aria-label="Beneficios de compra"
+>
+  {% render 'tree-accent', side: section.settings.tree_side %}
+  <ul
+    class="mx-auto grid max-w-[var(--page-width)] list-none grid-cols-2 gap-x-4 gap-y-5 rounded-2xl bg-white p-4 md:grid-cols-4 md:gap-x-6 md:px-8 md:py-6"
+  >
+    {% for bloque in section.blocks %}
+      <li class="flex min-w-0 flex-col items-center gap-2 text-center md:flex-row md:items-center md:gap-3 md:text-left" {{ bloque.shopify_attributes }}>
+        <span
+          class="flex size-5 shrink-0 items-center justify-center md:size-6 {% if bloque.settings.acento %}text-quinta-teal{% else %}text-quinta-umber{% endif %}"
+          aria-hidden="true"
+        >
+          <svg
+            class="size-full"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            {% case bloque.settings.icono %}
+              {% when 'truck' %}
+                <path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2" />
+                <path d="M15 18H9" />
+                <path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.62l-3.48-4.35A1 1 0 0 0 17.52 8H14" />
+                <circle cx="17" cy="18" r="2" />
+                <circle cx="7" cy="18" r="2" />
+              {% when 'returns' %}
+                <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" />
+                <path d="M21 3v5h-5" />
+                <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" />
+                <path d="M8 16H3v5" />
+              {% when 'store' %}
+                <path d="M3 9l1.5-5h15L21 9" />
+                <path d="M4 9v11h16V9" />
+                <path d="M9 20v-5h6v5" />
+                <path d="M3 9c0 1.5 1.2 2 2.25 2S7.5 10.5 7.5 9c0 1.5 1.2 2 2.25 2S12 10.5 12 9c0 1.5 1.2 2 2.25 2S16.5 10.5 16.5 9c0 1.5 1.2 2 2.25 2S21 10.5 21 9" />
+              {% when 'lock' %}
+                <rect x="4" y="11" width="16" height="10" rx="2" />
+                <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+            {% endcase %}
+          </svg>
+        </span>
+
+        <div class="min-w-0">
+          <p class="m-0 text-[11px] leading-4 font-medium tracking-[0.08em] text-quinta-umber uppercase md:text-[13px] md:leading-5">
+            {{ bloque.settings.titulo | escape }}
+          </p>
+          {% if bloque.settings.texto != blank %}
+            <p class="m-0 mt-0.5 text-[11px] leading-4 text-quinta-umber/60 md:text-xs">
+              {{ bloque.settings.texto | escape }}
+            </p>
+          {% endif %}
+        </div>
+      </li>
+    {% endfor %}
+  </ul>
+</section>
+
+{% schema %}
+{
+  "name": "Beneficios de compra",
+  "settings": [
+    {
+      "type": "select",
+      "id": "tree_side",
+      "label": "Árbol decorativo",
+      "options": [
+        { "value": "none", "label": "Sin árbol" },
+        { "value": "left", "label": "Izquierda" },
+        { "value": "right", "label": "Derecha" }
+      ],
+      "default": "left"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "beneficio",
+      "name": "Beneficio",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icono",
+          "label": "Icono",
+          "options": [
+            { "value": "truck", "label": "Envío" },
+            { "value": "returns", "label": "Cambios y devoluciones" },
+            { "value": "store", "label": "Tienda" },
+            { "value": "lock", "label": "Pago seguro" }
+          ],
+          "default": "truck"
+        },
+        {
+          "type": "checkbox",
+          "id": "acento",
+          "label": "Icono en color turquesa",
+          "default": true
+        },
+        {
+          "type": "text",
+          "id": "titulo",
+          "label": "Título",
+          "default": "Envío 24/48h"
+        },
+        {
+          "type": "text",
+          "id": "texto",
+          "label": "Texto",
+          "default": "En Ciudad de Panamá"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 4,
+  "presets": [
+    {
+      "name": "Beneficios de compra",
+      "blocks": [
+        {
+          "type": "beneficio",
+          "settings": {
+            "icono": "truck",
+            "acento": true,
+            "titulo": "Envío 24/48h",
+            "texto": "En Ciudad de Panamá"
+          }
+        },
+        {
+          "type": "beneficio",
+          "settings": {
+            "icono": "returns",
+            "acento": false,
+            "titulo": "Cambios fáciles",
+            "texto": "30 días, prendas sin uso"
+          }
+        },
+        {
+          "type": "beneficio",
+          "settings": {
+            "icono": "store",
+            "acento": true,
+            "titulo": "Boutique de diseñador",
+            "texto": "Prueba en tienda"
+          }
+        },
+        {
+          "type": "beneficio",
+          "settings": {
+            "icono": "lock",
+            "acento": false,
+            "titulo": "Pago seguro",
+            "texto": "Yappy, Clave, Visa"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

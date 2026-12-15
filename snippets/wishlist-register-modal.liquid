@@ -1,0 +1,156 @@
+{% doc %}
+  Modal global de favoritos: invita a crear cuenta tras guardar un producto
+  en localStorage. Se renderiza una sola vez en el layout.
+
+  @example
+  {% render 'wishlist-register-modal' %}
+{% enddoc %}
+
+<dialog
+  id="wishlist-register-modal"
+  class="m-auto w-[min(100%,26rem)] max-w-[calc(100vw-2rem)] rounded-2xl border-0 bg-quinta-canvas p-0 text-quinta-umber shadow-[0_24px_60px_-20px_rgba(78,54,41,0.35)] outline-hidden backdrop:bg-quinta-umber/50"
+  data-wishlist-modal
+  {% if customer %}data-customer-logged-in="true"{% endif %}
+  data-register-url="{{ routes.account_register_url }}"
+>
+  <div class="relative flex flex-col gap-5 p-6 md:p-7">
+    <button
+      type="button"
+      class="absolute top-3 right-3 flex size-9 cursor-pointer items-center justify-center rounded-full border-0 bg-transparent text-quinta-umber/60 transition-colors hover:bg-quinta-sand hover:text-quinta-umber"
+      data-wishlist-modal-close
+      aria-label="{{ 'grid_productos.wishlist_modal_close' | t }}"
+    >
+      <svg class="size-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+        <path d="M4 4l8 8M12 4l-8 8" />
+      </svg>
+    </button>
+
+    <div class="flex flex-col gap-2 pr-8">
+      <p class="m-0 text-[11px] font-semibold tracking-[0.14em] text-quinta-teal uppercase">
+        {{ 'grid_productos.wishlist_modal_eyebrow' | t }}
+      </p>
+      <h2 class="m-0 font-display text-[24px] leading-8 font-medium tracking-[-0.01em]">
+        {{ 'grid_productos.wishlist_modal_title' | t }}
+      </h2>
+      <p class="m-0 text-sm leading-6 text-quinta-umber/70">
+        {{ 'grid_productos.wishlist_modal_text' | t }}
+      </p>
+    </div>
+
+    <div class="flex flex-col gap-3 sm:flex-row">
+      <a
+        href="{{ routes.account_register_url }}"
+        class="inline-flex h-11 items-center justify-center rounded-full bg-quinta-umber sm:flex-1 px-5 text-[12px] font-semibold tracking-[0.1em] text-quinta-canvas uppercase no-underline transition-colors hover:bg-quinta-teal"
+      >
+        {{ 'grid_productos.wishlist_modal_register' | t }}
+      </a>
+      <button
+        type="button"
+        class="inline-flex h-11 cursor-pointer items-center justify-center rounded-full border border-quinta-umber/20 bg-white px-5 font-[inherit] text-[12px] sm:flex-1 font-semibold tracking-[0.1em] text-quinta-umber uppercase transition-colors hover:border-quinta-umber/40 hover:bg-quinta-sand"
+        data-wishlist-modal-close
+      >
+        {{ 'grid_productos.wishlist_modal_later' | t }}
+      </button>
+    </div>
+  </div>
+</dialog>
+
+{% javascript %}
+  if (!window.quintaWishlistListo) {
+    window.quintaWishlistListo = true;
+
+    const STORAGE_KEY = 'quinta_wishlist';
+
+    function readWishlist() {
+      try {
+        const raw = window.localStorage.getItem(STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (error) {
+        return [];
+      }
+    }
+
+    function writeWishlist(items) {
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+    }
+
+    function productFromButton(button) {
+      return {
+        id: Number(button.dataset.productId),
+        handle: button.dataset.productHandle || '',
+        title: button.dataset.productTitle || '',
+        url: button.dataset.productUrl || '',
+        image: button.dataset.productImage || '',
+        price: button.dataset.productPrice || '',
+        savedAt: new Date().toISOString(),
+      };
+    }
+
+    function saveProduct(product) {
+      const items = readWishlist().filter((item) => Number(item.id) !== product.id);
+      items.unshift(product);
+      writeWishlist(items.slice(0, 50));
+    }
+
+    function markButton(button, saved) {
+      button.setAttribute('aria-pressed', saved ? 'true' : 'false');
+      const path = button.querySelector('[data-wishlist-icon-path]');
+      if (path) path.setAttribute('fill', saved ? 'currentColor' : 'none');
+    }
+
+    function syncButtons() {
+      const ids = new Set(readWishlist().map((item) => Number(item.id)));
+      document.querySelectorAll('[data-wishlist-add]').forEach((button) => {
+        markButton(button, ids.has(Number(button.dataset.productId)));
+      });
+    }
+
+    function openModal() {
+      const modal = document.querySelector('[data-wishlist-modal]');
+      if (!modal || modal.dataset.customerLoggedIn === 'true') return;
+      if (typeof modal.showModal === 'function') modal.showModal();
+    }
+
+    function closeModal() {
+      const modal = document.querySelector('[data-wishlist-modal]');
+      if (modal && typeof modal.close === 'function') modal.close();
+    }
+
+    document.addEventListener('click', (event) => {
+      const addButton = event.target.closest('[data-wishlist-add]');
+      if (addButton) {
+        event.preventDefault();
+        const product = productFromButton(addButton);
+        const card = addButton.closest('[data-grid-tarjeta]');
+        const mediaLink = card?.querySelector('[data-grid-media-link]');
+        if (mediaLink?.href) product.url = mediaLink.href;
+
+        saveProduct(product);
+        markButton(addButton, true);
+        openModal();
+        return;
+      }
+
+      if (event.target.closest('[data-wishlist-modal-close]')) {
+        closeModal();
+        return;
+      }
+
+      const modal = document.querySelector('[data-wishlist-modal]');
+      if (modal && event.target === modal) closeModal();
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') closeModal();
+    });
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', syncButtons);
+    } else {
+      syncButtons();
+    }
+
+    document.addEventListener('shopify:section:load', syncButtons);
+  }
+{% endjavascript %}

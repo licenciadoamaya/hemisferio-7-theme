@@ -1,0 +1,6 @@
+{% layout none %}
+{%- comment -%}
+  Fragmento HTMX para la PLP: solo la media de la variante pedida (?variant=).
+  No precarga el resto de colores; cada clic pide una imagen.
+{%- endcomment -%}
+{% render 'grid-productos-media', product: product, hover_image: false %}

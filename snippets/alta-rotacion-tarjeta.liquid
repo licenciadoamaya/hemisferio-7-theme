@@ -1,0 +1,54 @@
+{% doc %}
+  Tarjeta de producto de alta rotación: imagen, etiquetas, título, descripción, tallas,
+  precio y botón de añadir a la bolsa. Sin valoración.
+
+  @param {product} product - Producto a mostrar
+
+  @example
+  {% render 'alta-rotacion-tarjeta', product: product %}
+{% enddoc %}
+
+<article class="group flex h-full w-full flex-col overflow-hidden rounded-2xl bg-white">
+  <a href="{{ product.url }}" class="relative block aspect-[4/5] overflow-hidden bg-quinta-sand md:aspect-[3/4]">
+    {% if product.featured_image %}
+      {{
+        product.featured_image
+        | image_url: width: 800
+        | image_tag:
+          loading: 'lazy',
+          sizes: '(min-width: 768px) 33vw, 100vw',
+          class: 'absolute inset-0 h-full! w-full object-cover transition-transform duration-700 group-hover:scale-[1.03] motion-reduce:transition-none'
+      }}
+    {% endif %}
+
+    <div class="absolute inset-x-3 top-3 flex items-start gap-2">
+      {% if product.type != blank %}
+        <span class="rounded-full bg-quinta-umber px-3 py-1 text-[10px] font-semibold tracking-[0.1em] whitespace-nowrap text-white uppercase">
+          {{ product.type | escape }}
+        </span>
+      {% else %}
+        <span></span>
+      {% endif %}
+
+      {% unless product.available %}
+        <span class="rounded-full bg-white/90 px-3 py-1 text-[10px] font-medium tracking-[0.08em] whitespace-nowrap text-quinta-umber uppercase">
+          {{ 'alta_rotacion.sold_out' | t }}
+        </span>
+      {% endunless %}
+    </div>
+  </a>
+
+  <div class="flex flex-1 flex-col gap-3 p-5">
+    <h3 class="m-0 font-display text-xl leading-7 font-medium text-quinta-umber">
+      <a href="{{ product.url }}" class="line-clamp-2 no-underline text-quinta-umber hover:text-quinta-teal">{{ product.title | escape }}</a>
+    </h3>
+
+    {% if product.description != blank %}
+      <p class="m-0 line-clamp-2 text-sm leading-6 text-quinta-umber/60">
+        {{ product.description | strip_html | truncate: 80 | escape }}
+      </p>
+    {% endif %}
+
+    {% render 'alta-rotacion-formulario', product: product %}
+  </div>
+</article>

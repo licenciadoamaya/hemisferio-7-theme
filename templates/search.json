@@ -1,0 +1,36 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "search",
+      "blocks": {
+        "insignias": { "type": "insignias", "settings": {} },
+        "valoracion": { "type": "valoracion", "settings": {} },
+        "titulo": { "type": "titulo", "settings": {} },
+        "precio": { "type": "precio", "settings": {} },
+        "colores": {
+          "type": "colores",
+          "settings": {
+            "etiqueta": "Color:",
+            "color_map": "Verde oliva:#6b7a3a\nCrudo:#e5ded0\nTerracota:#c4846c\nGris:#8a8a8a"
+          }
+        },
+        "tallas": { "type": "tallas", "settings": {} },
+        "boton": { "type": "boton", "settings": {} }
+      },
+      "block_order": ["insignias", "valoracion", "titulo", "precio", "colores", "tallas", "boton"],
+      "settings": {}
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

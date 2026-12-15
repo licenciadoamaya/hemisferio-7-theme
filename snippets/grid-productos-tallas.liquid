@@ -1,0 +1,95 @@
+{% doc %}
+  Selector de tallas de la tarjeta. Cada talla guarda el nombre y, por defecto,
+  la primera variante disponible; el JS de la tarjeta la sincroniza con el color
+  elegido para actualizar imagen y compra rápida.
+
+  @param {product} product - Producto con variantes
+  @param {string} [label] - Texto sobre las tallas
+  @param {string} uid - Identificador único de la tarjeta para agrupar los radios
+
+  @example
+  {% render 'grid-productos-tallas', product: product, label: 'Seleccionar talla:', uid: 'abc-123' %}
+{% enddoc %}
+
+{%- liquid
+  assign opcion_talla = product.options_by_name['Talla'] | default: product.options_by_name['Size']
+  assign variante_inicial = product.selected_or_first_available_variant
+-%}
+
+{%- unless product.has_only_default_variant or opcion_talla == blank -%}
+  {%- assign indice_talla = opcion_talla.position | minus: 1 -%}
+
+  <fieldset class="m-0 flex min-w-0 flex-col gap-2 border-0 p-0" data-grid-tallas>
+    <legend class="sr-only">{{ 'grid_productos.size' | t }}</legend>
+    {%- if label != blank -%}
+      <span class="text-[10px] font-medium tracking-[0.12em] text-quinta-umber/70 uppercase" aria-hidden="true">{{ label | escape }}</span>
+    {%- endif -%}
+
+    <div class="flex gap-1.5">
+      {%- for talla in opcion_talla.values -%}
+        {%- liquid
+          assign disponible = false
+          assign id_talla = ''
+          assign imagen_obj = blank
+          for variante in product.variants
+            if variante.options[indice_talla] == talla
+              if id_talla == blank
+                assign id_talla = variante.id
+                if variante.featured_image
+                  assign imagen_obj = variante.featured_image
+                elsif variante.featured_media and variante.featured_media.media_type == 'image'
+                  assign imagen_obj = variante.featured_media
+                endif
+              endif
+              if variante.available and disponible == false
+                assign id_talla = variante.id
+                assign disponible = true
+                if variante.featured_image
+                  assign imagen_obj = variante.featured_image
+                elsif variante.featured_media and variante.featured_media.media_type == 'image'
+                  assign imagen_obj = variante.featured_media
+                endif
+              endif
+            endif
+          endfor
+
+          if imagen_obj == blank
+            for image in product.images
+              for linked in image.variants
+                if linked.options[indice_talla] == talla
+                  assign imagen_obj = image
+                  break
+                endif
+              endfor
+              if imagen_obj != blank
+                break
+              endif
+            endfor
+          endif
+
+          assign imagen_talla = ''
+          if imagen_obj
+            assign imagen_talla = imagen_obj | image_url: width: 800, height: 1067, crop: 'center'
+          endif
+        -%}
+        <label class="min-w-0 flex-1 cursor-pointer">
+          <input
+            type="radio"
+            name="talla-{{ uid }}"
+            value="{{ id_talla }}"
+            class="peer sr-only"
+            data-grid-talla
+            data-size="{{ talla | escape }}"
+            data-url="{{ product.url }}?variant={{ id_talla }}"
+            {% if imagen_talla != blank %}data-image="{{ imagen_talla | escape }}"{% endif %}
+            {% if talla == variante_inicial.options[indice_talla] %}checked{% endif %}
+            {% unless disponible %}disabled{% endunless %}
+          >
+          <span class="flex h-8 items-center justify-center rounded-full border border-quinta-umber/20 bg-white text-xs font-medium text-quinta-umber/80 transition-colors duration-200 hover:border-quinta-teal hover:text-quinta-umber peer-checked:border-quinta-teal peer-checked:bg-quinta-teal/10 peer-checked:text-quinta-umber peer-focus-visible:ring-2 peer-focus-visible:ring-quinta-teal peer-disabled:cursor-not-allowed peer-disabled:text-quinta-umber/40 peer-disabled:line-through motion-reduce:transition-none">
+            {{- talla | escape -}}
+          </span>
+        </label>
+      {%- endfor -%}
+    </div>
+  </fieldset>
+{%- endunless -%}

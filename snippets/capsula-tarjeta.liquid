@@ -1,0 +1,104 @@
+{% doc %}
+  Tarjeta de producto de la sección cápsula: imagen con etiquetas, título, descripción y botón.
+
+  @param {product} product - Producto a mostrar
+  @param {string} [eyebrow] - Texto pequeño sobre el título
+  @param {string} [badge] - Etiqueta sobre la imagen
+  @param {string} [stock_note] - Aviso de disponibilidad bajo la etiqueta
+  @param {string} [description] - Descripción corta; si falta se usa la del producto
+  @param {string} [cta_style] - Estilo del botón: 'dark', 'teal' u 'outline'
+  @param {string} [cta_label] - Texto del botón; si falta se usa el texto por defecto
+  @param {boolean} [destacada] - Resalta la tarjeta con borde y etiqueta en color de marca
+
+  @example
+  {% render 'capsula-tarjeta', product: product, badge: 'Novedad', cta_style: 'dark' %}
+{% enddoc %}
+
+{% liquid
+  if description == blank
+    assign texto = product.description | strip_html | truncate: 90
+  else
+    assign texto = description
+  endif
+
+  case cta_style
+    when 'teal'
+      assign boton_clases = 'bg-quinta-teal text-white hover:bg-quinta-teal-hover'
+      assign boton_texto = 'capsula.buy_now' | t
+      assign boton_url = product.url
+    when 'outline'
+      assign boton_clases = 'border border-quinta-umber text-quinta-umber hover:bg-quinta-umber hover:text-quinta-canvas'
+      assign boton_texto = 'capsula.view_collection' | t
+      assign boton_url = product.collections.first.url | default: product.url
+    else
+      assign boton_clases = 'bg-quinta-umber text-white hover:bg-quinta-teal'
+      assign boton_texto = 'capsula.view_product' | t
+      assign boton_url = product.url
+  endcase
+
+  if destacada
+    if cta_style == blank or cta_style == 'dark'
+      assign boton_clases = 'bg-quinta-teal text-white hover:bg-quinta-teal-hover'
+    endif
+  endif
+
+  if cta_label != blank
+    assign boton_texto = cta_label
+  endif
+%}
+
+<article
+  class="group/card flex h-full w-full flex-col overflow-hidden rounded-xl bg-white transition-shadow duration-300 hover:shadow-[0_8px_24px_-4px_rgba(78,54,41,0.06),0_2px_6px_-1px_rgba(78,54,41,0.03)] motion-reduce:transition-none {% if destacada %}border border-quinta-teal{% else %}border border-[rgba(78,54,41,0.08)]{% endif %}"
+>
+  <div class="relative aspect-[3/4] overflow-hidden bg-quinta-sand">
+    {% if product.featured_image %}
+      {{ product.featured_image | image_url: width: 800 | image_tag: loading: 'lazy', sizes: '(min-width: 768px) 33vw, 80vw', class: 'absolute inset-0 h-full! w-full object-cover transition-transform duration-700 group-hover/card:scale-[1.03] motion-reduce:transition-none' }}
+    {% endif %}
+
+    <div class="absolute inset-x-3 top-3 flex items-start justify-between gap-2">
+      <div class="flex min-w-0 flex-col items-start gap-1.5">
+        {% if badge != blank %}
+          <span
+            class="rounded-full px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.1em] text-white {% if destacada %}bg-quinta-teal{% else %}bg-quinta-umber{% endif %}"
+          >
+            {{ badge | escape }}
+          </span>
+        {% endif %}
+
+        {% if stock_note != blank %}
+          <span
+            class="rounded-full bg-white/90 px-2.5 py-1 text-[10px] font-medium uppercase tracking-[0.08em] text-quinta-umber"
+          >
+            {{ stock_note | escape }}
+          </span>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+  <div class="flex flex-1 flex-col gap-3 p-4 md:p-5">
+    <div class="flex flex-col gap-1">
+      {% if eyebrow != blank %}
+        <p class="m-0 text-[10px] font-semibold uppercase tracking-[0.1em] {% if destacada %}text-quinta-teal{% else %}text-quinta-umber/60{% endif %}">
+          {{ eyebrow | escape }}
+        </p>
+      {% endif %}
+
+      <h3 class="m-0 font-display text-xl leading-7 font-medium text-quinta-umber">
+        <a class="text-inherit no-underline" href="{{ product.url }}">{{ product.title | escape }}</a>
+      </h3>
+
+      {% if texto != blank %}
+        <p class="m-0 text-sm leading-6 text-quinta-umber/70">{{ texto | escape }}</p>
+      {% endif %}
+    </div>
+
+    {% comment %} mt-auto alinea los botones al final de cada tarjeta {% endcomment %}
+    <a
+      class="mt-auto inline-flex min-h-10 w-full items-center justify-center rounded-lg px-4 text-[11px] font-semibold uppercase tracking-[0.12em] no-underline transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-quinta-teal {{ boton_clases }}"
+      href="{{ boton_url }}"
+    >
+      {{ boton_texto }}
+    </a>
+  </div>
+</article>

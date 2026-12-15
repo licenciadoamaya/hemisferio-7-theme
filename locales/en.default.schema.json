@@ -1,0 +1,135 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin language editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "general": {
+    "404": "Not found",
+    "account": "Account",
+    "article": "Article",
+    "block": "Block",
+    "blog": "Blog",
+    "cart": "Cart",
+    "collection": "Collection",
+    "collections": "Collections",
+    "collection_card": "Collection card",
+    "collections_grid": "Collections grid",
+    "colors": "Colors",
+    "column": "Column",
+    "brand": "Brand",
+    "content": "Content",
+    "custom_section": "Custom section",
+    "fonts": "Fonts",
+    "footer": "Footer",
+    "group": "Group",
+    "header": "Header",
+    "layout": "Layout",
+    "left_column": "Left column",
+    "main": "Main",
+    "menu": "Menu",
+    "page": "Page",
+    "password": "Password",
+    "primary": "Primary",
+    "product": "Product",
+    "main_header": "Main header",
+    "quinta_header": "Quinta header",
+    "right_column": "Right column",
+    "row": "Row",
+    "search": "Search",
+    "secondary": "Secondary",
+    "section": "Section",
+    "settings": "Settings",
+    "sidebar": "Sidebar",
+    "social_media": "Social media",
+    "text": "Text",
+    "theme": "Theme",
+    "typography": "Typography"
+  },
+  "labels": {
+    "alignment": "Alignment",
+    "background": "Background",
+    "favicon": "Favicon",
+    "favicon_info": "Shown in the browser tab. Use a square PNG, at least 64×64 px.",
+    "foreground": "Foreground",
+    "grid_gap": "Grid spacing",
+    "grid_item_width": "Grid item width",
+    "input_corner_radius": "Input corner radius",
+    "layout_direction": "Layout direction",
+    "logo": "Logo",
+    "logo_width": "Logo width",
+    "size_advice_link": "WhatsApp button link (optional, overrides the number)",
+    "wishlist_link": "Wishlist link",
+    "menu": "Menu",
+    "whatsapp_number": "WhatsApp number",
+    "whatsapp_number_info": "International prefix without +. Leave empty to hide the menu button.",
+    "password_eyebrow": "Eyebrow",
+    "password_heading": "Heading",
+    "password_subheading": "Supporting text",
+    "password_show_access": "Show staff password form",
+    "suggested_searches": "Suggested searches (comma-separated)",
+    "extra_menu": "Additional menu",
+    "extra_menu_info": "Shown as the last item of the mobile menu. On desktop, it adds a menu icon at the end of the navigation that opens all categories.",
+    "extra_menu_label": "Additional menu item text",
+    "mega_menu_features": "Mega menu featured cards",
+    "mega_feature_1_image": "Feature 1 image",
+    "mega_feature_1_eyebrow": "Feature 1 eyebrow",
+    "mega_feature_1_title": "Feature 1 title",
+    "mega_feature_1_link": "Feature 1 link",
+    "mega_feature_2_image": "Feature 2 image",
+    "mega_feature_2_eyebrow": "Feature 2 eyebrow",
+    "mega_feature_2_title": "Feature 2 title",
+    "mega_feature_2_link": "Feature 2 link",
+    "customer_account_menu": "Customer account menu",
+    "padding": "Padding",
+    "page_margin": "Page margin",
+    "page_width": "Page width",
+    "show_border": "Show border",
+    "show_payment_icons": "Show payment icons",
+    "sticky_header": "Sticky header",
+    "text_style": "Text style",
+    "text": "Text",
+    "footer_menu": "Columns menu",
+    "footer_menu_info": "Each top-level link becomes a column.",
+    "legal_menu": "Legal menu",
+    "legal_menu_info": "If empty, the store policies are shown automatically.",
+    "footer_tagline": "Brand description",
+    "newsletter_heading": "Newsletter heading",
+    "newsletter_text": "Newsletter text",
+    "social_info": "Icons appear in the footer only for networks with a URL.",
+    "social_instagram": "Instagram URL",
+    "social_facebook": "Facebook URL",
+    "social_tiktok": "TikTok URL",
+    "social_pinterest": "Pinterest URL",
+    "social_youtube": "YouTube URL",
+    "social_x": "X URL"
+  },
+  "options": {
+    "alignment": {
+      "left": "Left",
+      "center": "Center",
+      "right": "Right"
+    },
+    "direction": {
+      "horizontal": "Horizontal",
+      "vertical": "Vertical"
+    },
+    "page_width": {
+      "narrow": "Narrow",
+      "wide": "Wide"
+    },
+    "size": {
+      "large": "Large",
+      "small": "Small"
+    },
+    "text_style": {
+      "title": "Title",
+      "subtitle": "Subtitle",
+      "normal": "Normal text"
+    }
+  }
+}

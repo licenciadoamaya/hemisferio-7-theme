@@ -1,0 +1,59 @@
+{% doc %}
+  Paginación del grid de productos: anterior, páginas numeradas y siguiente.
+  Se usa dentro de un bloque {% paginate %}.
+
+  @param {object} paginate - Objeto paginate del bloque {% paginate %}
+
+  @example
+  {% render 'grid-productos-paginacion', paginate: paginate %}
+{% enddoc %}
+
+{% if paginate.pages > 1 %}
+  <nav class="flex justify-center" aria-label="{{ 'grid_productos.pagination' | t }}">
+    <ul class="m-0 flex list-none flex-wrap items-center justify-center gap-2 p-0">
+      {% if paginate.previous %}
+        <li>
+          <a
+            href="{{ paginate.previous.url }}"
+            class="inline-flex h-10 items-center rounded-full border border-quinta-umber/15 px-5 text-[11px] font-medium tracking-[0.1em] text-quinta-umber uppercase no-underline transition-colors hover:border-quinta-teal hover:text-quinta-teal"
+          >
+            {{ 'grid_productos.previous' | t }}
+          </a>
+        </li>
+      {% endif %}
+
+      {% for parte in paginate.parts %}
+        <li>
+          {% if parte.is_link %}
+            <a
+              href="{{ parte.url }}"
+              class="inline-flex size-10 items-center justify-center rounded-full border border-quinta-umber/15 text-xs font-medium text-quinta-umber no-underline transition-colors hover:border-quinta-teal hover:text-quinta-teal"
+            >
+              {{ parte.title }}
+            </a>
+          {% elsif parte.title == paginate.current_page %}
+            <span
+              class="inline-flex size-10 items-center justify-center rounded-full bg-quinta-teal text-xs font-medium text-white"
+              aria-current="page"
+            >
+              {{ parte.title }}
+            </span>
+          {% else %}
+            <span class="inline-flex size-10 items-center justify-center text-xs text-quinta-umber/50">{{ parte.title }}</span>
+          {% endif %}
+        </li>
+      {% endfor %}
+
+      {% if paginate.next %}
+        <li>
+          <a
+            href="{{ paginate.next.url }}"
+            class="inline-flex h-10 items-center rounded-full border border-quinta-umber/15 px-5 text-[11px] font-medium tracking-[0.1em] text-quinta-umber uppercase no-underline transition-colors hover:border-quinta-teal hover:text-quinta-teal"
+          >
+            {{ 'grid_productos.next' | t }}
+          </a>
+        </li>
+      {% endif %}
+    </ul>
+  </nav>
+{% endif %}

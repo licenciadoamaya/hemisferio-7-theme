@@ -1,0 +1,269 @@
+{% doc %}
+  Imagen principal de la tarjeta del grid.
+  Por defecto usa la imagen del producto (posición 1, p. ej. fondo blanco).
+  La media de cada color se aplica al elegir el swatch (data-image de la variante).
+
+  En móvil las fotos del producto (máximo 6) se deslizan con paginación por puntos.
+  En escritorio se ve la primera, y la segunda al hover si hover_image está activo.
+
+  @param {product} product - Producto
+  @param {string} [sizes] - Atributo sizes de la imagen
+  @param {boolean} [hover_image] - Segunda imagen de la galería al hover
+
+  @example
+  {% render 'grid-productos-media', product: product %}
+{% enddoc %}
+
+{%- liquid
+  assign variante = product.selected_or_first_available_variant
+  assign imagen = product.featured_image | default: product.images.first
+  assign total_fotos = product.images.size | at_most: 6
+
+  assign sizes_imagen = sizes | default: '(min-width: 1024px) 25vw, 50vw'
+  assign url_variante = product.url | append: '?variant=' | append: variante.id
+-%}
+
+<grid-media-carrusel>
+  <a
+    href="{{ url_variante }}"
+    class="grid-media__track absolute inset-0 block"
+    aria-label="{{ product.title | escape }}"
+    tabindex="-1"
+    data-grid-media-link
+  >
+    {%- if imagen -%}
+      {%- for foto in product.images limit: 6 -%}
+        {%- liquid
+          assign clase_foto = 'grid-media__slide h-full!'
+          assign alt_foto = ''
+          if forloop.first
+            assign alt_foto = foto.alt | default: product.title
+          elsif forloop.index == 2 and hover_image
+            assign clase_foto = clase_foto | append: ' grid-media__slide--hover'
+          else
+            assign clase_foto = clase_foto | append: ' grid-media__slide--extra'
+          endif
+        -%}
+        {{
+          foto
+          | image_url: width: 800, height: 1067, crop: 'center'
+          | image_tag:
+            loading: 'lazy',
+            sizes: sizes_imagen,
+            widths: '352, 800',
+            alt: alt_foto,
+            class: clase_foto
+        }}
+      {%- endfor -%}
+    {%- else -%}
+      {{ 'product-1' | placeholder_svg_tag: 'absolute inset-0 h-full! w-full object-cover opacity-30' }}
+    {%- endif -%}
+  </a>
+
+  {%- if total_fotos > 1 -%}
+    <div class="grid-media__dots" role="group" aria-label="{{ 'grid_productos.photos' | t }}">
+      {%- for i in (1..total_fotos) -%}
+        <button
+          type="button"
+          class="grid-media__dot"
+          data-grid-media-dot="{{ forloop.index0 }}"
+          aria-label="{{ 'grid_productos.photo_go' | t: current: i, total: total_fotos }}"
+          {% if forloop.first %}
+            aria-current="true"
+          {% endif %}
+        ></button>
+      {%- endfor -%}
+    </div>
+  {%- endif -%}
+</grid-media-carrusel>
+
+{% stylesheet %}
+  grid-media-carrusel {
+    display: contents;
+  }
+
+  .grid-media__slide {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  @media (min-width: 48rem) {
+    .grid-media__slide {
+      position: absolute;
+      inset: 0;
+    }
+
+    .grid-media__slide--extra,
+    .grid-media__dots,
+    grid-media-carrusel[data-sin-hover] .grid-media__slide--hover {
+      display: none;
+    }
+
+    .grid-media__slide--hover {
+      z-index: 1;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 500ms;
+    }
+
+    .group:hover .grid-media__slide--hover {
+      opacity: 1;
+    }
+  }
+
+  @media (max-width: 47.99rem) {
+    .grid-media__track {
+      display: flex;
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+    }
+
+    .grid-media__track::-webkit-scrollbar {
+      display: none;
+    }
+
+    .grid-media__slide {
+      flex: 0 0 100%;
+      min-width: 0;
+      scroll-snap-align: start;
+      scroll-snap-stop: always;
+    }
+
+    .grid-media__dots {
+      position: absolute;
+      bottom: 0.625rem;
+      left: 50%;
+      z-index: 2;
+      display: flex;
+      padding: 0 0.25rem;
+      border-radius: 9999px;
+      background-color: rgb(255 255 255 / 0.85);
+      transform: translateX(-50%);
+    }
+
+    .grid-media__dot {
+      display: grid;
+      width: 1.25rem;
+      height: 1.5rem;
+      min-width: 0;
+      min-height: 0;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      box-shadow: none;
+      cursor: pointer;
+      place-items: center;
+    }
+
+    .grid-media__dot::before {
+      content: '';
+      width: 0.375rem;
+      height: 0.375rem;
+      border-radius: 9999px;
+      background-color: rgb(78 54 41 / 0.3);
+      transition: background-color 200ms, transform 200ms;
+    }
+
+    .grid-media__dot[aria-current='true']::before {
+      background-color: #4e3629;
+      transform: scale(1.35);
+    }
+
+    .grid-media__dot:focus-visible {
+      outline: 2px solid #009f9e;
+      outline-offset: -2px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .grid-media__slide--hover,
+    .grid-media__dot::before {
+      transition: none;
+    }
+  }
+{% endstylesheet %}
+
+{% javascript %}
+  (() => {
+    const MQ_MOVIL = window.matchMedia('(max-width: 47.99rem)');
+    const MQ_REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const rutaImagen = (src) => new URL(src, window.location.href).pathname;
+
+    class GridMediaCarrusel extends HTMLElement {
+      connectedCallback() {
+        this.track = this.querySelector('[data-grid-media-link]');
+        this.slides = [...this.querySelectorAll('.grid-media__slide')];
+        this.dots = [...this.querySelectorAll('[data-grid-media-dot]')];
+        this.frame = null;
+
+        this.onScroll = this.handleScroll.bind(this);
+        this.onClick = this.handleClick.bind(this);
+
+        this.track?.addEventListener('scroll', this.onScroll, { passive: true });
+        this.addEventListener('click', this.onClick);
+      }
+
+      disconnectedCallback() {
+        this.track?.removeEventListener('scroll', this.onScroll);
+        this.removeEventListener('click', this.onClick);
+        if (this.frame) cancelAnimationFrame(this.frame);
+      }
+
+      handleScroll() {
+        if (this.frame) return;
+        this.frame = requestAnimationFrame(() => {
+          this.frame = null;
+          const ancho = this.track.clientWidth;
+          if (ancho) this.setActiveDot(Math.round(this.track.scrollLeft / ancho));
+        });
+      }
+
+      handleClick(event) {
+        const dot = event.target.closest('[data-grid-media-dot]');
+        if (dot) this.goTo(Number(dot.dataset.gridMediaDot));
+      }
+
+      setActiveDot(index) {
+        this.dots.forEach((dot, i) => {
+          if (i === index) dot.setAttribute('aria-current', 'true');
+          else dot.removeAttribute('aria-current');
+        });
+      }
+
+      goTo(index) {
+        this.track?.scrollTo({
+          left: index * this.track.clientWidth,
+          behavior: MQ_REDUCED.matches ? 'auto' : 'smooth',
+        });
+      }
+
+      // Si la foto del color ya está en el carrusel móvil, va a ella; si no, sustituye la primera.
+      showImage(url) {
+        if (!url || !this.slides.length) return;
+
+        if (MQ_MOVIL.matches) {
+          const ruta = rutaImagen(url);
+          const index = this.slides.findIndex((slide) => rutaImagen(slide.src) === ruta);
+          if (index !== -1) {
+            this.goTo(index);
+            return;
+          }
+        }
+
+        const primera = this.slides[0];
+        primera.removeAttribute('srcset');
+        primera.removeAttribute('sizes');
+        primera.src = url;
+        this.toggleAttribute('data-sin-hover', true);
+        this.goTo(0);
+      }
+    }
+
+    if (!customElements.get('grid-media-carrusel')) {
+      customElements.define('grid-media-carrusel', GridMediaCarrusel);
+    }
+  })();
+{% endjavascript %}

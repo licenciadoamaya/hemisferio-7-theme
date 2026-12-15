@@ -1,0 +1,87 @@
+{% doc %}
+  Una línea del carrito: imagen, datos de la prenda, precio, cantidad y subtotal.
+  En escritorio usa 4 columnas alineadas con la cabecera de `_cart-lineas`.
+
+  @param {line_item} item - Línea del carrito
+
+  @example
+  {% render 'cart-linea', item: item %}
+{% enddoc %}
+
+{%- liquid
+  assign eyebrow = item.product.type | default: item.vendor
+-%}
+
+<li
+  class="flex flex-col gap-5 rounded-xl bg-quinta-sand/35 p-5 md:grid md:grid-cols-[minmax(0,1fr)_6rem_8rem_6rem] md:items-center"
+  data-line
+  data-key="{{ item.key }}"
+>
+  <div class="flex min-w-0 gap-4">
+    <a
+      href="{{ item.url }}"
+      class="block aspect-[3/4] w-20 shrink-0 overflow-hidden rounded-lg bg-white"
+      tabindex="-1"
+      aria-hidden="true"
+    >
+      {%- if item.image -%}
+        {{ item.image | image_url: width: 240 | image_tag: loading: 'lazy', width: 80, class: 'size-full h-full! object-contain' }}
+      {%- endif -%}
+    </a>
+
+    <div class="flex min-w-0 flex-col items-start gap-1">
+      {%- if eyebrow != blank -%}
+        <span class="text-[10px] leading-3.5 font-semibold tracking-[0.1em] text-quinta-gold uppercase">{{ eyebrow | escape }}</span>
+      {%- endif -%}
+
+      <a href="{{ item.url }}" class="font-display text-[18px] leading-6 font-medium text-quinta-umber no-underline hover:text-quinta-teal">
+        {{- item.product.title | escape -}}
+      </a>
+
+      {%- unless item.product.has_only_default_variant -%}
+        <ul class="m-0 mt-1 flex list-none flex-wrap gap-1.5 p-0">
+          {%- for option in item.options_with_values -%}
+            <li class="rounded-full bg-white px-2.5 py-0.5 text-[11px] leading-4 text-quinta-umber/80">
+              {{ option.name | escape }}: {{ option.value | escape }}
+            </li>
+          {%- endfor -%}
+        </ul>
+      {%- endunless -%}
+
+      {%- for allocation in item.line_level_discount_allocations -%}
+        <span class="text-[11px] leading-4 font-medium text-quinta-teal">
+          {{ allocation.discount_application.title | escape }} (−{{ allocation.amount | money }})
+        </span>
+      {%- endfor -%}
+
+      <a
+        href="{{ item.url_to_remove }}"
+        class="mt-1 inline-flex items-center gap-1.5 text-[12px] leading-4 text-quinta-umber/60 no-underline hover:text-quinta-umber"
+        data-remove
+      >
+        {% render 'product-icon', name: 'trash', class: 'size-3.5' %}
+        {{ 'cart_page.remove' | t }}
+      </a>
+    </div>
+  </div>
+
+  <div class="flex items-center justify-between md:contents">
+    <div class="hidden text-center text-[14px] leading-5 font-semibold text-quinta-umber md:block">
+      {%- if item.original_price != item.final_price -%}
+        <span class="block text-[11px] font-normal text-quinta-umber/50 line-through">{{ item.original_price | money }}</span>
+      {%- endif -%}
+      {{ item.final_price | money }}
+    </div>
+
+    <div class="flex justify-center">
+      {% render 'cart-cantidad', quantity: item.quantity, title: item.product.title %}
+    </div>
+
+    <div class="text-right text-[15px] leading-5 font-semibold text-quinta-umber">
+      {%- if item.original_line_price != item.final_line_price -%}
+        <span class="block text-[11px] font-normal text-quinta-umber/50 line-through">{{ item.original_line_price | money }}</span>
+      {%- endif -%}
+      {{ item.final_line_price | money }}
+    </div>
+  </div>
+</li>

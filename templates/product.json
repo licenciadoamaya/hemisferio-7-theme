@@ -1,0 +1,51 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "breadcrumb": {
+      "type": "product-breadcrumb",
+      "settings": {}
+    },
+    "main": {
+      "type": "product-info",
+      "blocks": {
+        "paginacion": {
+          "type": "_product-paginacion-galeria",
+          "static": true,
+          "settings": {},
+          "blocks": {}
+        },
+        "galeria": {
+          "type": "_product-galeria",
+          "static": true,
+          "settings": {},
+          "blocks": {}
+        },
+        "detalle": {
+          "type": "_product-detalle",
+          "static": true,
+          "settings": {
+            "eyebrow": "Quinta Estación Colección",
+            "color_map": "Verde oliva:#6b7a3a\nCrudo:#e5ded0\nTerracota:#c4846c",
+            "whatsapp_number": "50765676334",
+            "care_text": "",
+            "shipping_text": "<p>Para conocer más sobre nuestra política de envío y reembolso, consulta la página de <a href=\"/policies/refund-policy\" title=\"Política de envíos y reembolsos\">política de envíos y reembolsos</a>.</p>"
+          },
+          "blocks": {}
+        }
+      },
+      "settings": {}
+    }
+  },
+  "order": [
+    "breadcrumb",
+    "main"
+  ]
+}

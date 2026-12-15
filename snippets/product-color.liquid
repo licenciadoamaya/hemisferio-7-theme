@@ -1,0 +1,65 @@
+{% doc %}
+  Selector de color con swatches circulares. Renderiza las opciones cuyo nombre
+  contiene "color" / "colour". El tono sale de: swatch nativo de Shopify,
+  mapping `Nombre:#hex` (una línea por color) o un gris arena por defecto.
+
+  @param {product} product - Producto actual
+  @param {string} [color_map] - Mapping "Verde oliva:#6b7a3a", un color por línea
+
+  @example
+  {% render 'product-color', product: product, color_map: block.settings.color_map %}
+{% enddoc %}
+
+{%- assign map_lines = color_map | newline_to_br | split: '<br />' -%}
+
+{%- for option in product.options_with_values -%}
+  {%- assign option_key = option.name | downcase -%}
+  {%- if option_key contains 'color' or option_key contains 'colour' -%}
+    <fieldset class="m-0 flex min-w-0 flex-col gap-3 border-0 p-0">
+      <legend class="mb-4! p-0 text-[11px] font-semibold tracking-[0.08em] text-quinta-umber/70 uppercase">
+        {{ 'product_page.color' | t }}:
+        <span class="text-quinta-teal">{{ option.selected_value | escape }}</span>
+      </legend>
+
+      <div class="flex flex-wrap gap-3">
+        {%- for option_value in option.values -%}
+          {%- liquid
+            assign swatch_hex = option_value.swatch.color
+            if swatch_hex == blank
+              assign value_key = option_value.name | downcase | strip
+              for line in map_lines
+                assign parts = line | split: ':'
+                assign line_key = parts[0] | downcase | strip
+                if line_key == value_key
+                  assign swatch_hex = parts[1] | strip
+                endif
+              endfor
+            endif
+            if swatch_hex == blank
+              assign swatch_hex = '#e5ded0'
+            endif
+          -%}
+          <label class="relative cursor-pointer" title="{{ option_value.name | escape }}{% unless option_value.available %} — {{ 'grid_productos.sold_out' | t }}{% endunless %}">
+            <input
+              type="radio"
+              name="options[{{ option.name | escape }}]"
+              value="{{ option_value.name | escape }}"
+              class="peer sr-only"
+              data-option-input
+              data-position="{{ option.position }}"
+              {% if option_value.selected %}checked{% endif %}
+            >
+            <span
+              class="relative block size-7 rounded-full shadow-[inset_0_0_0_1px_rgba(78,54,41,0.08)] transition-shadow peer-checked:shadow-[0_0_0_2px_#fdfbf7,0_0_0_4px_#c2a23e] peer-focus-visible:shadow-[0_0_0_2px_#fdfbf7,0_0_0_4px_#009f9e]{% unless option_value.available %} grid-swatch--unavailable{% endunless %}"
+              style="background-color: {{ swatch_hex | escape }}"
+            ></span>
+            <span class="sr-only">
+              {{- option_value.name | escape -}}
+              {%- unless option_value.available %} ({{ 'grid_productos.sold_out' | t }}){% endunless -%}
+            </span>
+          </label>
+        {%- endfor -%}
+      </div>
+    </fieldset>
+  {%- endif -%}
+{%- endfor -%}

@@ -1,0 +1,66 @@
+{% doc %}
+  Renders text content for main-slide text variants (eyebrow, heading, body, CTA).
+
+  @param {object} block - The section block
+  @param {string} heading_tag - Heading element tag (h2|h3|p)
+  @param {boolean} [on_media] - When true, uses light text over media overlays
+
+  @example
+  {% render 'main-slide-content', block: block, heading_tag: 'h2', on_media: true %}
+{% enddoc %}
+
+{% liquid
+  assign tag = heading_tag | default: 'h2'
+  if tag != 'h2'
+    if tag != 'h3'
+      if tag != 'p'
+        assign tag = 'h2'
+      endif
+    endif
+  endif
+
+  assign text_color = 'text-quinta-umber'
+  assign muted_color = 'text-quinta-umber/70'
+  assign eyebrow_color = 'text-quinta-gold'
+  if on_media
+    assign text_color = 'text-white'
+    assign muted_color = 'text-white/85'
+    assign eyebrow_color = 'text-quinta-gold'
+  endif
+
+  assign cta_class = 'inline-flex h-12 items-center justify-center rounded-lg border-0 bg-quinta-teal px-6 text-[13px] font-semibold tracking-[0.08em] text-white uppercase no-underline outline-none transition-colors hover:bg-quinta-teal-hover focus-visible:shadow-[0_0_0_3px_rgba(0,159,158,0.35)]'
+  if block.settings.cta_style == 'secondary'
+    if on_media
+      assign cta_class = 'inline-flex h-12 items-center justify-center rounded-lg border-[1.5px] border-white bg-transparent px-6 text-[13px] font-semibold tracking-[0.08em] text-white uppercase no-underline outline-none transition-colors hover:bg-white hover:text-quinta-umber focus-visible:shadow-[0_0_0_3px_rgba(255,255,255,0.35)]'
+    else
+      assign cta_class = 'inline-flex h-12 items-center justify-center rounded-lg border-[1.5px] border-quinta-umber bg-transparent px-6 text-[13px] font-semibold tracking-[0.08em] text-quinta-umber uppercase no-underline outline-none transition-colors hover:bg-quinta-umber hover:text-quinta-canvas focus-visible:shadow-[0_0_0_3px_rgba(78,54,41,0.25)]'
+    endif
+  endif
+%}
+
+{% if block.settings.eyebrow != blank %}
+  <p class="m-0 text-[12px] leading-4 font-semibold tracking-[0.08em] uppercase {{ eyebrow_color }}">
+    {{ block.settings.eyebrow | escape }}
+  </p>
+{% endif %}
+
+{% if block.settings.heading != blank %}
+  <{{ tag }} class="m-0 font-display text-[28px] leading-9 font-medium tracking-[-0.01em] {{ text_color }} md:text-[40px] md:leading-12">
+    {{ block.settings.heading | escape }}
+  </{{ tag }}>
+{% endif %}
+
+{% if block.settings.text != blank %}
+  <div class="main-slide__body max-w-prose text-[15px] leading-6 {{ muted_color }} md:text-[18px] md:leading-7">
+    {{ block.settings.text }}
+  </div>
+{% endif %}
+
+{% if block.settings.cta_label != blank %}
+  <a
+    href="{{ block.settings.cta_link | default: '#' }}"
+    class="{{ cta_class }}"
+  >
+    {{ block.settings.cta_label | escape }}
+  </a>
+{% endif %}

@@ -1,0 +1,197 @@
+{% liquid
+  assign logo = section.settings.logo
+  assign logo_width = section.settings.logo_width
+
+  if template.name == 'index'
+    assign logo_tag = 'h1'
+  else
+    assign logo_tag = 'div'
+  endif
+%}
+
+<header
+  class="
+    quinta-header full-width
+    {% if section.settings.show_border %}quinta-header--border{% endif %}
+    {% if section.settings.sticky %}quinta-header--sticky{% endif %}
+  "
+  style="
+    --logo-width: {{ logo_width }}px;
+    --header-padding: {{ section.settings.padding }}px;
+  "
+>
+  <div class="quinta-header__inner">
+    {% content_for 'block', type: '_quinta-header-left', id: 'left' %}
+
+    <{{ logo_tag }} class="quinta-header__logo">
+      <a href="{{ routes.root_url }}">
+        {% if logo %}
+          {% liquid
+            assign logo_width_2x = logo_width | times: 2
+            assign logo_height = logo_width | divided_by: logo.aspect_ratio | round
+            assign logo_widths = logo_width | append: ', ' | append: logo_width_2x
+            assign logo_sizes = logo_width | append: 'px'
+            assign logo_alt = logo.alt | default: shop.name
+          %}
+          {{
+            logo
+            | image_url: width: logo_width_2x
+            | image_tag:
+              width: logo_width,
+              height: logo_height,
+              widths: logo_widths,
+              sizes: logo_sizes,
+              alt: logo_alt,
+              loading: 'eager'
+          }}
+        {% else %}
+          {{ shop.name | escape }}
+        {% endif %}
+      </a>
+    </{{ logo_tag }}>
+
+    {% content_for 'block', type: '_quinta-header-right', id: 'right' %}
+  </div>
+</header>
+
+{% stylesheet %}
+  /* Explicit resets guard against the bare `header` selectors in sections/header.liquid */
+  .quinta-header {
+    position: relative;
+    z-index: 10;
+    display: grid;
+    grid-template-columns: var(--content-grid);
+    height: auto;
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+  }
+
+  .quinta-header--border {
+    border-bottom: 1px solid color-mix(in srgb, var(--color-foreground) 12%, transparent);
+  }
+
+  .shopify-section:has(> .quinta-header--sticky) {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+
+  .quinta-header__inner {
+    grid-column: 2;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) fit-content(calc(100% - 11rem)) minmax(0, 1fr);
+    align-items: center;
+    gap: 1rem;
+    padding-block: var(--header-padding);
+  }
+
+  .quinta-header__logo {
+    font-size: 1.125rem;
+    font-weight: 400;
+    line-height: 1.2;
+    letter-spacing: 0.2em;
+    text-align: center;
+    text-transform: uppercase;
+  }
+
+  .quinta-header__logo a {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .quinta-header__logo img {
+    width: var(--logo-width);
+  }
+
+  .quinta-header__slot {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    min-width: 0;
+  }
+
+  .quinta-header__slot--right {
+    justify-content: flex-end;
+  }
+
+  .quinta-header__icon {
+    position: relative;
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    color: inherit;
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .quinta-header__icon svg {
+    width: 1.375rem;
+    height: 1.375rem;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:general.quinta_header",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "t:labels.logo"
+    },
+    {
+      "type": "range",
+      "id": "logo_width",
+      "label": "t:labels.logo_width",
+      "min": 40,
+      "max": 300,
+      "step": 10,
+      "unit": "px",
+      "default": 120
+    },
+    {
+      "type": "range",
+      "id": "padding",
+      "label": "t:labels.padding",
+      "min": 0,
+      "max": 48,
+      "step": 4,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "checkbox",
+      "id": "sticky",
+      "label": "t:labels.sticky_header",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_border",
+      "label": "t:labels.show_border",
+      "default": true
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:general.quinta_header",
+      "blocks": [
+        {
+          "type": "_quinta-header-left",
+          "id": "left",
+          "static": true,
+          "blocks": [{ "type": "_quinta-header-menu" }]
+        },
+        {
+          "type": "_quinta-header-right",
+          "id": "right",
+          "static": true,
+          "blocks": [{ "type": "_quinta-header-account" }, { "type": "_quinta-header-cart" }]
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,23 @@
+{% doc %}
+  Formulario de compra de una tarjeta: tallas, precio y botón. Envía a /cart/add
+  (con AJAX desde la sección alta-rotacion).
+
+  @param {product} product - Producto del formulario
+
+  @example
+  {% render 'alta-rotacion-formulario', product: product %}
+{% enddoc %}
+
+<form
+  action="{{ routes.cart_add_url }}"
+  method="post"
+  class="flex flex-1 flex-col justify-end gap-4 pt-2"
+  data-alta-rotacion-form
+>
+  {% render 'alta-rotacion-tallas', product: product %}
+
+  <div class="flex items-center gap-4">
+    <p class="m-0 font-mono text-sm whitespace-nowrap text-quinta-umber">{{ product.price | money }}</p>
+    {% render 'alta-rotacion-carrito', product: product %}
+  </div>
+</form>

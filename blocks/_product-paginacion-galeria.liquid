@@ -1,0 +1,80 @@
+{% doc %}
+  Miniaturas de la galería (paginación). Vertical en escritorio y horizontal en
+  móvil. Se sincroniza con `_product-galeria` por eventos de documento.
+
+  @example
+  {% content_for 'block', type: '_product-paginacion-galeria', id: 'paginacion' %}
+{% enddoc %}
+
+{%- if product.images.size > 1 -%}
+  <product-paginacion-galeria class="block" data-section-id="{{ section.id }}" {{ block.shopify_attributes }}>
+    <ul
+      class="m-0 flex list-none gap-2 overflow-x-auto p-1 [scrollbar-width:none] lg:flex-col lg:overflow-visible lg:p-0 [&::-webkit-scrollbar]:hidden"
+      aria-label="{{ 'product_page.gallery.thumbnails' | t }}"
+    >
+      {%- for image in product.images -%}
+        <li class="w-16 shrink-0 lg:w-full">
+          <button
+            type="button"
+            class="block aspect-[3/4] w-full cursor-pointer overflow-hidden rounded-lg border-0 bg-quinta-sand p-0 opacity-60 outline-hidden transition-[opacity,box-shadow] hover:opacity-100 focus-visible:shadow-[0_0_0_3px_rgba(0,159,158,0.45)] aria-[current=true]:opacity-100 aria-[current=true]:shadow-[0_8px_24px_-4px_rgba(78,54,41,0.12)]"
+            data-index="{{ forloop.index0 }}"
+            aria-label="{{ 'product_page.gallery.image_n' | t: n: forloop.index }}"
+            {% if forloop.first %}aria-current="true"{% endif %}
+          >
+            {{
+              image
+              | image_url: width: 240
+              | image_tag:
+                loading: 'lazy',
+                sizes: '96px',
+                alt: '',
+                class: 'h-full! w-full object-cover'
+            }}
+          </button>
+        </li>
+      {%- endfor -%}
+    </ul>
+  </product-paginacion-galeria>
+{%- endif -%}
+
+{% javascript %}
+  if (!customElements.get('product-paginacion-galeria')) {
+    class ProductPaginacionGaleria extends HTMLElement {
+      connectedCallback() {
+        this.buttons = Array.from(this.querySelectorAll('button[data-index]'));
+
+        this.addEventListener('click', (event) => {
+          const button = event.target.closest('button[data-index]');
+          if (!button) return;
+          document.dispatchEvent(
+            new CustomEvent('product-galeria:goto', {
+              detail: { sectionId: this.dataset.sectionId, index: Number(button.dataset.index) },
+            })
+          );
+        });
+
+        this.onChange = (event) => {
+          if (event.detail.sectionId !== this.dataset.sectionId) return;
+          this.buttons.forEach((button, i) => {
+            button.setAttribute('aria-current', String(i === event.detail.index));
+          });
+          const active = this.buttons[event.detail.index];
+          active?.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'smooth' });
+        };
+        document.addEventListener('product-galeria:change', this.onChange);
+      }
+
+      disconnectedCallback() {
+        document.removeEventListener('product-galeria:change', this.onChange);
+      }
+    }
+
+    customElements.define('product-paginacion-galeria', ProductPaginacionGaleria);
+  }
+{% endjavascript %}
+
+{% schema %}
+{
+  "name": "Paginación de galería"
+}
+{% endschema %}

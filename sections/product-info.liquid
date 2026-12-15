@@ -1,0 +1,30 @@
+{% comment %}
+  Sección principal de producto: miniaturas | galería 9:16 | detalle.
+  Usa bloques estáticos; el orden visual en móvil es galería, miniaturas, detalle.
+{% endcomment %}
+
+<section class="mx-auto w-full max-w-[var(--page-width)] px-[var(--page-margin)] pb-12 md:pb-20">
+  <div class="grid grid-cols-1 gap-6 lg:grid-cols-[5.5rem_minmax(0,1fr)_minmax(0,0.9fr)] lg:gap-8">
+    <div class="order-2 lg:order-1">
+      {% content_for 'block', type: '_product-paginacion-galeria', id: 'paginacion' %}
+    </div>
+
+    <div class="order-1 min-w-0 lg:order-2">
+      {% content_for 'block', type: '_product-galeria', id: 'galeria' %}
+    </div>
+
+    <div class="order-3 min-w-0 lg:sticky lg:top-24 lg:self-start">
+      {% content_for 'block', type: '_product-detalle', id: 'detalle' %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Información de producto",
+  "settings": [],
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  }
+}
+{% endschema %}

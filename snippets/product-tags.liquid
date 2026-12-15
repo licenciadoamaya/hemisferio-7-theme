@@ -1,0 +1,20 @@
+{% doc %}
+  Etiquetas (pills) superpuestas sobre la galería. Se ignoran las vacías.
+
+  @param {string} [tag_1] - Primera etiqueta (fondo umber)
+  @param {string} [tag_2] - Segunda etiqueta (fondo claro)
+
+  @example
+  {% render 'product-tags', tag_1: 'Edición limitada atelier', tag_2: '100% lino puro europeo' %}
+{% enddoc %}
+
+{%- if tag_1 != blank or tag_2 != blank -%}
+  <div class="pointer-events-none absolute top-3 left-3 z-10 flex flex-col items-start gap-1.5">
+    {%- if tag_1 != blank -%}
+      <span class="rounded-full bg-quinta-umber px-3 py-1 text-[10px] font-semibold tracking-[0.1em] whitespace-nowrap text-white uppercase">{{ tag_1 | escape }}</span>
+    {%- endif -%}
+    {%- if tag_2 != blank -%}
+      <span class="rounded-full bg-white/90 px-3 py-1 text-[10px] font-semibold tracking-[0.1em] whitespace-nowrap text-quinta-teal uppercase">{{ tag_2 | escape }}</span>
+    {%- endif -%}
+  </div>
+{%- endif -%}

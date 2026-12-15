@@ -1,0 +1,185 @@
+{% doc %}
+  Renders a navigation menu for the Quinta header. Links are shown inline on
+  desktop and inside a collapsible panel on mobile.
+
+  @example
+  {% content_for 'block', type: '_quinta-header-menu', id: 'menu' %}
+{% enddoc %}
+
+{% liquid
+  assign menu = block.settings.menu
+%}
+
+{% if menu.links.size > 0 %}
+  {% capture menu_links %}
+    <ul class="quinta-header-menu__list" role="list">
+      {% for link in menu.links %}
+        <li class="quinta-header-menu__item">
+          <a
+            class="quinta-header-menu__link"
+            href="{{ link.url }}"
+            {% if link.current %}
+              aria-current="page"
+            {% endif %}
+          >
+            {{- link.title | escape -}}
+          </a>
+
+          {% if link.links.size > 0 %}
+            <ul class="quinta-header-menu__submenu" role="list">
+              {% for child_link in link.links %}
+                <li>
+                  <a
+                    class="quinta-header-menu__link"
+                    href="{{ child_link.url }}"
+                    {% if child_link.current %}
+                      aria-current="page"
+                    {% endif %}
+                  >
+                    {{- child_link.title | escape -}}
+                  </a>
+                </li>
+              {% endfor %}
+            </ul>
+          {% endif %}
+        </li>
+      {% endfor %}
+    </ul>
+  {% endcapture %}
+
+  <nav class="quinta-header-menu" aria-label="{{ 'header.menu' | t }}" {{ block.shopify_attributes }}>
+    <div class="quinta-header-menu__desktop">
+      {{ menu_links }}
+    </div>
+
+    <details class="quinta-header-menu__mobile">
+      <summary class="quinta-header__icon" aria-label="{{ 'header.menu' | t }}">
+        {{ 'icon-menu.svg' | inline_asset_content }}
+        {{ 'icon-close.svg' | inline_asset_content }}
+      </summary>
+
+      <div class="quinta-header-menu__panel">
+        {{ menu_links }}
+      </div>
+    </details>
+  </nav>
+{% endif %}
+
+{% stylesheet %}
+  .quinta-header-menu__list,
+  .quinta-header-menu__submenu {
+    display: flex;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .quinta-header-menu__link {
+    display: inline-block;
+    color: inherit;
+    font-size: 0.8125rem;
+    letter-spacing: 0.08em;
+    text-decoration: none;
+    text-transform: uppercase;
+    text-underline-offset: 0.4em;
+  }
+
+  .quinta-header-menu__link:hover,
+  .quinta-header-menu__link[aria-current='page'] {
+    text-decoration: underline;
+  }
+
+  .quinta-header-menu__desktop {
+    display: none;
+  }
+
+  .quinta-header-menu__mobile summary {
+    list-style: none;
+  }
+
+  .quinta-header-menu__mobile summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .quinta-header-menu__mobile[open] summary svg:first-child,
+  .quinta-header-menu__mobile:not([open]) summary svg:last-child {
+    display: none;
+  }
+
+  .quinta-header-menu__panel {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    left: 0;
+    max-height: calc(100svh - 100%);
+    overflow-y: auto;
+    padding: 1.5rem var(--page-margin) 2rem;
+    background-color: var(--color-background);
+    border-bottom: 1px solid color-mix(in srgb, var(--color-foreground) 12%, transparent);
+  }
+
+  .quinta-header-menu__panel .quinta-header-menu__list,
+  .quinta-header-menu__panel .quinta-header-menu__submenu {
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .quinta-header-menu__panel .quinta-header-menu__submenu {
+    padding: 1.25rem 0 0 1rem;
+  }
+
+  @media (min-width: 990px) {
+    .quinta-header-menu__mobile {
+      display: none;
+    }
+
+    .quinta-header-menu__desktop {
+      display: block;
+    }
+
+    .quinta-header-menu__desktop .quinta-header-menu__list {
+      flex-wrap: wrap;
+      gap: 0.5rem 1.75rem;
+    }
+
+    .quinta-header-menu__desktop .quinta-header-menu__item {
+      position: relative;
+    }
+
+    .quinta-header-menu__desktop .quinta-header-menu__submenu {
+      position: absolute;
+      top: 100%;
+      left: -1.25rem;
+      flex-direction: column;
+      gap: 0.875rem;
+      min-width: 12rem;
+      padding: 1.25rem;
+      background-color: var(--color-background);
+      border: 1px solid color-mix(in srgb, var(--color-foreground) 12%, transparent);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.15s ease, visibility 0.15s ease;
+    }
+
+    .quinta-header-menu__desktop .quinta-header-menu__item:hover > .quinta-header-menu__submenu,
+    .quinta-header-menu__desktop .quinta-header-menu__item:focus-within > .quinta-header-menu__submenu {
+      opacity: 1;
+      visibility: visible;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:general.menu",
+  "settings": [
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "t:labels.menu",
+      "default": "main-menu"
+    }
+  ],
+  "presets": [{ "name": "t:general.menu" }]
+}
+{% endschema %}

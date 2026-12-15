@@ -1,0 +1,112 @@
+{% doc %}
+  Static announcement bar rendered above the header from layout/theme.liquid.
+  It has no editor settings: change the values below to update it.
+
+  @example
+  {% render 'aviso-superior' %}
+{% enddoc %}
+
+{% comment %} Configuration {% endcomment %}
+{% liquid
+  assign mostrar_contenido = false
+  assign etiqueta = 'Drop semanal'
+  assign mensaje = 'Envío de cortesía 24h en pedidos a partir de 60€'
+  assign cuenta_etiqueta = 'Cierre de edición'
+  assign cierre_dia = 0
+  assign cierre_hora = 23
+  assign enlace_texto = 'Ver colección'
+  assign enlace_url = routes.collections_url
+%}
+
+<section
+  class="aviso-superior flex justify-center bg-[#4e3427] text-[#f7f0e8] text-[13px] leading-snug{% unless mostrar_contenido %} h-1.5{% endunless %}"
+  {% unless mostrar_contenido %}aria-hidden="true"{% endunless %}
+>
+  {%- if mostrar_contenido -%}
+    <div class="flex w-full max-w-[var(--page-width)] flex-wrap items-center justify-between gap-x-6 gap-y-3 px-[var(--page-margin)] py-2.5">
+      <div class="flex min-w-0 flex-1 flex-wrap items-center gap-x-4 gap-y-2 max-md:basis-full">
+        <span class="max-md:hidden inline-flex shrink-0 items-center whitespace-nowrap rounded-full border border-current/60 px-3 py-1 text-[11px] font-semibold tracking-[0.14em] uppercase">
+          {{ etiqueta }}
+        </span>
+
+        <p class="m-0 min-w-0 max-md:text-center max-md:text-[12px]">
+          {{ mensaje }}
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-x-5 gap-y-2 max-md:w-full max-md:justify-center">
+        <div class="flex items-center gap-3 max-md:hidden">
+          <span class="whitespace-nowrap opacity-80">{{ cuenta_etiqueta }}</span>
+
+          <aviso-superior-reloj
+            class="inline-flex items-center gap-1 rounded-full bg-current/10 px-3 py-1 text-xs font-semibold tracking-[0.08em] tabular-nums"
+            data-dia="{{ cierre_dia }}"
+            data-hora="{{ cierre_hora }}"
+            role="timer"
+            aria-label="Time left until the edition closes"
+          >
+            <span data-horas>--</span>
+            <span aria-hidden="true">:</span>
+            <span data-minutos>--</span>
+            <span aria-hidden="true">:</span>
+            <span data-segundos>--</span>
+          </aviso-superior-reloj>
+        </div>
+
+        <a
+          class="shrink-0 border-b border-current pb-0.5 text-[11px] font-semibold tracking-[0.14em] whitespace-nowrap uppercase text-white no-underline hover:opacity-75 focus-visible:opacity-75"
+          href="{{ enlace_url }}"
+        >
+          {{ enlace_texto }}
+        </a>
+      </div>
+    </div>
+  {%- endif -%}
+</section>
+
+{% javascript %}
+  (() => {
+    class AvisoSuperiorReloj extends HTMLElement {
+      connectedCallback() {
+        this.dia = Number(this.dataset.dia);
+        this.hora = Number(this.dataset.hora);
+        this.horasEl = this.querySelector('[data-horas]');
+        this.minutosEl = this.querySelector('[data-minutos]');
+        this.segundosEl = this.querySelector('[data-segundos]');
+
+        this.tick();
+        this.timer = setInterval(() => this.tick(), 1000);
+      }
+
+      disconnectedCallback() {
+        clearInterval(this.timer);
+      }
+
+      siguienteCierre(ahora) {
+        const cierre = new Date(ahora);
+        cierre.setHours(this.hora, 0, 0, 0);
+        cierre.setDate(cierre.getDate() + ((this.dia - ahora.getDay() + 7) % 7));
+
+        if (cierre <= ahora) {
+          cierre.setDate(cierre.getDate() + 7);
+        }
+
+        return cierre;
+      }
+
+      tick() {
+        const ahora = new Date();
+        const restante = Math.max(0, Math.floor((this.siguienteCierre(ahora) - ahora) / 1000));
+        const dosDigitos = (valor) => String(valor).padStart(2, '0');
+
+        this.horasEl.textContent = dosDigitos(Math.floor(restante / 3600));
+        this.minutosEl.textContent = dosDigitos(Math.floor((restante % 3600) / 60));
+        this.segundosEl.textContent = dosDigitos(restante % 60);
+      }
+    }
+
+    if (!customElements.get('aviso-superior-reloj')) {
+      customElements.define('aviso-superior-reloj', AvisoSuperiorReloj);
+    }
+  })();
+{% endjavascript %}

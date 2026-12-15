@@ -1,0 +1,32 @@
+{% doc %}
+  Migas de pan del producto: Inicio / Colección / Producto.
+
+  @param {product} product - Producto actual
+  @param {collection} [collection] - Colección de contexto (por defecto la primera del producto)
+
+  @example
+  {% render 'product-breadcrumb', product: product, collection: collection %}
+{% enddoc %}
+
+{%- liquid
+  assign crumb_collection = collection
+  if crumb_collection == blank
+    assign crumb_collection = product.collections | first
+  endif
+-%}
+
+<nav aria-label="{{ 'product_page.breadcrumb_label' | t }}">
+  <ol class="m-0 flex list-none flex-wrap items-center gap-x-2 gap-y-1 p-0 text-[11px] leading-4 text-quinta-umber/60">
+    <li>
+      <a href="{{ routes.root_url }}" class="text-quinta-umber/60 no-underline hover:text-quinta-teal">{{ 'product_page.home' | t }}</a>
+    </li>
+    {%- if crumb_collection != blank -%}
+      <li aria-hidden="true">/</li>
+      <li>
+        <a href="{{ crumb_collection.url }}" class="text-quinta-umber/60 no-underline hover:text-quinta-teal">{{ crumb_collection.title | escape }}</a>
+      </li>
+    {%- endif -%}
+    <li aria-hidden="true">/</li>
+    <li aria-current="page" class="font-medium text-quinta-umber">{{ product.title | escape }}</li>
+  </ol>
+</nav>

@@ -1,0 +1,39 @@
+{% doc %}
+  Etiquetas superpuestas sobre la imagen de la tarjeta: insignia editorial (etiqueta
+  del producto "insignia:Texto"), descuento calculado y agotado.
+
+  @param {product} product - Producto de la tarjeta
+  @param {boolean} [show_discount] - Muestra el porcentaje de descuento
+
+  @example
+  {% render 'grid-productos-insignias', product: product, show_discount: true %}
+{% enddoc %}
+
+{%- liquid
+  assign insignia = ''
+  for etiqueta in product.tags
+    if etiqueta contains 'insignia:' and insignia == blank
+      assign insignia = etiqueta | remove_first: 'insignia:' | strip
+    endif
+  endfor
+
+  assign porcentaje = 0
+  if show_discount and product.compare_at_price > product.price
+    assign diferencia = product.compare_at_price | minus: product.price
+    assign porcentaje = diferencia | times: 100 | divided_by: product.compare_at_price
+  endif
+-%}
+
+{%- if insignia != blank or porcentaje > 0 or product.available == false -%}
+  <div class="pointer-events-none absolute top-3 left-3 z-10 flex max-w-[calc(100%-4.5rem)] flex-col items-start gap-1.5">
+    {%- if insignia != blank -%}
+      <span class="rounded-full bg-quinta-gold px-3 py-1 text-[10px] font-semibold tracking-[0.1em] whitespace-nowrap text-white uppercase">{{ insignia | escape }}</span>
+    {%- endif -%}
+    {%- if porcentaje > 0 -%}
+      <span class="rounded-full bg-rose-700 px-3 py-1 text-[10px] font-semibold tracking-[0.1em] whitespace-nowrap text-white uppercase">{{ 'grid_productos.discount' | t: percent: porcentaje }}</span>
+    {%- endif -%}
+    {%- if product.available == false -%}
+      <span class="rounded-full bg-white/90 px-3 py-1 text-[10px] font-semibold tracking-[0.1em] whitespace-nowrap text-quinta-umber uppercase">{{ 'grid_productos.sold_out' | t }}</span>
+    {%- endif -%}
+  </div>
+{%- endif -%}

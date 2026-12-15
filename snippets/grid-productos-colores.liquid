@@ -1,0 +1,188 @@
+{% doc %}
+  Swatches de color para la tarjeta del grid. Al elegir color actualiza imagen y
+  enlaces en cliente con ?variant= solamente (sin HTMX ni view=).
+
+  @param {product} product - Producto con variantes
+  @param {string} [label] - Texto sobre los colores
+  @param {string} [color_map] - Mapping "Nombre:#hex", un color por línea
+  @param {string} uid - Identificador único de la tarjeta
+
+  @example
+  {% render 'grid-productos-colores', product: product, label: 'Color:', uid: 'abc-123' %}
+{% enddoc %}
+
+{%- liquid
+  assign opcion_color = blank
+  for option in product.options_with_values
+    assign option_key = option.name | downcase
+    if option_key contains 'color' or option_key contains 'colour'
+      assign opcion_color = option
+      break
+    endif
+  endfor
+  assign variante_inicial = product.selected_or_first_available_variant
+  assign map_lines = color_map | newline_to_br | split: '<br />'
+-%}
+
+{%- unless product.has_only_default_variant or opcion_color == blank -%}
+  {%- assign indice_color = opcion_color.position | minus: 1 -%}
+
+  <fieldset class="m-0 flex min-w-0 flex-col gap-2 border-0 p-0" data-grid-colores>
+    <legend class="sr-only">{{ 'grid_productos.color' | t }}</legend>
+    {%- if label != blank -%}
+      <span class="text-[10px] font-medium tracking-[0.12em] text-quinta-umber/70 uppercase" aria-hidden="true">{{ label | escape }}</span>
+    {%- endif -%}
+
+    <div class="flex flex-wrap gap-2">
+      {%- for option_value in opcion_color.values -%}
+        {%- liquid
+          assign color_name = option_value.name | default: option_value
+          assign disponible = false
+          assign id_color = ''
+          assign imagen_obj = blank
+
+          if option_value.variant
+            assign id_color = option_value.variant.id
+            if option_value.variant.featured_image
+              assign imagen_obj = option_value.variant.featured_image
+            elsif option_value.variant.featured_media and option_value.variant.featured_media.media_type == 'image'
+              assign imagen_obj = option_value.variant.featured_media
+            endif
+          endif
+
+          for variante in product.variants
+            if variante.options[indice_color] == color_name
+              if id_color == blank
+                assign id_color = variante.id
+              endif
+              if imagen_obj == blank and variante.featured_image
+                assign imagen_obj = variante.featured_image
+              endif
+              if imagen_obj == blank and variante.featured_media and variante.featured_media.media_type == 'image'
+                assign imagen_obj = variante.featured_media
+              endif
+              if variante.available
+                assign disponible = true
+                assign id_color = variante.id
+                if variante.featured_image
+                  assign imagen_obj = variante.featured_image
+                elsif variante.featured_media and variante.featured_media.media_type == 'image'
+                  assign imagen_obj = variante.featured_media
+                endif
+              endif
+            endif
+          endfor
+
+          if imagen_obj == blank
+            for image in product.images
+              for linked in image.variants
+                if linked.options[indice_color] == color_name
+                  assign imagen_obj = image
+                  break
+                endif
+              endfor
+              if imagen_obj != blank
+                break
+              endif
+            endfor
+          endif
+
+          if imagen_obj == blank
+            assign color_key = color_name | downcase | strip
+            for image in product.images
+              assign alt_key = image.alt | downcase | strip
+              if alt_key == color_key
+                assign imagen_obj = image
+                break
+              endif
+              if alt_key contains color_key
+                assign imagen_obj = image
+                break
+              endif
+            endfor
+          endif
+
+          if imagen_obj == blank
+            assign imagen_obj = product.featured_image | default: product.images.first
+          endif
+
+          assign imagen_color = ''
+          if imagen_obj
+            assign imagen_color = imagen_obj | image_url: width: 800, height: 1067, crop: 'center'
+          endif
+
+          assign swatch_hex = option_value.swatch.color
+          if swatch_hex == blank
+            assign value_key = color_name | downcase | strip
+            for line in map_lines
+              assign parts = line | split: ':'
+              assign line_key = parts[0] | downcase | strip
+              if line_key == value_key
+                assign swatch_hex = parts[1] | strip
+              endif
+            endfor
+          endif
+          if swatch_hex == blank
+            assign swatch_hex = '#e5ded0'
+          endif
+
+          assign input_id = uid | append: '-color-' | append: forloop.index0
+          assign pdp_url = product.url | append: '?variant=' | append: id_color
+        -%}
+        <label
+          class="relative inline-flex {% if disponible %}cursor-pointer{% else %}cursor-not-allowed{% endif %}"
+          for="{{ input_id }}"
+          title="{{ color_name | escape }}{% unless disponible %} — {{ 'grid_productos.sold_out' | t }}{% endunless %}"
+        >
+          <input
+            id="{{ input_id }}"
+            type="radio"
+            name="color-{{ uid }}"
+            value="{{ color_name | escape }}"
+            class="peer sr-only"
+            data-grid-color
+            data-color="{{ color_name | escape }}"
+            data-url="{{ pdp_url }}"
+            {% if imagen_color != blank %}data-image="{{ imagen_color | escape }}"{% endif %}
+            {% if color_name == variante_inicial.options[indice_color] and disponible %}checked{% endif %}
+            {% unless disponible %}disabled{% endunless %}
+          >
+          <span
+            class="grid-swatch pointer-events-none relative block size-6 rounded-full shadow-[inset_0_0_0_1px_rgba(78,54,41,0.12)] transition-[opacity,box-shadow] peer-checked:shadow-[0_0_0_2px_#fff,0_0_0_4px_#009f9e] peer-focus-visible:shadow-[0_0_0_2px_#fff,0_0_0_4px_#c2a23e]{% unless disponible %} grid-swatch--unavailable{% endunless %}"
+            style="background-color: {{ swatch_hex | escape }};{% if option_value.swatch.image %} background-image: url({{ option_value.swatch.image | image_url: width: 48 }}); background-size: cover; background-position: center;{% endif %}"
+            {% unless disponible %}aria-hidden="true"{% endunless %}
+          ></span>
+          <span class="sr-only">
+            {{- color_name | escape -}}
+            {%- unless disponible %} ({{ 'grid_productos.sold_out' | t }}){% endunless -%}
+          </span>
+        </label>
+      {%- endfor -%}
+    </div>
+  </fieldset>
+{%- endunless -%}
+
+{% stylesheet %}
+  .grid-swatch--unavailable::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background-color: rgba(255, 255, 255, 0.45);
+    pointer-events: none;
+  }
+
+  .grid-swatch--unavailable::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 125%;
+    height: 1.5px;
+    border-radius: 9999px;
+    background-color: #4e3629;
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.85);
+    transform: translate(-50%, -50%) rotate(-45deg);
+    pointer-events: none;
+  }
+{% endstylesheet %}

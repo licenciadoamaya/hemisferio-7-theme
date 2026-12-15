@@ -1,0 +1,15 @@
+{% comment %}
+  Migas de pan de la página de producto (Inicio / Colección / Producto).
+{% endcomment %}
+
+<div class="mx-auto w-full max-w-[var(--page-width)] px-[var(--page-margin)] pt-5 pb-3">
+  {% render 'product-breadcrumb', product: product, collection: collection %}
+</div>
+
+{% schema %}
+{
+  "name": "Migas de producto",
+  "settings": [],
+  "presets": [{ "name": "Migas de producto" }]
+}
+{% endschema %}

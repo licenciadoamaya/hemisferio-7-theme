@@ -1,0 +1,30 @@
+{% doc %}
+  Logo nativo de la tienda (shop.brand.logo) enlazado a la home.
+  Si no hay logo cargado en la configuración de Marca, el enlace muestra solo el nombre
+  de la tienda para que tenga texto accesible.
+
+  @param {string} [loading] - Carga de la imagen: 'eager' (por defecto) o 'lazy'
+
+  @example
+  {% render 'encabezado-logo' %}
+  {% render 'encabezado-logo', loading: 'lazy' %}
+{% enddoc %}
+
+{%- assign loading = loading | default: 'eager' -%}
+
+<a class="inline-flex shrink-0 items-center no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-quinta-umber" href="{{ routes.root_url }}">
+  {% if shop.brand.logo %}
+    {{
+      shop.brand.logo
+      | image_url: width: 240
+      | image_tag:
+        class: 'block h-10! w-auto max-w-[min(100%,12rem)] md:h-[3.25rem]!',
+        loading: loading,
+        widths: '120, 240',
+        sizes: '160px',
+        alt: shop.name | escape
+    }}
+  {% else %}
+    <span class="whitespace-nowrap text-[15px] font-semibold uppercase tracking-[0.2em]">{{ shop.name | escape }}</span>
+  {% endif %}
+</a>

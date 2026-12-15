@@ -1,0 +1,20 @@
+{% doc %}
+  Tira de tres beneficios con icono: envío, cambio fácil y sostenibilidad.
+
+  @example
+  {% render 'product-adition-icons-info' %}
+{% enddoc %}
+
+<ul class="m-0 grid list-none grid-cols-3 gap-3 p-0 text-center">
+  {%- assign items = 'truck:shipping,refresh:exchange,shield:sustainable' | split: ',' -%}
+  {%- for item in items -%}
+    {%- assign parts = item | split: ':' -%}
+    {%- assign title_key = 'product_page.benefits.' | append: parts[1] | append: '_title' -%}
+    <li class="flex flex-col items-center gap-1">
+      <span class="grid size-9 place-items-center rounded-full bg-quinta-sand/60 text-quinta-teal">
+        {% render 'product-icon', name: parts[0], class: 'size-4' %}
+      </span>
+      <span class="text-[11px] leading-4 font-semibold text-quinta-umber">{{ title_key | t }}</span>
+    </li>
+  {%- endfor -%}
+</ul>
