@@ -25,7 +25,7 @@
 
 <div class="flex flex-col gap-3">
   {%- if product.description != blank -%}
-    <details class="group rounded-xl bg-white shadow-[0_2px_6px_-1px_rgba(28,23,18,0.05)]" open>
+    <details class="group rounded-xl bg-white shadow-[0_2px_6px_-1px_rgba(34,30,20,0.05)]" open>
       <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-[11px] font-semibold tracking-[0.08em] text-brand-ink uppercase outline-hidden [&::-webkit-details-marker]:hidden">
         {{ 'product_page.accordions.description' | t }}
         <span class="transition-transform group-open:rotate-45">{% render 'product-icon', name: 'plus', class: 'size-4 text-brand-primary' %}</span>
@@ -35,7 +35,7 @@
   {%- endif -%}
 
   {%- if wash_metafield != blank -%}
-    <details class="group rounded-xl bg-white shadow-[0_2px_6px_-1px_rgba(28,23,18,0.05)]">
+    <details class="group rounded-xl bg-white shadow-[0_2px_6px_-1px_rgba(34,30,20,0.05)]">
       <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-[11px] font-semibold tracking-[0.08em] text-brand-ink uppercase outline-hidden [&::-webkit-details-marker]:hidden">
         {{ 'product_page.accordions.wash' | t }}
         <span class="transition-transform group-open:rotate-45">{% render 'product-icon', name: 'plus', class: 'size-4 text-brand-primary' %}</span>
@@ -48,7 +48,7 @@
 
   {%- comment -%} Guía de cuidados oculta: no se usa por ahora. {%- endcomment -%}
   {%- comment -%}
-  <details class="group rounded-xl bg-white shadow-[0_2px_6px_-1px_rgba(28,23,18,0.05)]">
+  <details class="group rounded-xl bg-white shadow-[0_2px_6px_-1px_rgba(34,30,20,0.05)]">
     <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-[11px] font-semibold tracking-[0.08em] text-brand-ink uppercase outline-hidden [&::-webkit-details-marker]:hidden">
       {{ 'product_page.accordions.care' | t }}
       <span class="transition-transform group-open:rotate-45">{% render 'product-icon', name: 'plus', class: 'size-4 text-brand-primary' %}</span>
@@ -57,7 +57,7 @@
   </details>
   {%- endcomment -%}
 
-  <details class="group rounded-xl bg-white shadow-[0_2px_6px_-1px_rgba(28,23,18,0.05)]">
+  <details class="group rounded-xl bg-white shadow-[0_2px_6px_-1px_rgba(34,30,20,0.05)]">
     <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-[11px] font-semibold tracking-[0.08em] text-brand-ink uppercase outline-hidden [&::-webkit-details-marker]:hidden">
       {{ 'product_page.accordions.shipping' | t }}
       <span class="transition-transform group-open:rotate-45">{% render 'product-icon', name: 'plus', class: 'size-4 text-brand-primary' %}</span>

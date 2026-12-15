@@ -35,6 +35,8 @@
     {% comment %} Favicon, configured in Theme settings > Brand {% endcomment %}
     {%- if settings.favicon != blank -%}
       <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 64 }}">
+    {%- else -%}
+      <link rel="icon" type="image/png" href="{{ 'favicon-hemisferio7.png' | asset_url }}">
     {%- endif -%}
 
     {{ content_for_header }}

@@ -19,11 +19,11 @@
  * snippets/css-variables.liquid con los ajustes del tema (Colores de marca).
  */
 @theme {
-  --color-brand-primary: #836318;       /* Oro antiguo: botones, enlaces, eyebrows */
-  --color-brand-primary-hover: #684e12; /* Oro antiguo oscuro: hover */
-  --color-brand-accent: #c9a24a;        /* Oro champagne: estrellas, insignias, detalles sobre oscuro */
-  --color-brand-ink: #1c1712;           /* Espresso: texto principal y fondos oscuros */
-  --color-brand-muted: #655b4c;         /* Texto secundario */
+  --color-brand-primary: #7d6234;       /* Oro antiguo: botones, enlaces, eyebrows */
+  --color-brand-primary-hover: #634d27; /* Oro antiguo oscuro: hover */
+  --color-brand-accent: #ab803d;        /* Oro del logo: estrellas, insignias, detalles */
+  --color-brand-ink: #221e14;           /* Espresso oliva: texto y fondos oscuros */
+  --color-brand-muted: #5f5839;         /* Bronce oliva del wordmark: texto secundario */
   --color-brand-surface: #f2e9d8;       /* Champagne: tarjetas y superficies */
   --color-brand-cream: #f6efe1;         /* Crema: footer y campos */
   --color-brand-line: #e4d8c0;          /* Bordes y divisores */

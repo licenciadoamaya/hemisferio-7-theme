@@ -9,10 +9,10 @@
   {% render 'cart-cantidad', quantity: item.quantity, title: item.product.title %}
 {% enddoc %}
 
-<div class="flex h-9 items-center rounded-full bg-white shadow-[0_2px_6px_-1px_rgba(28,23,18,0.06)]">
+<div class="flex h-9 items-center rounded-full bg-white shadow-[0_2px_6px_-1px_rgba(34,30,20,0.06)]">
   <button
     type="button"
-    class="grid size-9 cursor-pointer place-items-center border-0 bg-transparent p-0 text-brand-ink outline-hidden focus-visible:shadow-[0_0_0_3px_rgba(131,99,24,0.35)] rounded-full"
+    class="grid size-9 cursor-pointer place-items-center border-0 bg-transparent p-0 text-brand-ink outline-hidden focus-visible:shadow-[0_0_0_3px_rgba(125,98,52,0.35)] rounded-full"
     data-qty-step="-1"
     aria-label="{{ 'cart_page.decrease' | t: title: title }}"
   >
@@ -30,7 +30,7 @@
   >
   <button
     type="button"
-    class="grid size-9 cursor-pointer place-items-center border-0 bg-transparent p-0 text-brand-ink outline-hidden focus-visible:shadow-[0_0_0_3px_rgba(131,99,24,0.35)] rounded-full"
+    class="grid size-9 cursor-pointer place-items-center border-0 bg-transparent p-0 text-brand-ink outline-hidden focus-visible:shadow-[0_0_0_3px_rgba(125,98,52,0.35)] rounded-full"
     data-qty-step="1"
     aria-label="{{ 'cart_page.increase' | t: title: title }}"
   >

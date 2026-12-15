@@ -82,7 +82,7 @@
       {
         "type": "color",
         "id": "foreground_color",
-        "default": "#1C1712",
+        "default": "#221E14",
         "label": "t:labels.foreground"
       },
       {
@@ -92,31 +92,31 @@
       {
         "type": "color",
         "id": "color_brand_primary",
-        "default": "#836318",
+        "default": "#7D6234",
         "label": "t:labels.color_brand_primary"
       },
       {
         "type": "color",
         "id": "color_brand_primary_hover",
-        "default": "#684E12",
+        "default": "#634D27",
         "label": "t:labels.color_brand_primary_hover"
       },
       {
         "type": "color",
         "id": "color_brand_accent",
-        "default": "#C9A24A",
+        "default": "#AB803D",
         "label": "t:labels.color_brand_accent"
       },
       {
         "type": "color",
         "id": "color_brand_ink",
-        "default": "#1C1712",
+        "default": "#221E14",
         "label": "t:labels.color_brand_ink"
       },
       {
         "type": "color",
         "id": "color_brand_muted",
-        "default": "#655B4C",
+        "default": "#5F5839",
         "label": "t:labels.color_brand_muted"
       },
       {

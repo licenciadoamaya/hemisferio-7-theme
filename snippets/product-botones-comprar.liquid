@@ -53,7 +53,7 @@
     >
       {{- 'product_page.quantity' | t -}}
     </label>
-    <div class="flex h-12 shrink-0 items-center rounded-lg bg-white shadow-[0_2px_6px_-1px_rgba(28,23,18,0.05)]">
+    <div class="flex h-12 shrink-0 items-center rounded-lg bg-white shadow-[0_2px_6px_-1px_rgba(34,30,20,0.05)]">
       <button
         type="button"
         class="grid size-10 cursor-pointer place-items-center border-0 bg-transparent text-brand-ink outline-hidden"
@@ -89,7 +89,7 @@
       href="{{ whatsapp_url | replace: '__CANTIDAD__', '1' }}"
       target="_blank"
       rel="noopener noreferrer"
-      class="flex h-12 items-center justify-center gap-2 rounded-lg bg-brand-primary px-6 text-[13px] font-semibold tracking-[0.08em] text-white uppercase no-underline outline-hidden transition-colors hover:bg-brand-primary-hover focus-visible:shadow-[0_0_0_3px_rgba(131,99,24,0.35)]"
+      class="flex h-12 items-center justify-center gap-2 rounded-lg bg-brand-primary px-6 text-[13px] font-semibold tracking-[0.08em] text-white uppercase no-underline outline-hidden transition-colors hover:bg-brand-primary-hover focus-visible:shadow-[0_0_0_3px_rgba(125,98,52,0.35)]"
       data-whatsapp-buy
       data-whatsapp-url="{{ whatsapp_url | escape }}"
     >
@@ -100,7 +100,7 @@
 
   <button
     type="submit"
-    class="flex h-12 cursor-pointer items-center justify-center gap-2 rounded-lg px-6 [font-family:inherit] text-[13px] font-semibold tracking-[0.08em] uppercase outline-hidden transition-colors disabled:cursor-not-allowed disabled:opacity-50 {% if compra_whatsapp %}border border-brand-ink/30 bg-transparent text-brand-ink hover:bg-brand-surface/60 focus-visible:shadow-[0_0_0_3px_rgba(28,23,18,0.2)]{% else %}border-0 bg-brand-primary text-white hover:bg-brand-primary-hover focus-visible:shadow-[0_0_0_3px_rgba(131,99,24,0.35)]{% endif %}"
+    class="flex h-12 cursor-pointer items-center justify-center gap-2 rounded-lg px-6 [font-family:inherit] text-[13px] font-semibold tracking-[0.08em] uppercase outline-hidden transition-colors disabled:cursor-not-allowed disabled:opacity-50 {% if compra_whatsapp %}border border-brand-ink/30 bg-transparent text-brand-ink hover:bg-brand-surface/60 focus-visible:shadow-[0_0_0_3px_rgba(34,30,20,0.2)]{% else %}border-0 bg-brand-primary text-white hover:bg-brand-primary-hover focus-visible:shadow-[0_0_0_3px_rgba(125,98,52,0.35)]{% endif %}"
     {% unless variant.available %}disabled{% endunless %}
   >
     {% render 'product-icon', name: 'bag', class: 'size-4' %}
