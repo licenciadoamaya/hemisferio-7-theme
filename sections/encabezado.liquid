@@ -3,6 +3,7 @@
     <div class="encabezado__marca order-1 flex items-center gap-1.5 md:gap-2">
       {% render 'encabezado-menu',
         menu: section.settings.menu,
+        usar_mock: section.settings.menu_mock,
         parte: 'toggle'
       %}
       {% render 'encabezado-logo' %}
@@ -24,6 +25,7 @@
 
   {% render 'encabezado-menu',
     menu: section.settings.menu,
+    usar_mock: section.settings.menu_mock,
     whatsapp_number: section.settings.whatsapp_number,
     extra_menu: section.settings.menu_adicional,
     extra_menu_label: section.settings.menu_adicional_texto,
@@ -58,6 +60,13 @@
       "id": "menu",
       "label": "t:labels.menu",
       "default": "main-menu"
+    },
+    {
+      "type": "checkbox",
+      "id": "menu_mock",
+      "label": "Usar menú de ejemplo (temporal)",
+      "info": "Muestra Ropa, Joyería y Accesorios fijos en el código en lugar del menú de la tienda.",
+      "default": true
     },
     {
       "type": "link_list",

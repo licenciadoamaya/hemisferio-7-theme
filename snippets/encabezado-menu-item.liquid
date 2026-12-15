@@ -5,22 +5,47 @@
   @param {string} menu_id - Identificador único del menú para ids ARIA
   @param {number} level - Nivel de anidación (1–3)
   @param {number|string} index - Índice del ítem en su nivel
+  @param {string} [mock_title] - Título en el menú de ejemplo (temporal); reemplaza a `link`
+  @param {string} [mock_url] - URL en el menú de ejemplo (temporal)
+  @param {string} [mock_children] - Hijos del menú de ejemplo: "Título=handle;…" (temporal)
 
   @example
   {% render 'encabezado-menu-item', link: link, menu_id: 'main-menu', level: 1, index: forloop.index %}
 {% enddoc %}
 
 {% liquid
+  assign is_mock = false
+  if mock_title != blank
+    assign is_mock = true
+  endif
+
+  if is_mock
+    assign item_title = mock_title
+    assign item_url = mock_url
+    assign item_current = false
+    if request.path == mock_url
+      assign item_current = true
+    endif
+  else
+    assign item_title = link.title
+    assign item_url = link.url
+    assign item_current = link.current
+  endif
+
   assign has_children = false
-  if link.links.size > 0
-    if level < 3
+  if level < 3
+    if is_mock
+      if mock_children != blank
+        assign has_children = true
+      endif
+    elsif link.links.size > 0
       assign has_children = true
     endif
   endif
 
   assign submenu_open = false
   if has_children
-    if link.child_active
+    if is_mock == false and link.child_active
       assign submenu_open = true
     endif
   endif
@@ -44,12 +69,12 @@
   <div class="flex items-center gap-1 px-3">
     <a
       class="{{ link_class }}"
-      href="{{ link.url }}"
-      {% if link.current %}
+      href="{{ item_url }}"
+      {% if item_current %}
         aria-current="page"
       {% endif %}
     >
-      {{- link.title | escape -}}
+      {{- item_title | escape -}}
     </a>
 
     {% if has_children %}
@@ -57,11 +82,11 @@
         type="button"
         class="inline-flex h-10 w-10 shrink-0 items-center justify-center border-0 bg-transparent p-0 text-brand-ink shadow-none transition-transform duration-200 hover:text-brand-primary focus-visible:outline-none motion-reduce:transition-none{% if submenu_open %} rotate-180{% endif %}"
         data-submenu-toggle
-        data-label-expand="{{ 'encabezado.menu.expand' | t: title: link.title | escape }}"
-        data-label-collapse="{{ 'encabezado.menu.collapse' | t: title: link.title | escape }}"
+        data-label-expand="{{ 'encabezado.menu.expand' | t: title: item_title | escape }}"
+        data-label-collapse="{{ 'encabezado.menu.collapse' | t: title: item_title | escape }}"
         aria-expanded="{% if submenu_open %}true{% else %}false{% endif %}"
         aria-controls="{{ panel_id }}"
-        aria-label="{% if submenu_open %}{{ 'encabezado.menu.collapse' | t: title: link.title }}{% else %}{{ 'encabezado.menu.expand' | t: title: link.title }}{% endif %}"
+        aria-label="{% if submenu_open %}{{ 'encabezado.menu.collapse' | t: title: item_title }}{% else %}{{ 'encabezado.menu.expand' | t: title: item_title }}{% endif %}"
       >
         <svg class="size-4" viewBox="0 0 16 16" fill="none" aria-hidden="true">
           <path
@@ -84,18 +109,37 @@
       {% unless submenu_open %}hidden{% endunless %}
       data-submenu
     >
-      {% for child_link in link.links %}
-        {% liquid
-          assign child_index = index | append: '-' | append: forloop.index
-          assign next_level = level | plus: 1
-        %}
-        {% render 'encabezado-menu-item',
-          link: child_link,
-          menu_id: menu_id,
-          level: next_level,
-          index: child_index
-        %}
-      {% endfor %}
+      {% if is_mock %}
+        {% assign mock_list = mock_children | split: ';' %}
+        {% for mock_child in mock_list %}
+          {% liquid
+            assign child_index = index | append: '-' | append: forloop.index
+            assign next_level = level | plus: 1
+            assign mock_pair = mock_child | split: '='
+            assign mock_child_url = routes.collections_url | append: '/' | append: mock_pair[1]
+          %}
+          {% render 'encabezado-menu-item',
+            mock_title: mock_pair[0],
+            mock_url: mock_child_url,
+            menu_id: menu_id,
+            level: next_level,
+            index: child_index
+          %}
+        {% endfor %}
+      {% else %}
+        {% for child_link in link.links %}
+          {% liquid
+            assign child_index = index | append: '-' | append: forloop.index
+            assign next_level = level | plus: 1
+          %}
+          {% render 'encabezado-menu-item',
+            link: child_link,
+            menu_id: menu_id,
+            level: next_level,
+            index: child_index
+          %}
+        {% endfor %}
+      {% endif %}
     </ul>
   {% endif %}
 </li>

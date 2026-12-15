@@ -14,12 +14,23 @@
   @param {string} [feature_2_eyebrow] - Etiqueta promo 2
   @param {string} [feature_2_title] - Título promo 2
   @param {string} [feature_2_link] - URL promo 2
+  @param {boolean} [usar_mock] - Usa el menú de ejemplo fijo (temporal) en lugar de `menu`
 
   @example
   {% render 'encabezado-menu', menu: section.settings.menu, parte: 'toggle' %}
 {% enddoc %}
 
-{% if menu.links.size > 0 %}
+{% comment %}
+  Menú de ejemplo TEMPORAL. Formato: categorías separadas por "#",
+  "Título=handle>hijos", hijos "Título=handle" separados por ";".
+  Los handles apuntan a /collections/<handle> (pueden no existir aún).
+  Quitar cuando el menú real exista en Admin → Navegación.
+{% endcomment %}
+{% capture mock_menu -%}
+  Ropa=ropa>Ver toda la ropa=ropa;Vestidos=vestidos;Blusas y camisas=blusas-y-camisas;Pantalones=pantalones;Faldas y faldas pantalón=faldas-y-faldas-pantalon;Conjuntos=conjuntos;Enterizos=enterizos;Tops=tops;Suéteres y chalecos=sueteres-y-chalecos#Joyería=joyeria>Ver toda la joyería=joyeria;Aretes=aretes;Collares=collares;Anillos=anillos;Pulseras=pulseras;Sets de joyería=sets-de-joyeria#Accesorios=accesorios>Ver todos los accesorios=accesorios;Cinturones y correas=cinturones-y-correas
+{%- endcapture %}
+
+{% if menu.links.size > 0 or usar_mock %}
   {% assign menu_id = menu.handle | default: 'main-menu' | handleize %}
   {% assign parte = parte | default: 'all' %}
 
@@ -76,20 +87,50 @@
 
           <nav class="min-w-0 flex-1" aria-label="{{ 'encabezado.menu.label' | t }}">
             <ul class="m-0 flex list-none flex-wrap items-stretch gap-x-8 p-0" role="list">
-              {% for link in menu.links %}
+              {% liquid
+                if usar_mock
+                  assign nav_items = mock_menu | split: '#'
+                else
+                  assign nav_items = menu.links
+                endif
+              %}
+              {% for link in nav_items %}
+                {% liquid
+                  if usar_mock
+                    assign mock_parts = link | split: '>'
+                    assign mock_head = mock_parts[0] | split: '='
+                    assign item_title = mock_head[0]
+                    assign item_url = routes.collections_url | append: '/' | append: mock_head[1]
+                    assign item_children = mock_parts[1]
+                    assign item_has_children = true
+                    assign item_current = false
+                    if request.path == item_url
+                      assign item_current = true
+                    endif
+                  else
+                    assign item_title = link.title
+                    assign item_url = link.url
+                    assign item_children = blank
+                    assign item_has_children = false
+                    if link.links.size > 0
+                      assign item_has_children = true
+                    endif
+                    assign item_current = link.current
+                  endif
+                %}
                 <li class="group/nav static flex shrink-0 items-stretch">
                   <a
                     class="relative inline-flex items-center gap-1 whitespace-nowrap py-4 text-[13px] uppercase tracking-[0.12em] text-brand-ink no-underline transition-colors duration-200 hover:text-brand-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-primary aria-[current=page]:text-brand-primary after:absolute after:inset-x-0 after:bottom-3 after:h-px after:origin-left after:scale-x-0 after:bg-current after:transition-transform after:duration-300 hover:after:scale-x-100 aria-[current=page]:after:scale-x-100 group-hover/nav:after:scale-x-100 group-focus-within/nav:after:scale-x-100 motion-reduce:after:transition-none"
-                    href="{{ link.url }}"
-                    {% if link.current %}
+                    href="{{ item_url }}"
+                    {% if item_current %}
                       aria-current="page"
                     {% endif %}
-                    {% if link.links.size > 0 %}
+                    {% if item_has_children %}
                       aria-haspopup="true"
                     {% endif %}
                   >
-                    {{- link.title | escape -}}
-                    {% if link.links.size > 0 %}
+                    {{- item_title | escape -}}
+                    {% if item_has_children %}
                       <svg
                         class="size-3.5 opacity-70 transition-transform duration-200 group-hover/nav:rotate-180 group-focus-within/nav:rotate-180 motion-reduce:transition-none"
                         viewBox="0 0 16 16"
@@ -101,9 +142,11 @@
                     {% endif %}
                   </a>
 
-                  {% if link.links.size > 0 %}
+                  {% if item_has_children %}
                     {% render 'encabezado-mega-panel',
                       link: link,
+                      mock_url: item_url,
+                      mock_children: item_children,
                       feature_1_image: feature_1_image,
                       feature_1_eyebrow: feature_1_eyebrow,
                       feature_1_title: feature_1_title,
@@ -161,14 +204,33 @@
 
         <nav class="min-h-0 flex-1 overflow-y-auto overscroll-contain px-2 py-1" aria-label="{{ 'encabezado.menu.label' | t }}">
           <ul class="m-0 list-none p-0" role="list">
-            {% for link in menu.links %}
-              {% render 'encabezado-menu-item',
-                link: link,
-                menu_id: menu_id,
-                level: 1,
-                index: forloop.index
-              %}
-            {% endfor %}
+            {% if usar_mock %}
+              {% assign mock_items = mock_menu | split: '#' %}
+              {% for mock_item in mock_items %}
+                {% liquid
+                  assign mock_parts = mock_item | split: '>'
+                  assign mock_head = mock_parts[0] | split: '='
+                  assign mock_url = routes.collections_url | append: '/' | append: mock_head[1]
+                %}
+                {% render 'encabezado-menu-item',
+                  mock_title: mock_head[0],
+                  mock_url: mock_url,
+                  mock_children: mock_parts[1],
+                  menu_id: menu_id,
+                  level: 1,
+                  index: forloop.index
+                %}
+              {% endfor %}
+            {% else %}
+              {% for link in menu.links %}
+                {% render 'encabezado-menu-item',
+                  link: link,
+                  menu_id: menu_id,
+                  level: 1,
+                  index: forloop.index
+                %}
+              {% endfor %}
+            {% endif %}
 
             {% if has_extra_menu %}
               <li class="m-0">
