@@ -61,6 +61,8 @@
     "color_brand_cream": "Footer and fields",
     "color_brand_line": "Borders",
     "color_brand_canvas": "Page background",
+    "color_brand_sale": "Sale price",
+    "color_brand_promo": "Promo bar",
     "alignment": "Alignment",
     "background": "Background",
     "favicon": "Favicon",

@@ -47,16 +47,18 @@
     --blur-md: 12px;
     --default-transition-duration: 150ms;
     --default-transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
-    --color-brand-primary: #7d6234;
-    --color-brand-primary-hover: #634d27;
-    --color-brand-accent: #ab803d;
-    --color-brand-ink: #221e14;
-    --color-brand-muted: #5f5839;
-    --color-brand-surface: #f2e9d8;
-    --color-brand-cream: #f6efe1;
-    --color-brand-line: #e4d8c0;
-    --color-brand-canvas: #fbf8f2;
-    --font-display: "Playfair Display", Georgia, serif;
+    --color-brand-primary: #121212;
+    --color-brand-primary-hover: #000000;
+    --color-brand-accent: #7d6234;
+    --color-brand-ink: #121212;
+    --color-brand-muted: #5b5b5b;
+    --color-brand-surface: #f4f4f4;
+    --color-brand-cream: #ffffff;
+    --color-brand-line: #c7c7c7;
+    --color-brand-canvas: #ffffff;
+    --color-brand-sale: #a70000;
+    --color-brand-promo: #7d6234;
+    --font-display: "Archivo", "Helvetica Neue", Arial, sans-serif;
   }
 }
 @layer utilities {
@@ -943,7 +945,7 @@
     border-color: rgba(34,30,20,0.12);
   }
   .border-brand-accent\/60 {
-    border-color: color-mix(in srgb, #ab803d 60%, transparent);
+    border-color: color-mix(in srgb, #7d6234 60%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
       border-color: color-mix(in oklab, var(--color-brand-accent) 60%, transparent);
     }
@@ -952,31 +954,31 @@
     border-color: var(--color-brand-ink);
   }
   .border-brand-ink\/10 {
-    border-color: color-mix(in srgb, #221e14 10%, transparent);
+    border-color: color-mix(in srgb, #121212 10%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
       border-color: color-mix(in oklab, var(--color-brand-ink) 10%, transparent);
     }
   }
   .border-brand-ink\/15 {
-    border-color: color-mix(in srgb, #221e14 15%, transparent);
+    border-color: color-mix(in srgb, #121212 15%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
       border-color: color-mix(in oklab, var(--color-brand-ink) 15%, transparent);
     }
   }
   .border-brand-ink\/20 {
-    border-color: color-mix(in srgb, #221e14 20%, transparent);
+    border-color: color-mix(in srgb, #121212 20%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
       border-color: color-mix(in oklab, var(--color-brand-ink) 20%, transparent);
     }
   }
   .border-brand-ink\/30 {
-    border-color: color-mix(in srgb, #221e14 30%, transparent);
+    border-color: color-mix(in srgb, #121212 30%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
       border-color: color-mix(in oklab, var(--color-brand-ink) 30%, transparent);
     }
   }
   .border-brand-ink\/40 {
-    border-color: color-mix(in srgb, #221e14 40%, transparent);
+    border-color: color-mix(in srgb, #121212 40%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
       border-color: color-mix(in oklab, var(--color-brand-ink) 40%, transparent);
     }
@@ -988,7 +990,7 @@
     border-color: var(--color-brand-primary);
   }
   .border-brand-primary\/30 {
-    border-color: color-mix(in srgb, #7d6234 30%, transparent);
+    border-color: color-mix(in srgb, #121212 30%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
       border-color: color-mix(in oklab, var(--color-brand-primary) 30%, transparent);
     }
@@ -1024,7 +1026,7 @@
     background-color: var(--color-brand-canvas);
   }
   .bg-brand-canvas\/95 {
-    background-color: color-mix(in srgb, #fbf8f2 95%, transparent);
+    background-color: color-mix(in srgb, #ffffff 95%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
       background-color: color-mix(in oklab, var(--color-brand-canvas) 95%, transparent);
     }
@@ -1036,25 +1038,25 @@
     background-color: var(--color-brand-ink);
   }
   .bg-brand-ink\/5 {
-    background-color: color-mix(in srgb, #221e14 5%, transparent);
+    background-color: color-mix(in srgb, #121212 5%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
       background-color: color-mix(in oklab, var(--color-brand-ink) 5%, transparent);
     }
   }
   .bg-brand-ink\/10 {
-    background-color: color-mix(in srgb, #221e14 10%, transparent);
+    background-color: color-mix(in srgb, #121212 10%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
       background-color: color-mix(in oklab, var(--color-brand-ink) 10%, transparent);
     }
   }
   .bg-brand-ink\/20 {
-    background-color: color-mix(in srgb, #221e14 20%, transparent);
+    background-color: color-mix(in srgb, #121212 20%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
       background-color: color-mix(in oklab, var(--color-brand-ink) 20%, transparent);
     }
   }
   .bg-brand-ink\/25 {
-    background-color: color-mix(in srgb, #221e14 25%, transparent);
+    background-color: color-mix(in srgb, #121212 25%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
       background-color: color-mix(in oklab, var(--color-brand-ink) 25%, transparent);
     }
@@ -1063,7 +1065,7 @@
     background-color: var(--color-brand-primary);
   }
   .bg-brand-primary\/10 {
-    background-color: color-mix(in srgb, #7d6234 10%, transparent);
+    background-color: color-mix(in srgb, #121212 10%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
       background-color: color-mix(in oklab, var(--color-brand-primary) 10%, transparent);
     }
@@ -1072,31 +1074,31 @@
     background-color: var(--color-brand-surface);
   }
   .bg-brand-surface\/35 {
-    background-color: color-mix(in srgb, #f2e9d8 35%, transparent);
+    background-color: color-mix(in srgb, #f4f4f4 35%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
       background-color: color-mix(in oklab, var(--color-brand-surface) 35%, transparent);
     }
   }
   .bg-brand-surface\/40 {
-    background-color: color-mix(in srgb, #f2e9d8 40%, transparent);
+    background-color: color-mix(in srgb, #f4f4f4 40%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
       background-color: color-mix(in oklab, var(--color-brand-surface) 40%, transparent);
     }
   }
   .bg-brand-surface\/50 {
-    background-color: color-mix(in srgb, #f2e9d8 50%, transparent);
+    background-color: color-mix(in srgb, #f4f4f4 50%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
       background-color: color-mix(in oklab, var(--color-brand-surface) 50%, transparent);
     }
   }
   .bg-brand-surface\/60 {
-    background-color: color-mix(in srgb, #f2e9d8 60%, transparent);
+    background-color: color-mix(in srgb, #f4f4f4 60%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
       background-color: color-mix(in oklab, var(--color-brand-surface) 60%, transparent);
     }
   }
   .bg-brand-surface\/70 {
-    background-color: color-mix(in srgb, #f2e9d8 70%, transparent);
+    background-color: color-mix(in srgb, #f4f4f4 70%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
       background-color: color-mix(in oklab, var(--color-brand-surface) 70%, transparent);
     }
@@ -1586,49 +1588,49 @@
     color: var(--color-brand-ink) !important;
   }
   .text-brand-ink\/20 {
-    color: color-mix(in srgb, #221e14 20%, transparent);
+    color: color-mix(in srgb, #121212 20%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
       color: color-mix(in oklab, var(--color-brand-ink) 20%, transparent);
     }
   }
   .text-brand-ink\/40 {
-    color: color-mix(in srgb, #221e14 40%, transparent);
+    color: color-mix(in srgb, #121212 40%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
       color: color-mix(in oklab, var(--color-brand-ink) 40%, transparent);
     }
   }
   .text-brand-ink\/50 {
-    color: color-mix(in srgb, #221e14 50%, transparent);
+    color: color-mix(in srgb, #121212 50%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
       color: color-mix(in oklab, var(--color-brand-ink) 50%, transparent);
     }
   }
   .text-brand-ink\/55 {
-    color: color-mix(in srgb, #221e14 55%, transparent);
+    color: color-mix(in srgb, #121212 55%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
       color: color-mix(in oklab, var(--color-brand-ink) 55%, transparent);
     }
   }
   .text-brand-ink\/60 {
-    color: color-mix(in srgb, #221e14 60%, transparent);
+    color: color-mix(in srgb, #121212 60%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
       color: color-mix(in oklab, var(--color-brand-ink) 60%, transparent);
     }
   }
   .text-brand-ink\/70 {
-    color: color-mix(in srgb, #221e14 70%, transparent);
+    color: color-mix(in srgb, #121212 70%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
       color: color-mix(in oklab, var(--color-brand-ink) 70%, transparent);
     }
   }
   .text-brand-ink\/75 {
-    color: color-mix(in srgb, #221e14 75%, transparent);
+    color: color-mix(in srgb, #121212 75%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
       color: color-mix(in oklab, var(--color-brand-ink) 75%, transparent);
     }
   }
   .text-brand-ink\/80 {
-    color: color-mix(in srgb, #221e14 80%, transparent);
+    color: color-mix(in srgb, #121212 80%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
       color: color-mix(in oklab, var(--color-brand-ink) 80%, transparent);
     }
@@ -1713,10 +1715,6 @@
   .opacity-100 {
     opacity: 100%;
   }
-  .shadow {
-    --tw-shadow: 0 1px 3px 0 var(--tw-shadow-color, rgb(0 0 0 / 0.1)), 0 1px 2px -1px var(--tw-shadow-color, rgb(0 0 0 / 0.1));
-    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
-  }
   .shadow-2xl {
     --tw-shadow: 0 25px 50px -12px var(--tw-shadow-color, rgb(0 0 0 / 0.25));
     box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
@@ -1771,10 +1769,6 @@
   }
   .shadow-none {
     --tw-shadow: 0 0 #0000;
-    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
-  }
-  .ring {
-    --tw-ring-shadow: var(--tw-ring-inset,) 0 0 0 calc(1px + var(--tw-ring-offset-width)) var(--tw-ring-color, currentcolor);
     box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
   }
   .outline-hidden {
@@ -1970,7 +1964,7 @@
     background-color: var(--color-brand-primary);
   }
   .peer-checked\:bg-brand-primary\/10:is(:where(.peer):checked ~ *) {
-    background-color: color-mix(in srgb, #7d6234 10%, transparent);
+    background-color: color-mix(in srgb, #121212 10%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
       background-color: color-mix(in oklab, var(--color-brand-primary) 10%, transparent);
     }
@@ -2012,7 +2006,7 @@
     cursor: not-allowed;
   }
   .peer-disabled\:text-brand-ink\/40:is(:where(.peer):disabled ~ *) {
-    color: color-mix(in srgb, #221e14 40%, transparent);
+    color: color-mix(in srgb, #121212 40%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
       color: color-mix(in oklab, var(--color-brand-ink) 40%, transparent);
     }
@@ -2040,19 +2034,19 @@
     content: none;
   }
   .placeholder\:text-brand-ink\/40::placeholder {
-    color: color-mix(in srgb, #221e14 40%, transparent);
+    color: color-mix(in srgb, #121212 40%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
       color: color-mix(in oklab, var(--color-brand-ink) 40%, transparent);
     }
   }
   .placeholder\:text-brand-ink\/45::placeholder {
-    color: color-mix(in srgb, #221e14 45%, transparent);
+    color: color-mix(in srgb, #121212 45%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
       color: color-mix(in oklab, var(--color-brand-ink) 45%, transparent);
     }
   }
   .placeholder\:text-brand-ink\/50::placeholder {
-    color: color-mix(in srgb, #221e14 50%, transparent);
+    color: color-mix(in srgb, #121212 50%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
       color: color-mix(in oklab, var(--color-brand-ink) 50%, transparent);
     }
@@ -2061,25 +2055,25 @@
     color: var(--color-brand-muted);
   }
   .placeholder\:text-brand-muted\/70::placeholder {
-    color: color-mix(in srgb, #5f5839 70%, transparent);
+    color: color-mix(in srgb, #5b5b5b 70%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
       color: color-mix(in oklab, var(--color-brand-muted) 70%, transparent);
     }
   }
   .backdrop\:bg-brand-ink\/50::backdrop {
-    background-color: color-mix(in srgb, #221e14 50%, transparent);
+    background-color: color-mix(in srgb, #121212 50%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
       background-color: color-mix(in oklab, var(--color-brand-ink) 50%, transparent);
     }
   }
   .backdrop\:bg-brand-ink\/60::backdrop {
-    background-color: color-mix(in srgb, #221e14 60%, transparent);
+    background-color: color-mix(in srgb, #121212 60%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
       background-color: color-mix(in oklab, var(--color-brand-ink) 60%, transparent);
     }
   }
   .backdrop\:bg-brand-ink\/80::backdrop {
-    background-color: color-mix(in srgb, #221e14 80%, transparent);
+    background-color: color-mix(in srgb, #121212 80%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
       background-color: color-mix(in oklab, var(--color-brand-ink) 80%, transparent);
     }
@@ -2141,7 +2135,7 @@
     border-bottom-width: 0px;
   }
   .open\:bg-brand-surface\/70:is([open], :popover-open, :open) {
-    background-color: color-mix(in srgb, #f2e9d8 70%, transparent);
+    background-color: color-mix(in srgb, #f4f4f4 70%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
       background-color: color-mix(in oklab, var(--color-brand-surface) 70%, transparent);
     }
@@ -2163,7 +2157,7 @@
       border-color: var(--color-brand-ink);
     }
     .hover\:border-brand-ink\/40:hover {
-      border-color: color-mix(in srgb, #221e14 40%, transparent);
+      border-color: color-mix(in srgb, #121212 40%, transparent);
     }
     @supports (color: color-mix(in lab, red, red)) {
       .hover\:border-brand-ink\/40:hover {
@@ -2180,7 +2174,7 @@
       background-color: var(--color-brand-ink);
     }
     .hover\:bg-brand-ink\/85:hover {
-      background-color: color-mix(in srgb, #221e14 85%, transparent);
+      background-color: color-mix(in srgb, #121212 85%, transparent);
     }
     @supports (color: color-mix(in lab, red, red)) {
       .hover\:bg-brand-ink\/85:hover {
@@ -2194,7 +2188,7 @@
       background-color: var(--color-brand-primary-hover);
     }
     .hover\:bg-brand-primary\/20:hover {
-      background-color: color-mix(in srgb, #7d6234 20%, transparent);
+      background-color: color-mix(in srgb, #121212 20%, transparent);
     }
     @supports (color: color-mix(in lab, red, red)) {
       .hover\:bg-brand-primary\/20:hover {
@@ -2205,7 +2199,7 @@
       background-color: var(--color-brand-surface);
     }
     .hover\:bg-brand-surface\/60:hover {
-      background-color: color-mix(in srgb, #f2e9d8 60%, transparent);
+      background-color: color-mix(in srgb, #f4f4f4 60%, transparent);
     }
     @supports (color: color-mix(in lab, red, red)) {
       .hover\:bg-brand-surface\/60:hover {
@@ -2269,7 +2263,7 @@
     box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
   }
   .focus\:ring-brand-primary\/30:focus {
-    --tw-ring-color: color-mix(in srgb, #7d6234 30%, transparent);
+    --tw-ring-color: color-mix(in srgb, #121212 30%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
       --tw-ring-color: color-mix(in oklab, var(--color-brand-primary) 30%, transparent);
     }
@@ -2281,7 +2275,7 @@
     scale: var(--tw-scale-x) var(--tw-scale-y);
   }
   .focus-visible\:border-brand-ink\/40:focus-visible {
-    border-color: color-mix(in srgb, #221e14 40%, transparent);
+    border-color: color-mix(in srgb, #121212 40%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
       border-color: color-mix(in oklab, var(--color-brand-ink) 40%, transparent);
     }
@@ -2356,7 +2350,7 @@
     cursor: not-allowed;
   }
   .disabled\:bg-brand-ink\/30:disabled {
-    background-color: color-mix(in srgb, #221e14 30%, transparent);
+    background-color: color-mix(in srgb, #121212 30%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
       background-color: color-mix(in oklab, var(--color-brand-ink) 30%, transparent);
     }

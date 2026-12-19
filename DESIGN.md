@@ -1,222 +1,194 @@
 ---
-name: Mediterranean Organic Boutique
+name: Hemisferio 7 — Monocromo editorial
+reference: Estructura y ritmo inspirados en tiendas de moda europeas de corte editorial (rejilla a sangre, mayúsculas, cero adornos). La identidad (logo, oro de marca, textos) es siempre Hemisferio 7.
 colors:
-  surface: '#fff8f6'
-  surface-dim: '#f8d2c0'
-  surface-bright: '#fff8f6'
-  surface-container-lowest: '#ffffff'
-  surface-container-low: '#fff1eb'
-  surface-container: '#ffeae0'
-  surface-container-high: '#ffe2d5'
-  surface-container-highest: '#ffdbca'
-  on-surface: '#2a170c'
-  on-surface-variant: '#3d4949'
-  inverse-surface: '#422b1f'
-  inverse-on-surface: '#ffede5'
-  outline: '#6d7a79'
-  outline-variant: '#bcc9c8'
-  surface-tint: '#006a69'
-  primary: '#006766'
-  on-primary: '#ffffff'
-  primary-container: '#008281'
-  on-primary-container: '#f3fffe'
-  inverse-primary: '#60d8d7'
-  secondary: '#735c00'
-  on-secondary: '#ffffff'
-  secondary-container: '#feda6f'
-  on-secondary-container: '#765e00'
-  tertiary: '#605c51'
-  on-tertiary: '#ffffff'
-  tertiary-container: '#797469'
-  on-tertiary-container: '#fffbff'
-  error: '#ba1a1a'
-  on-error: '#ffffff'
-  error-container: '#ffdad6'
-  on-error-container: '#93000a'
-  primary-fixed: '#7ff5f3'
-  primary-fixed-dim: '#60d8d7'
-  on-primary-fixed: '#002020'
-  on-primary-fixed-variant: '#00504f'
-  secondary-fixed: '#ffe088'
-  secondary-fixed-dim: '#e6c35c'
-  on-secondary-fixed: '#241a00'
-  on-secondary-fixed-variant: '#574500'
-  tertiary-fixed: '#e9e2d4'
-  tertiary-fixed-dim: '#ccc6b8'
-  on-tertiary-fixed: '#1e1b13'
-  on-tertiary-fixed-variant: '#4a463c'
-  background: '#fff8f6'
-  on-background: '#2a170c'
-  surface-variant: '#ffdbca'
+  ink: '#121212'            # Texto, iconos, botón primario, bordes activos
+  ink-soft: '#5b5b5b'       # Texto secundario, enlaces de navegación inactivos
+  ink-muted: '#737373'      # Precio tachado intermedio, metadatos, placeholders
+  line: '#c7c7c7'           # Bordes de tallas, inputs, divisores
+  line-soft: '#e5e5e5'      # Divisores muy suaves, separadores de lista
+  surface: '#f4f4f4'        # Fondo de imagen de producto, bloques alternos
+  canvas: '#ffffff'         # Fondo de página, header, drawers
+  sale: '#a70000'           # Precio rebajado e insignia de descuento (solo eso)
+  brand-gold: '#7d6234'     # Oro de marca: barra promocional, detalles de marca
+  brand-gold-accent: '#ab803d'
+  on-ink: '#ffffff'
 typography:
-  display:
-    fontFamily: Playfair Display
-    fontSize: 56px
-    fontWeight: '500'
-    lineHeight: 64px
-    letterSpacing: -0.02em
-  display-mobile:
-    fontFamily: Playfair Display
-    fontSize: 36px
-    fontWeight: '500'
-    lineHeight: 44px
-    letterSpacing: -0.01em
-  headline-lg:
-    fontFamily: Playfair Display
-    fontSize: 40px
-    fontWeight: '400'
-    lineHeight: 48px
-    letterSpacing: -0.01em
-  headline-lg-mobile:
-    fontFamily: Playfair Display
-    fontSize: 28px
-    fontWeight: '500'
-    lineHeight: 36px
-    letterSpacing: 0em
-  headline-md:
-    fontFamily: Playfair Display
-    fontSize: 28px
-    fontWeight: '500'
-    lineHeight: 36px
-  headline-sm:
-    fontFamily: Playfair Display
-    fontSize: 22px
-    fontWeight: '500'
-    lineHeight: 30px
-  title-lg:
-    fontFamily: Plus Jakarta Sans
-    fontSize: 20px
-    fontWeight: '600'
-    lineHeight: 28px
-  title-md:
-    fontFamily: Plus Jakarta Sans
-    fontSize: 16px
-    fontWeight: '600'
-    lineHeight: 24px
-  body-lg:
-    fontFamily: Plus Jakarta Sans
-    fontSize: 18px
-    fontWeight: '400'
-    lineHeight: 28px
-  body-md:
-    fontFamily: Plus Jakarta Sans
-    fontSize: 15px
-    fontWeight: '400'
-    lineHeight: 24px
-  body-sm:
-    fontFamily: Plus Jakarta Sans
-    fontSize: 13px
-    fontWeight: '400'
-    lineHeight: 20px
-  label-lg:
-    fontFamily: Plus Jakarta Sans
-    fontSize: 14px
-    fontWeight: '600'
-    lineHeight: 20px
-    letterSpacing: 0.04em
-  label-md:
-    fontFamily: Plus Jakarta Sans
-    fontSize: 12px
-    fontWeight: '600'
-    lineHeight: 16px
-    letterSpacing: 0.08em
-  label-sm:
-    fontFamily: Plus Jakarta Sans
-    fontSize: 10px
-    fontWeight: '600'
-    lineHeight: 14px
-    letterSpacing: 0.1em
+  # Titulares y UI: grotesca ancha y muy negra, SIEMPRE en mayúsculas.
+  # Fuente: Archivo (Google Fonts, variable wdth 62–125, wght 100–900), usada con wdth 115–125.
+  heading-xl:   { fontFamily: Archivo, width: 125, fontSize: 32px, fontWeight: 800, lineHeight: 36px, textTransform: uppercase }
+  heading-lg:   { fontFamily: Archivo, width: 125, fontSize: 20px, fontWeight: 800, lineHeight: 24px, textTransform: uppercase }
+  heading-md:   { fontFamily: Archivo, width: 125, fontSize: 16px, fontWeight: 800, lineHeight: 24px, textTransform: uppercase }
+  label:        { fontFamily: Archivo, width: 125, fontSize: 12px, fontWeight: 800, lineHeight: 16px, textTransform: uppercase }
+  label-sm:     { fontFamily: Archivo, width: 125, fontSize: 10px, fontWeight: 800, lineHeight: 12px, textTransform: uppercase }
+  promo:        { fontFamily: Archivo, width: 125, fontSize: 13px, fontWeight: 900, lineHeight: 20px, textTransform: uppercase }
+  # Texto corrido: misma familia, ancho normal, peso regular, sentence case.
+  body:         { fontFamily: Archivo, width: 100, fontSize: 13px, fontWeight: 400, lineHeight: 20px }
+  body-strong:  { fontFamily: Archivo, width: 100, fontSize: 13px, fontWeight: 600, lineHeight: 20px }
+  body-sm:      { fontFamily: Archivo, width: 100, fontSize: 11px, fontWeight: 400, lineHeight: 16px }
 rounded:
-  sm: 0.25rem
-  DEFAULT: 0.5rem
-  md: 0.75rem
-  lg: 1rem
-  xl: 1.5rem
-  full: 9999px
+  none: 0
+  full: 9999px   # Solo swatches de color y contador de la bolsa
 spacing:
-  gutter: 1.5rem
-  gutter-mobile: 0.75rem
-  margin: 3rem
-  margin-mobile: 1rem
-  space-xs: 0.25rem
-  space-sm: 0.5rem
-  space-md: 1rem
-  space-lg: 1.5rem
-  space-xl: 2.5rem
+  page-x: 40px        # Margen lateral de header y títulos (desktop)
+  page-x-mobile: 16px
+  header-h: 56px
+  header-h-mobile: 48px
+  grid-col-gap: 1px   # Las fotos de producto casi se tocan
+  grid-row-gap: 24px
+  section-y: 48px
+  section-y-mobile: 32px
+  stack-xs: 4px
+  stack-sm: 8px
+  stack-md: 16px
+  stack-lg: 24px
+  stack-xl: 40px
 ---
 
-## Brand & Style
+# Sistema de diseño — Hemisferio 7
 
-This design system embodies an earthy, organic Mediterranean boutique identity crafted specifically for premium linen and fluid garment e-commerce. It projects quiet luxury, warmth, and effortless comfort, catering to customers seeking natural fabrics, slow fashion, and sunlit elegance. 
+## Principios
 
-The aesthetic is built upon **Warm Natural Minimalism**:
-- **Tactile Serenity:** Interfaces mirror physical linen textures, sun-drenched architectural stone, and terracotta undertones, avoiding harsh pure whites and stark industrial blacks.
-- **Conversion through Clarity:** High conversion is achieved via generous negative space, intentional typographic hierarchy, uncluttered product cards, and prominent action states that preserve brand serenity.
-- **Organic Harmony:** Fluid transitions, subtle warm outlines, gentle soft curves, and sun-lit ambient shadows form an editorial shopping experience tailored for responsive desktop and mobile devices.
+1. **La foto manda.** Imágenes grandes, a sangre, sin bordes, sin sombras y sin esquinas redondeadas. La interfaz es una capa fina de texto negro sobre blanco.
+2. **Monocromo funcional.** Casi todo es `ink` sobre `canvas`. El color solo aparece con un significado: rojo para la rebaja y oro de marca para la promo y la identidad.
+3. **Mayúsculas negras para orientar, minúsculas regulares para leer.** Toda la navegación, los títulos y los botones van en grotesca ancha 800 y en mayúsculas. Las descripciones, los nombres de producto y los precios van en regular 13px.
+4. **Cero decoración.** Sin sombras, sin degradados, sin iconos ilustrativos y sin cajas "card". La jerarquía sale del tamaño, el peso y el espacio en blanco.
+5. **Densidad de catálogo.** Tipografía pequeña (12–13px) y rejilla de cuatro columnas en desktop para que se vea mucho producto por pantalla.
 
-## Colors
+## Color
 
-The color palette captures sun-warmed Mediterranean landscapes, blending organic earthy neutrals with fresh maritime and sunlit accents:
+| Token | Hex | Uso |
+|---|---|---|
+| `ink` | `#121212` | Texto principal, iconos, botón primario, subrayado activo |
+| `ink-soft` | `#5b5b5b` | Subcategorías inactivas, texto auxiliar |
+| `ink-muted` | `#737373` | Precio tachado intermedio, notas legales |
+| `line` | `#c7c7c7` | Bordes de selector de talla, inputs |
+| `line-soft` | `#e5e5e5` | Divisores entre filas de acordeón y del carrito |
+| `surface` | `#f4f4f4` | Fondo detrás de la foto de producto mientras carga, bloques alternos |
+| `canvas` | `#ffffff` | Fondo general |
+| `sale` | `#a70000` | Precio final rebajado e insignia `-31%`. **Nunca** se usa en botones ni en enlaces |
+| `brand-gold` | `#7d6234` | Barra promocional bajo el header, eyebrows de campaña, focus visible |
 
-- **Primary (`#009F9E` - Brand Teal):** The vibrant focal color reserved for high-intent interactive elements: Primary buttons ("Comprar", "Añadir al carrito"), sticky checkout CTAs, active filter highlights, and badge accents.
-- **Secondary (`#C2A23E` - Antique Gold):** Used for elevated brand accents, subtle decorative hairpins, review stars, seasonal eyebrow tags, and premium badges.
-- **Tertiary (`#E5DED0` - Natural Sand):** The tonal container surface used for alternate section blocks, carousel backgrounds, dropdown panels, and gentle border separators.
-- **Neutral (`#4E3629` - Earth Umber):** The primary reading ink, icon tint, and structural boundary color. It offers soft contrast without the synthetic coldness of absolute black.
-- **Canvas (`#FDFBF7` - Warm Alabaster):** The base background across all pages, delivering warmth, depth, and organic softness.
+**Correspondencia con los tokens actuales** (`tailwind/input.css` → `snippets/css-variables.liquid`):
 
-## Typography
+- `--color-brand-ink` → `#121212`
+- `--color-brand-muted` → `#5b5b5b`
+- `--color-brand-canvas` → `#ffffff`
+- `--color-brand-surface` → `#f4f4f4`
+- `--color-brand-cream` → `#ffffff` (el footer deja de ir en crema)
+- `--color-brand-line` → `#c7c7c7`
+- `--color-brand-primary` → `#121212` (el botón primario pasa a negro)
+- `--color-brand-primary-hover` → `#000000`
+- `--color-brand-accent` → `#7d6234` (el oro queda como acento)
+- Nuevo: `--color-brand-sale` → `#a70000`
+- Nuevo: `--color-brand-promo` → `#7d6234` (fondo de la barra promocional)
 
-The typography pairs editorial elegance with high-clarity e-commerce scanning:
+## Tipografía
 
-- **Headlines (`Playfair Display`):** Provides romantic, Mediterranean charm across hero headers, editorial collection titles, and section greetings.
-- **Interface & Body (`Plus Jakarta Sans`):** Offers geometric clarity and open counters for body paragraphs, specifications, pricing, form fields, and checkout paths.
-- **Eyebrows & Badges:** Use `label-md` or `label-sm` in uppercase tracking (`letter-spacing: 0.08em` to `0.1em`) with antique gold (`#C2A23E`) or earth umber to introduce sections cleanly.
+- **Familia única: Archivo** (Google Fonts, variable). Sustituye a Playfair Display y a Work Sans.
+  - Titulares y UI: `font-stretch: 125%` (o `font-variation-settings: "wdth" 125`), peso 800, `text-transform: uppercase`, `letter-spacing: 0`.
+  - Cuerpo: `font-stretch: 100%`, peso 400/600.
+- Carga: `family=Archivo:wdth,wght@100..125,400;100..125,600;100..125,800;100..125,900&display=swap`.
+- **Sin cursivas ni serifas** en ningún sitio.
+- Escala: casi todo vive entre 10 y 16px. Solo el hero o una campaña usan `heading-xl` (32px; 24px en móvil).
+- El precio va siempre en `body` (13px, 400), nunca en negrita.
 
-## Layout & Spacing
+## Layout y rejilla
 
-The layout utilizes a structured 12-column grid on desktop, scaling to 4 columns on mobile devices:
+- **Header**: 56px de alto (48px en móvil), fondo blanco, sticky, sin borde inferior. Tiene tres zonas:
+  - Izquierda: menú principal en `label` (MUJER · HOMBRE · …), con 24px entre ítems.
+  - Centro: logo de Hemisferio 7 a unos 24px de alto.
+  - Derecha: BUSCAR · INICIAR SESIÓN · BOLSA (0), como texto en `label` y no como iconos. En móvil se cambian por iconos de 20px, con trazo de 1.5px.
+  - Ítem activo: subrayado de 1px en `ink`, 4px por debajo del texto.
+- **Barra promocional** bajo el header: fondo `brand-gold`, texto blanco centrado. Lleva el mensaje en `promo` y el complemento en `body` 13px. Puede tener una segunda línea de enlaces en `label`. Mide 48px en una línea y 88px en dos.
+- **Márgenes laterales**: 40px en desktop y 16px en móvil para el header, los títulos y los filtros. **Las rejillas de producto van a sangre**: sin margen lateral y con 1px entre columnas.
+- **Rejilla de colección**:
+  - Desktop: 4 columnas, con un conmutador "VER 1 · 2 · 3" para 2, 3 o 4 columnas.
+  - Tablet: 3 columnas.
+  - Móvil: 2 columnas.
+  - Huecos: 1px entre columnas y 24px entre filas.
+- **Ritmo vertical**: 48px entre secciones (32px en móvil). Entre el título y el contenido de una sección: 16px.
 
-- **Desktop (>= 1024px):** 12-column layout with 24px (`1.5rem`) gutters, max-width bounded at 1360px, and outer margins of 48px (`3rem`). Product grids maintain 3 or 4 balanced columns.
-- **Tablet (768px - 1023px):** 8-column layout with 16px gutters, outer margins of 24px, and 2-column or 3-column reflow for products.
-- **Mobile (< 768px):** 4-column layout with 12px (`0.75rem`) gutters and 16px (`1rem`) outer margins. Product lists collapse into a comfortable 2-column grid with touch-friendly targets.
-- **Rhythm:** Generous vertical section padding (64px to 96px on desktop; 40px to 56px on mobile) delivers breathable, uncluttered white space typical of luxury boutiques.
+## Formas y profundidad
 
-## Elevation & Depth
+- `border-radius: 0` en **todo**: botones, inputs, imágenes, drawers, modales y tallas. Las únicas excepciones con `rounded-full` son los swatches de color y el contador de la bolsa.
+- **Sin `box-shadow`.** Los drawers y modales se separan con un overlay `rgba(0,0,0,.4)`.
+- Bordes de 1px: `line` en estado de reposo e `ink` en estado activo o seleccionado.
 
-Visual hierarchy relies primarily on warm tonal surfaces, soft borders, and diffused sunlit drop shadows rather than heavy elevations:
+## Componentes
 
-- **Level 0 (Flat Ground):** Base page surface in `#FDFBF7`. Alternate editorial blocks sit on `#E5DED0` without drop shadows.
-- **Level 1 (Subtle Cards & Modals):** Resting cards, hover states, and dropdown panels use an ultra-soft amber-tinted shadow: `box-shadow: 0 8px 24px -4px rgba(78, 54, 41, 0.06), 0 2px 6px -1px rgba(78, 54, 41, 0.03)`.
-- **Level 2 (Drawer & Sticky Overlays):** Quick-buy side drawers, mobile navigation sheets, and sticky cart bars use: `box-shadow: 0 16px 36px -6px rgba(78, 54, 41, 0.12), 0 4px 12px -2px rgba(78, 54, 41, 0.04)`.
-- **Ghost Outlines:** Instead of harsh borders, structural panels and product cards utilize low-contrast outlines: `border: 1px solid rgba(78, 54, 41, 0.08)`.
+### Botones
+- **Primario**: fondo `ink`, texto blanco en `label`, alto 48px, ancho completo en la ficha de producto y en el carrito. Hover a `#000`. Sin radio y sin sombra.
+- **Secundario**: fondo blanco, borde 1px `ink`, texto `ink` en `label`. Hover con fondo `ink` y texto blanco.
+- **Botón sobre imagen** (accesos de categoría en el hero): fondo blanco, texto `label`, alto 44px, padding `10px 24px`. Varios en fila, centrados en la parte inferior del hero, con 16px entre ellos.
+- **Enlace de texto**: `label` subrayado con 1px, por ejemplo "VER TODO" o "GUÍA DE TALLAS".
 
-## Shapes
+### Hero / portada
+- Imagen a sangre de unos 80vh, sin texto encima salvo los botones de categoría.
+- Debajo, bloques de 3 columnas de imagen 1:1 o 4:5. Cada uno lleva el título en `heading-lg` y un "Desde 199 €" en `body`.
+- Carruseles: el título de sección va en `heading-lg` a la izquierda y las flechas `←  →`, finas, a la derecha. Las tarjetas son iguales que las de colección.
 
-The design system adopts a balanced roundedness (Level 2):
+### Tarjeta de producto (`grid-productos-tarjeta`)
+- Imagen en proporción **5:7** (`aspect-ratio: 5 / 7`) a sangre, sobre `surface`. Al pasar el ratón se muestra la segunda imagen, sin zoom.
+- Debajo, con 8px de padding lateral y 8px por arriba, van tres elementos:
+  - El nombre en `body` (13px, 400, sentence case), en una línea con elipsis.
+  - El precio en `body`. Con rebaja: precio original tachado en `ink`, precio intermedio tachado en `ink-muted` y precio final en `sale`.
+  - Los swatches de color: cuadrados de 12px con 8px de separación. El activo va subrayado con 1px.
+- Insignias ("TOP VENTAS", "NUEVO") en `label-sm` sobre fondo blanco, en la esquina superior derecha de la imagen, con padding de 4×6px.
+- No hay botón de "añadir" visible en la tarjeta. El favorito va como icono de línea de 16px, arriba a la derecha y solo al pasar el ratón.
 
-- **Interactive Elements:** Buttons, search pills, input fields, and tags feature gentle 8px (`0.5rem`) corner radiuses for an approachable, modern feel.
-- **Product Images & Cards:** Visual imagery receives an 8px to 12px radius, avoiding stark sharp corners to mirror the drape and flow of natural textiles.
-- **Badges & Micro Chips:** Circular and pill radiuses (`rounded-full`) are applied exclusively to seasonal status pills ("Novedad", "Lino 100%") and cart quantity counters.
+### Página de colección
+- El título en `heading-md` y, debajo, las subcategorías en `label`: la activa en `ink` y las demás en `ink-soft`, con 16px de separación.
+- Una fila de herramientas con FILTROS a la izquierda y VER 1 · 2 · 3 a la derecha, ambos en `label`. Esta fila es sticky bajo el header.
 
-## Components
+### Ficha de producto
+- Desktop:
+  - Columna izquierda, unos 62%: galería en rejilla de 2 columnas a sangre, con 1px de hueco.
+  - Columna derecha, unos 38%: info sticky con 40px de padding.
+- Orden de la info:
+  1. El título en `heading-md`.
+  2. El precio, con insignia de descuento: fondo `sale`, texto blanco, `label-sm`.
+  3. "COLOR: ECRU" en `label`, seguido de los swatches.
+  4. "TALLA" en `label`, seguido de una rejilla de cajas de 4 columnas, cada una de 60px de alto, con borde `line` y texto `body` alineado arriba a la izquierda. "Últimas unidades" se marca con un punto rojo.
+  5. "GUÍA DE TALLAS" como enlace de texto.
+  6. Botón primario AÑADIR, a ancho completo.
+  7. La descripción en `body`.
+  8. Acordeones en `label`, con divisor `line-soft` y un signo `+`/`−` fino.
+- Móvil: la galería va en carrusel horizontal a ancho completo con un indicador de líneas finas, y la info va debajo. El botón AÑADIR queda sticky abajo.
 
-### Buttons
-- **Primary Button:** Background in `#009F9E` with `#FFFFFF` text. Padding `12px 24px` for desktop, height `48px`. Hover darkens slightly to `#008483` with a subtle elevation shift. Focus outlines use `#009F9E` with a 2px offset.
-- **Secondary Button:** Outlined with `1.5px solid #4E3629` on transparent or `#FDFBF7` canvas; `#4E3629` text. Hover transitions to `#4E3629` fill with `#FDFBF7` text.
-- **Quick-Add / Compact CTA:** Height `36px` to `40px` with `label-md` font size, styled as a subtle pill or soft rectangular container positioned at the card base.
+### Inputs y formularios
+- Alto 48px, borde 1px `line`, fondo blanco, texto `body` y sin radio. Al recibir el foco, el borde pasa a `ink`.
+- Las etiquetas van en `label-sm`, encima del campo.
 
-### Product Cards
-- **Structure:** Clean 3:4 portrait aspect ratio images on `#E5DED0` or sand background backdrop. Subtle 8px border radius.
-- **Content:** Product title in `Plus Jakarta Sans` (`15px`, medium weight), pricing in `#4E3629` with promotional rates in `#009F9E`.
-- **Hover / Interactions:** Gentle opacity fade to secondary product angle; floating "Añadir" button appears or slides upward from the bottom of the card on desktop hover.
+### Carrito / drawer
+- Drawer desde la derecha, de 420px de ancho y fondo blanco, sin sombra y con overlay.
+- La cabecera dice "BOLSA (2)" en `heading-md` y lleva una ✕ fina para cerrar.
+- Cada línea muestra la imagen 5:7 de 96px de ancho, el nombre en `body`, la talla y el color en `body-sm` `ink-soft`, y el precio. Las líneas se separan con un divisor `line-soft`.
+- Abajo, fijo: subtotal en `body-strong` y botón primario TRAMITAR PEDIDO a ancho completo.
 
-### Inputs & Selectors
-- **Text Inputs:** Background `#FDFBF7`, border `1px solid rgba(78, 54, 41, 0.2)`, text in `#4E3629`. Focus shifts border to `#009F9E` with a subtle 2px soft ring.
-- **Swatches:** 28px circular pills for textile colors with a 2px active boundary ring in `#C2A23E` or `#009F9E`.
+### Footer
+- Fondo blanco con una línea superior `line-soft`.
+- Las columnas de enlaces llevan los títulos en `label` y los enlaces en `body` `ink-soft`.
+- El newsletter es un input subrayado, con solo el borde inferior en `ink`, más un enlace "SUSCRIBIRME".
 
-### Badges & Chips
-- **Category Chips:** Light `#E5DED0` background with `#4E3629` text. Active state uses `#009F9E` with `#FFFFFF` text.
-- **Editorial Badges:** Text in `#C2A23E` with light sand backing for "Edición Limitada" or "Colección Cápsula".
+### Iconografía
+- Iconos de línea con trazo de 1.5px y 20px, en `ink`. Ningún icono va relleno ni a color.
 
-### Checkouts & Cart Drawer
-- **Cart Drawer:** Slides from right, background `#FDFBF7` with thin `#E5DED0` dividing borders. Sticky checkout button fixed at bottom with full width `#009F9E` primary CTA and prominent order summary.
+## Movimiento
+- Transiciones de 150–200ms `ease-out`, solo en opacidad y color. Sin rebotes, escalados ni parallax.
+- Los drawers entran con un `translateX` de 250ms.
+
+## Plan de aplicación global
+
+1. **Tokens**: actualizar `@theme` en `tailwind/input.css`, `snippets/css-variables.liquid` y los valores de "Colores de marca" en `config/settings_data.json`.
+2. **Tipografía**: sustituir Playfair y Work Sans por Archivo en `layout/theme.liquid`, y añadir las utilidades `font-heading` (wdth 125, 800, uppercase) y `font-body`.
+3. **Reset de formas**: eliminar `rounded-*` (excepto swatches y contador) y `shadow-*` en `sections/`, `snippets/` y `blocks/`.
+4. **Componentes, en este orden**:
+   1. Header y barra promocional
+   2. Tarjeta de producto
+   3. Colección
+   4. Ficha
+   5. Carrito
+   6. Footer
+   7. Portada
+5. Recompilar con `npm run build:css` y revisar en `shopify theme dev` en 375, 768 y 1440px.

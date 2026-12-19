@@ -14,19 +14,22 @@
 @source "../templates";
 
 /*
- * Paleta Hemisferio 7 — "Oro y espresso".
+ * Paleta Hemisferio 7 — "Monocromo editorial" (ver DESIGN.md).
  * Estos valores son el respaldo; en la tienda los sobreescribe
  * snippets/css-variables.liquid con los ajustes del tema (Colores de marca).
  */
 @theme {
-  --color-brand-primary: #7d6234;       /* Oro antiguo: botones, enlaces, eyebrows */
-  --color-brand-primary-hover: #634d27; /* Oro antiguo oscuro: hover */
-  --color-brand-accent: #ab803d;        /* Oro del logo: estrellas, insignias, detalles */
-  --color-brand-ink: #221e14;           /* Espresso oliva: texto y fondos oscuros */
-  --color-brand-muted: #5f5839;         /* Bronce oliva del wordmark: texto secundario */
-  --color-brand-surface: #f2e9d8;       /* Champagne: tarjetas y superficies */
-  --color-brand-cream: #f6efe1;         /* Crema: footer y campos */
-  --color-brand-line: #e4d8c0;          /* Bordes y divisores */
-  --color-brand-canvas: #fbf8f2;        /* Marfil: fondo */
-  --font-display: "Playfair Display", Georgia, serif;
+  --color-brand-primary: #121212;       /* Botón primario y enlaces */
+  --color-brand-primary-hover: #000000; /* Hover del primario */
+  --color-brand-accent: #7d6234;        /* Oro de marca: eyebrows, insignias, detalles */
+  --color-brand-ink: #121212;           /* Texto, iconos, bordes activos */
+  --color-brand-muted: #5b5b5b;         /* Texto secundario */
+  --color-brand-surface: #f4f4f4;       /* Fondo de imagen y bloques alternos */
+  --color-brand-cream: #ffffff;         /* Footer y campos */
+  --color-brand-line: #c7c7c7;          /* Bordes y divisores */
+  --color-brand-canvas: #ffffff;        /* Fondo de página */
+  --color-brand-sale: #a70000;          /* Solo precio rebajado e insignia de descuento */
+  --color-brand-promo: #7d6234;         /* Fondo de la barra promocional */
+  --font-sans: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Archivo", "Helvetica Neue", Arial, sans-serif;
 }

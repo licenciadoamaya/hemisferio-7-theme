@@ -87,6 +87,14 @@ p:empty {
   }
 }
 
+/** Titulares (DESIGN.md): Archivo ancho en mayúsculas. En @layer base para que las utilidades de cada componente puedan ajustarlo */
+@layer base {
+  .font-display {
+    font-stretch: 125%;
+    text-transform: uppercase;
+  }
+}
+
 /** Theme styles below */
 body {
   font-family: var(--font-primary--family);
