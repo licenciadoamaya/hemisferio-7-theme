@@ -47,9 +47,9 @@
     --blur-md: 12px;
     --default-transition-duration: 150ms;
     --default-transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
-    --color-brand-primary: #121212;
-    --color-brand-primary-hover: #000000;
-    --color-brand-accent: #7d6234;
+    --color-brand-primary: #7d6234;
+    --color-brand-primary-hover: #634d27;
+    --color-brand-accent: #ab803d;
     --color-brand-ink: #121212;
     --color-brand-muted: #5b5b5b;
     --color-brand-surface: #f4f4f4;
@@ -945,7 +945,7 @@
     border-color: rgba(34,30,20,0.12);
   }
   .border-brand-accent\/60 {
-    border-color: color-mix(in srgb, #7d6234 60%, transparent);
+    border-color: color-mix(in srgb, #ab803d 60%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
       border-color: color-mix(in oklab, var(--color-brand-accent) 60%, transparent);
     }
@@ -990,7 +990,7 @@
     border-color: var(--color-brand-primary);
   }
   .border-brand-primary\/30 {
-    border-color: color-mix(in srgb, #121212 30%, transparent);
+    border-color: color-mix(in srgb, #7d6234 30%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
       border-color: color-mix(in oklab, var(--color-brand-primary) 30%, transparent);
     }
@@ -1065,7 +1065,7 @@
     background-color: var(--color-brand-primary);
   }
   .bg-brand-primary\/10 {
-    background-color: color-mix(in srgb, #121212 10%, transparent);
+    background-color: color-mix(in srgb, #7d6234 10%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
       background-color: color-mix(in oklab, var(--color-brand-primary) 10%, transparent);
     }
@@ -1964,7 +1964,7 @@
     background-color: var(--color-brand-primary);
   }
   .peer-checked\:bg-brand-primary\/10:is(:where(.peer):checked ~ *) {
-    background-color: color-mix(in srgb, #121212 10%, transparent);
+    background-color: color-mix(in srgb, #7d6234 10%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
       background-color: color-mix(in oklab, var(--color-brand-primary) 10%, transparent);
     }
@@ -2188,7 +2188,7 @@
       background-color: var(--color-brand-primary-hover);
     }
     .hover\:bg-brand-primary\/20:hover {
-      background-color: color-mix(in srgb, #121212 20%, transparent);
+      background-color: color-mix(in srgb, #7d6234 20%, transparent);
     }
     @supports (color: color-mix(in lab, red, red)) {
       .hover\:bg-brand-primary\/20:hover {
@@ -2263,7 +2263,7 @@
     box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
   }
   .focus\:ring-brand-primary\/30:focus {
-    --tw-ring-color: color-mix(in srgb, #121212 30%, transparent);
+    --tw-ring-color: color-mix(in srgb, #7d6234 30%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
       --tw-ring-color: color-mix(in oklab, var(--color-brand-primary) 30%, transparent);
     }

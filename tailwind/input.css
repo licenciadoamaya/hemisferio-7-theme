@@ -19,9 +19,9 @@
  * snippets/css-variables.liquid con los ajustes del tema (Colores de marca).
  */
 @theme {
-  --color-brand-primary: #121212;       /* Botón primario y enlaces */
-  --color-brand-primary-hover: #000000; /* Hover del primario */
-  --color-brand-accent: #7d6234;        /* Oro de marca: eyebrows, insignias, detalles */
+  --color-brand-primary: #7d6234;       /* Oro de marca: botón primario, enlaces, activos */
+  --color-brand-primary-hover: #634d27; /* Oro oscuro: hover del primario */
+  --color-brand-accent: #ab803d;        /* Oro del logo: insignias y detalles */
   --color-brand-ink: #121212;           /* Texto, iconos, bordes activos */
   --color-brand-muted: #5b5b5b;         /* Texto secundario */
   --color-brand-surface: #f4f4f4;       /* Fondo de imagen y bloques alternos */

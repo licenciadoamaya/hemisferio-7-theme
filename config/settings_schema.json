@@ -77,19 +77,19 @@
       {
         "type": "color",
         "id": "color_brand_primary",
-        "default": "#121212",
+        "default": "#7D6234",
         "label": "t:labels.color_brand_primary"
       },
       {
         "type": "color",
         "id": "color_brand_primary_hover",
-        "default": "#000000",
+        "default": "#634D27",
         "label": "t:labels.color_brand_primary_hover"
       },
       {
         "type": "color",
         "id": "color_brand_accent",
-        "default": "#7D6234",
+        "default": "#AB803D",
         "label": "t:labels.color_brand_accent"
       },
       {

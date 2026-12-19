@@ -2,7 +2,9 @@
 name: Hemisferio 7 — Monocromo editorial
 reference: Estructura y ritmo inspirados en tiendas de moda europeas de corte editorial (rejilla a sangre, mayúsculas, cero adornos). La identidad (logo, oro de marca, textos) es siempre Hemisferio 7.
 colors:
-  ink: '#121212'            # Texto, iconos, botón primario, bordes activos
+  primary: '#7d6234'        # COLOR PRINCIPAL DE MARCA: botón primario, enlaces, estados activos, barra promocional
+  primary-hover: '#634d27'  # Hover del primario
+  ink: '#121212'            # Texto, iconos, bordes de selección
   ink-soft: '#5b5b5b'       # Texto secundario, enlaces de navegación inactivos
   ink-muted: '#737373'      # Precio tachado intermedio, metadatos, placeholders
   line: '#c7c7c7'           # Bordes de tallas, inputs, divisores
@@ -10,8 +12,7 @@ colors:
   surface: '#f4f4f4'        # Fondo de imagen de producto, bloques alternos
   canvas: '#ffffff'         # Fondo de página, header, drawers
   sale: '#a70000'           # Precio rebajado e insignia de descuento (solo eso)
-  brand-gold: '#7d6234'     # Oro de marca: barra promocional, detalles de marca
-  brand-gold-accent: '#ab803d'
+  accent: '#ab803d'         # Oro del logo: insignias y detalles puntuales
   on-ink: '#ffffff'
 typography:
   # Titulares y UI: grotesca ancha y muy negra, SIEMPRE en mayúsculas.
@@ -50,7 +51,7 @@ spacing:
 ## Principios
 
 1. **La foto manda.** Imágenes grandes, a sangre, sin bordes, sin sombras y sin esquinas redondeadas. La interfaz es una capa fina de texto negro sobre blanco.
-2. **Monocromo funcional.** Casi todo es `ink` sobre `canvas`. El color solo aparece con un significado: rojo para la rebaja y oro de marca para la promo y la identidad.
+2. **Monocromo + oro de marca.** El texto es `ink` sobre `canvas`. El oro `primary` (`#7d6234`) es el color principal de Hemisferio 7 y marca todo lo accionable: botones, enlaces activos y la barra promocional. El rojo `sale` solo aparece en rebajas.
 3. **Mayúsculas negras para orientar, minúsculas regulares para leer.** Toda la navegación, los títulos y los botones van en grotesca ancha 800 y en mayúsculas. Las descripciones, los nombres de producto y los precios van en regular 13px.
 4. **Cero decoración.** Sin sombras, sin degradados, sin iconos ilustrativos y sin cajas "card". La jerarquía sale del tamaño, el peso y el espacio en blanco.
 5. **Densidad de catálogo.** Tipografía pequeña (12–13px) y rejilla de cuatro columnas en desktop para que se vea mucho producto por pantalla.
@@ -59,7 +60,9 @@ spacing:
 
 | Token | Hex | Uso |
 |---|---|---|
-| `ink` | `#121212` | Texto principal, iconos, botón primario, subrayado activo |
+| `primary` | `#7d6234` | **Color principal de marca.** Botón primario, enlaces y subrayado activos, barra promocional, focus visible |
+| `primary-hover` | `#634d27` | Hover del botón primario y enlaces |
+| `ink` | `#121212` | Texto principal, iconos, bordes de talla o color seleccionados |
 | `ink-soft` | `#5b5b5b` | Subcategorías inactivas, texto auxiliar |
 | `ink-muted` | `#737373` | Precio tachado intermedio, notas legales |
 | `line` | `#c7c7c7` | Bordes de selector de talla, inputs |
@@ -67,7 +70,7 @@ spacing:
 | `surface` | `#f4f4f4` | Fondo detrás de la foto de producto mientras carga, bloques alternos |
 | `canvas` | `#ffffff` | Fondo general |
 | `sale` | `#a70000` | Precio final rebajado e insignia `-31%`. **Nunca** se usa en botones ni en enlaces |
-| `brand-gold` | `#7d6234` | Barra promocional bajo el header, eyebrows de campaña, focus visible |
+| `accent` | `#ab803d` | Oro del logo: insignias de marca y detalles decorativos puntuales |
 
 **Correspondencia con los tokens actuales** (`tailwind/input.css` → `snippets/css-variables.liquid`):
 
@@ -77,9 +80,9 @@ spacing:
 - `--color-brand-surface` → `#f4f4f4`
 - `--color-brand-cream` → `#ffffff` (el footer deja de ir en crema)
 - `--color-brand-line` → `#c7c7c7`
-- `--color-brand-primary` → `#121212` (el botón primario pasa a negro)
-- `--color-brand-primary-hover` → `#000000`
-- `--color-brand-accent` → `#7d6234` (el oro queda como acento)
+- `--color-brand-primary` → `#7d6234` (color principal de marca)
+- `--color-brand-primary-hover` → `#634d27`
+- `--color-brand-accent` → `#ab803d` (oro del logo)
 - Nuevo: `--color-brand-sale` → `#a70000`
 - Nuevo: `--color-brand-promo` → `#7d6234` (fondo de la barra promocional)
 
@@ -99,8 +102,8 @@ spacing:
   - Izquierda: menú principal en `label` (MUJER · HOMBRE · …), con 24px entre ítems.
   - Centro: logo de Hemisferio 7 a unos 24px de alto.
   - Derecha: BUSCAR · INICIAR SESIÓN · BOLSA (0), como texto en `label` y no como iconos. En móvil se cambian por iconos de 20px, con trazo de 1.5px.
-  - Ítem activo: subrayado de 1px en `ink`, 4px por debajo del texto.
-- **Barra promocional** bajo el header: fondo `brand-gold`, texto blanco centrado. Lleva el mensaje en `promo` y el complemento en `body` 13px. Puede tener una segunda línea de enlaces en `label`. Mide 48px en una línea y 88px en dos.
+  - Ítem activo: subrayado de 1px en `primary`, 4px por debajo del texto.
+- **Barra promocional** bajo el header: fondo `primary`, texto blanco centrado. Lleva el mensaje en `promo` y el complemento en `body` 13px. Puede tener una segunda línea de enlaces en `label`. Mide 48px en una línea y 88px en dos.
 - **Márgenes laterales**: 40px en desktop y 16px en móvil para el header, los títulos y los filtros. **Las rejillas de producto van a sangre**: sin margen lateral y con 1px entre columnas.
 - **Rejilla de colección**:
   - Desktop: 4 columnas, con un conmutador "VER 1 · 2 · 3" para 2, 3 o 4 columnas.
@@ -118,8 +121,8 @@ spacing:
 ## Componentes
 
 ### Botones
-- **Primario**: fondo `ink`, texto blanco en `label`, alto 48px, ancho completo en la ficha de producto y en el carrito. Hover a `#000`. Sin radio y sin sombra.
-- **Secundario**: fondo blanco, borde 1px `ink`, texto `ink` en `label`. Hover con fondo `ink` y texto blanco.
+- **Primario**: fondo `primary` (`#7d6234`), texto blanco en `label`, alto 48px, ancho completo en la ficha de producto y en el carrito. Hover a `primary-hover`. Sin radio y sin sombra.
+- **Secundario**: fondo blanco, borde 1px `ink`, texto `ink` en `label`. Hover con borde y texto `primary`.
 - **Botón sobre imagen** (accesos de categoría en el hero): fondo blanco, texto `label`, alto 44px, padding `10px 24px`. Varios en fila, centrados en la parte inferior del hero, con 16px entre ellos.
 - **Enlace de texto**: `label` subrayado con 1px, por ejemplo "VER TODO" o "GUÍA DE TALLAS".
 
@@ -138,7 +141,7 @@ spacing:
 - No hay botón de "añadir" visible en la tarjeta. El favorito va como icono de línea de 16px, arriba a la derecha y solo al pasar el ratón.
 
 ### Página de colección
-- El título en `heading-md` y, debajo, las subcategorías en `label`: la activa en `ink` y las demás en `ink-soft`, con 16px de separación.
+- El título en `heading-md` y, debajo, las subcategorías en `label`: la activa en `primary` y subrayada, y las demás en `ink-soft`, con 16px de separación.
 - Una fila de herramientas con FILTROS a la izquierda y VER 1 · 2 · 3 a la derecha, ambos en `label`. Esta fila es sticky bajo el header.
 
 ### Ficha de producto
@@ -169,7 +172,7 @@ spacing:
 ### Footer
 - Fondo blanco con una línea superior `line-soft`.
 - Las columnas de enlaces llevan los títulos en `label` y los enlaces en `body` `ink-soft`.
-- El newsletter es un input subrayado, con solo el borde inferior en `ink`, más un enlace "SUSCRIBIRME".
+- El newsletter es un input subrayado, con solo el borde inferior en `ink`, más un enlace "SUSCRIBIRME" en `primary`.
 
 ### Iconografía
 - Iconos de línea con trazo de 1.5px y 20px, en `ink`. Ningún icono va relleno ni a color.
