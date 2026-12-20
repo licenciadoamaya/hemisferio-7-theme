@@ -18,7 +18,7 @@
             "content_layout": "overlay",
             "split_media_side": "right",
             "overlay_position": "left",
-            "image": "shopify://shop_images/banner-cuadrado-para-hemisferio7-con-aretes-cipres.png",
+            "image": "shopify://shop_images/propuesta-de-banner-para-hemisferio7-inspirada-en-los-aretes-cipres.png",
             "eyebrow": "HEMISFERIO7",
             "heading": "El detalle que define tu estilo",
             "heading_tag": "h2",
@@ -55,37 +55,49 @@
         "categoria_1": {
           "type": "categoria",
           "settings": {
-            "nombre": "Vestidos"
+            "coleccion": "",
+            "nombre": "Vestidos",
+            "url": ""
           }
         },
         "categoria_2": {
           "type": "categoria",
           "settings": {
-            "nombre": "Blusas"
+            "coleccion": "",
+            "nombre": "Blusas",
+            "url": ""
           }
         },
         "categoria_3": {
           "type": "categoria",
           "settings": {
-            "nombre": "Pantalones"
+            "coleccion": "",
+            "nombre": "Pantalones",
+            "url": ""
           }
         },
         "categoria_4": {
           "type": "categoria",
           "settings": {
-            "nombre": "Aretes"
+            "coleccion": "",
+            "nombre": "Aretes",
+            "url": ""
           }
         },
         "categoria_5": {
           "type": "categoria",
           "settings": {
-            "nombre": "Bolsos"
+            "coleccion": "",
+            "nombre": "Bolsos",
+            "url": ""
           }
         },
         "categoria_6": {
           "type": "categoria",
           "settings": {
-            "nombre": "Accesorios"
+            "coleccion": "",
+            "nombre": "Accesorios",
+            "url": ""
           }
         }
       },
@@ -102,7 +114,7 @@
         "link_label": "",
         "link_url": "",
         "columnas_desktop": "6",
-        "color_fondo": "#EDEDED"
+        "color_fondo": "#ededed"
       }
     },
     "capsula": {
