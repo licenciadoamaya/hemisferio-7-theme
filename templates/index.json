@@ -12,56 +12,25 @@
     "main_slide_PrjPTJ": {
       "type": "main-slide",
       "blocks": {
-        "video_9YRYn3": {
-          "type": "video",
-          "settings": {
-            "video_url": "",
-            "video_autoplay": false,
-            "video_loop": true,
-            "video_controls": true,
-            "link": ""
-          }
-        },
-        "text_image_AhrTMJ": {
-          "type": "text_image",
-          "settings": {
-            "content_layout": "overlay",
-            "split_media_side": "right",
-            "overlay_position": "bottom",
-            "image": "",
-            "image_mobile": "",
-            "eyebrow": "",
-            "heading": "",
-            "heading_tag": "h2",
-            "text": "",
-            "text_alignment": "left",
-            "cta_label": "",
-            "cta_link": "shopify://collections",
-            "cta_style": "primary"
-          }
-        },
         "text_image_ULtp3Q": {
           "type": "text_image",
           "settings": {
-            "content_layout": "overlay",
+            "content_layout": "split",
             "split_media_side": "right",
             "overlay_position": "bottom",
-            "image": "",
-            "image_mobile": "",
-            "eyebrow": "",
-            "heading": "",
+            "image": "shopify://shop_images/banner-cuadrado-para-hemisferio7-con-aretes-cipres.png",
+            "eyebrow": "HEMISFERIO7",
+            "heading": "El detalle que define tu estilo",
             "heading_tag": "h2",
-            "text": "",
+            "text": "<p>Ropa, joyería y accesorios para crear un look muy tuyo<br/><br/></p>",
             "text_alignment": "left",
-            "cta_label": "",
+            "cta_label": " Explorar la colección",
             "cta_link": "shopify://collections",
             "cta_style": "primary"
           }
         }
       },
       "block_order": [
-        "video_9YRYn3",
-        "text_image_AhrTMJ",
         "text_image_ULtp3Q"
       ],
       "name": "Main slide",
@@ -143,9 +112,9 @@
         "ocasion_LcNtNr": {
           "type": "ocasion",
           "settings": {
-            "image": "",
-            "heading": "I have an event",
-            "text": "Looks especiales para ocasiones que merecen algo diferente.",
+            "image": "shopify://shop_images/imagen-editorial-para-ocasiones-especiales-inspirada-en-el-vestido-zafira.png",
+            "heading": "Tienes un plan. Tenemos el look",
+            "text": "Vestidos, conjuntos y joyería para darle tu toque a esa ocasión especial.",
             "cta_label": "Descubrir la selección",
             "cta_link": "shopify://collections/all",
             "image_position": "left"
@@ -166,10 +135,10 @@
         "ocasion_ihKFey": {
           "type": "ocasion",
           "settings": {
-            "image": "",
-            "heading": "Effortless chic",
-            "text": "Piezas modernas, versátiles y sofisticadas para todos los días",
-            "cta_label": "Descubrir los esenciales",
+            "image": "shopify://shop_images/retrato-editorial-con-aretes-cipres-para-la-secci-n-de-joyer-a.png",
+            "heading": "Pequeños detalles. Mucho estilo.",
+            "text": "Aretes, collares, anillos y pulseras para transformar un look sencillo en uno muy tuyo.",
+            "cta_label": "Descubrir joyería",
             "cta_link": "shopify://collections/all",
             "image_position": "right"
           }
@@ -259,8 +228,8 @@
         "piece_1",
         "piece_3"
       ],
+      "disabled": true,
       "settings": {
-        "image": "",
         "eyebrow": "",
         "eyebrow_secondary": "",
         "heading": "Shop the look",
@@ -328,25 +297,10 @@
         "tienda_zX9rGQ": {
           "type": "tienda",
           "settings": {
-            "image": "",
+            "image": "shopify://shop_images/WhatsApp_Image_2026-12-17_at_12.58.07_PM.jpg",
             "eyebrow": "",
-            "name": "Tienda 1",
-            "address": "Dirección de la tienda",
-            "hours": "Horario de atención",
-            "note": "Teléfono · WhatsApp",
-            "primary_label": "Llamar",
-            "primary_url": "",
-            "secondary_label": "WhatsApp",
-            "secondary_url": ""
-          }
-        },
-        "tienda_WNTD6n": {
-          "type": "tienda",
-          "settings": {
-            "image": "",
-            "eyebrow": "",
-            "name": "Tienda 2",
-            "address": "Dirección de la tienda",
+            "name": "Hemisferio 7",
+            "address": "Calle Victoriano Lorenzo, a un costado de Casa Casco.",
             "hours": "Horario de atención",
             "note": "Teléfono · WhatsApp",
             "primary_label": "Llamar",
@@ -357,8 +311,7 @@
         }
       },
       "block_order": [
-        "tienda_zX9rGQ",
-        "tienda_WNTD6n"
+        "tienda_zX9rGQ"
       ],
       "name": "Tiendas",
       "settings": {
