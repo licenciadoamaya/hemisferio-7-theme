@@ -92,6 +92,7 @@
           "type": "categoria",
           "settings": {
             "coleccion": "",
+            "imagen": "shopify://shop_images/cintur-n-duna-de-frente-con-fondo-transparente.png",
             "nombre": "Cinturones y correas",
             "url": ""
           }
