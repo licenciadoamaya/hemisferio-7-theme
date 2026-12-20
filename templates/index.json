@@ -15,9 +15,9 @@
         "text_image_ULtp3Q": {
           "type": "text_image",
           "settings": {
-            "content_layout": "split",
+            "content_layout": "overlay",
             "split_media_side": "right",
-            "overlay_position": "bottom",
+            "overlay_position": "left",
             "image": "shopify://shop_images/banner-cuadrado-para-hemisferio7-con-aretes-cipres.png",
             "eyebrow": "HEMISFERIO7",
             "heading": "El detalle que define tu estilo",
