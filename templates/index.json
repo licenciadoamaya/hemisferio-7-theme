@@ -65,6 +65,7 @@
           "type": "categoria",
           "settings": {
             "coleccion": "",
+            "imagen": "shopify://shop_images/blusa-lucia-negra-de-frente-con-fondo-transparente.png",
             "nombre": "Blusas",
             "url": ""
           }
@@ -73,6 +74,7 @@
           "type": "categoria",
           "settings": {
             "coleccion": "",
+            "imagen": "shopify://shop_images/pantal-n-creta-negro-de-frente-con-fondo-transparente.png",
             "nombre": "Pantalones",
             "url": ""
           }
@@ -81,6 +83,7 @@
           "type": "categoria",
           "settings": {
             "coleccion": "",
+            "imagen": "shopify://shop_images/aretes-cipres-con-fondo-transparente.png",
             "nombre": "Aretes",
             "url": ""
           }
@@ -97,6 +100,7 @@
           "type": "categoria",
           "settings": {
             "coleccion": "",
+            "imagen": "shopify://shop_images/collar-brisa-con-fondo-transparente.png",
             "nombre": "Accesorios",
             "url": ""
           }
