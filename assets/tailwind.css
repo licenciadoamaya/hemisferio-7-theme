@@ -32,6 +32,7 @@
     --font-weight-normal: 400;
     --font-weight-medium: 500;
     --font-weight-semibold: 600;
+    --font-weight-extrabold: 800;
     --tracking-normal: 0em;
     --leading-tight: 1.25;
     --leading-snug: 1.375;
@@ -369,6 +370,9 @@
   }
   .aspect-\[9\/16\] {
     aspect-ratio: 9/16;
+  }
+  .aspect-square {
+    aspect-ratio: 1 / 1;
   }
   .size-1\.5 {
     width: calc(var(--spacing) * 1.5);
@@ -1415,6 +1419,9 @@
   .text-\[18px\] {
     font-size: 18px;
   }
+  .text-\[20px\] {
+    font-size: 20px;
+  }
   .text-\[22px\] {
     font-size: 22px;
   }
@@ -1491,6 +1498,10 @@
   .leading-tight {
     --tw-leading: var(--leading-tight);
     line-height: var(--leading-tight);
+  }
+  .font-extrabold {
+    --tw-font-weight: var(--font-weight-extrabold);
+    font-weight: var(--font-weight-extrabold);
   }
   .font-medium {
     --tw-font-weight: var(--font-weight-medium);
@@ -2529,6 +2540,9 @@
     .md\:mb-6 {
       margin-bottom: calc(var(--spacing) * 6);
     }
+    .md\:mb-8 {
+      margin-bottom: calc(var(--spacing) * 8);
+    }
     .md\:mb-10 {
       margin-bottom: calc(var(--spacing) * 10);
     }
@@ -2674,6 +2688,9 @@
     }
     .md\:gap-16 {
       gap: calc(var(--spacing) * 16);
+    }
+    .md\:gap-\[var\(--cc-gap\)\] {
+      gap: var(--cc-gap);
     }
     .md\:gap-x-6 {
       column-gap: calc(var(--spacing) * 6);

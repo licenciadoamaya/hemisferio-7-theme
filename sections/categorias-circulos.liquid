@@ -1,0 +1,185 @@
+{% comment %}
+  Fila de categorías en círculos (estilo editorial): imagen recortada sobre fondo gris
+  dentro de un círculo y el nombre debajo. En escritorio caben 6 por fila; en móvil
+  la fila se desliza en horizontal. Cada bloque enlaza a una colección.
+{% endcomment %}
+
+{%- liquid
+  assign columnas = section.settings.columnas_desktop
+-%}
+
+<section
+  class="categorias-circulos py-6 md:py-10"
+  style="--cc-cols: {{ columnas }}; --cc-bg: {{ section.settings.color_fondo }};"
+  aria-label="{{ section.settings.titulo | default: 'Categorías' | escape }}"
+>
+  {%- if section.settings.titulo != blank -%}
+    <div class="mb-5 flex items-end justify-between gap-4 px-4 md:mb-8 md:px-8">
+      <h2 class="font-display m-0 text-[20px] leading-6 font-extrabold text-brand-ink">
+        {{ section.settings.titulo | escape }}
+      </h2>
+      {%- if section.settings.link_label != blank and section.settings.link_url != blank -%}
+        <a
+          href="{{ section.settings.link_url }}"
+          class="font-display text-[12px] leading-4 font-extrabold text-brand-ink no-underline hover:text-brand-primary"
+        >
+          {{- section.settings.link_label | escape -}}
+        </a>
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+
+  <ul class="categorias-circulos__lista m-0 flex list-none gap-4 overflow-x-auto px-4 md:gap-[var(--cc-gap)] md:overflow-visible md:px-8">
+    {%- for bloque in section.blocks -%}
+      {%- liquid
+        assign coleccion = bloque.settings.coleccion
+        assign imagen = bloque.settings.imagen | default: coleccion.featured_image
+        assign nombre = bloque.settings.nombre | default: coleccion.title
+        assign url = bloque.settings.url | default: coleccion.url
+      -%}
+      <li class="categorias-circulos__item shrink-0" {{ bloque.shopify_attributes }}>
+        <a
+          href="{{ url | default: '#' }}"
+          class="group flex flex-col items-center gap-3 text-center text-brand-ink no-underline md:gap-4"
+        >
+          <span class="categorias-circulos__circulo block aspect-square w-full overflow-hidden rounded-full">
+            {%- if imagen != blank -%}
+              {{
+                imagen
+                | image_url: width: 600
+                | image_tag:
+                  widths: '200, 300, 400, 600',
+                  sizes: '(min-width: 768px) calc(100vw / 6), 40vw',
+                  loading: 'lazy',
+                  alt: nombre,
+                  class: 'size-full object-contain transition-transform duration-500 group-hover:scale-105'
+              }}
+            {%- else -%}
+              {{ 'collection-1' | placeholder_svg_tag: 'size-full' }}
+            {%- endif -%}
+          </span>
+          <span class="text-[13px] leading-5 md:text-[15px]">{{ nombre | escape }}</span>
+        </a>
+      </li>
+    {%- endfor -%}
+  </ul>
+</section>
+
+{% stylesheet %}
+  .categorias-circulos__lista {
+    --cc-gap: 1.875rem;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .categorias-circulos__lista::-webkit-scrollbar {
+    display: none;
+  }
+  .categorias-circulos__item {
+    width: 38vw;
+    scroll-snap-align: start;
+  }
+  .categorias-circulos__circulo {
+    background: var(--cc-bg, #ededed);
+  }
+  .categorias-circulos__circulo img {
+    padding: 12%;
+  }
+  @media (min-width: 768px) {
+    .categorias-circulos__lista {
+      display: grid;
+      grid-template-columns: repeat(var(--cc-cols), minmax(0, 1fr));
+    }
+    .categorias-circulos__item {
+      width: auto;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Categorías en círculos",
+  "tag": "div",
+  "settings": [
+    {
+      "type": "text",
+      "id": "titulo",
+      "label": "Título (opcional)"
+    },
+    {
+      "type": "text",
+      "id": "link_label",
+      "label": "Texto del enlace",
+      "info": "Por ejemplo: VER TODO"
+    },
+    {
+      "type": "url",
+      "id": "link_url",
+      "label": "Enlace"
+    },
+    {
+      "type": "select",
+      "id": "columnas_desktop",
+      "label": "Categorías por fila en escritorio",
+      "options": [
+        { "value": "4", "label": "4" },
+        { "value": "5", "label": "5" },
+        { "value": "6", "label": "6" },
+        { "value": "7", "label": "7" },
+        { "value": "8", "label": "8" }
+      ],
+      "default": "6"
+    },
+    {
+      "type": "color",
+      "id": "color_fondo",
+      "label": "Fondo del círculo",
+      "default": "#EDEDED"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "categoria",
+      "name": "Categoría",
+      "settings": [
+        {
+          "type": "collection",
+          "id": "coleccion",
+          "label": "Colección"
+        },
+        {
+          "type": "image_picker",
+          "id": "imagen",
+          "label": "Imagen",
+          "info": "Mejor una prenda recortada sobre fondo transparente o gris claro. Si se deja vacío, usa la imagen de la colección."
+        },
+        {
+          "type": "text",
+          "id": "nombre",
+          "label": "Nombre",
+          "info": "Si se deja vacío, usa el nombre de la colección."
+        },
+        {
+          "type": "url",
+          "id": "url",
+          "label": "Enlace personalizado",
+          "info": "Si se deja vacío, enlaza a la colección."
+        }
+      ]
+    }
+  ],
+  "max_blocks": 12,
+  "presets": [
+    {
+      "name": "Categorías en círculos",
+      "blocks": [
+        { "type": "categoria", "settings": { "nombre": "Vestidos" } },
+        { "type": "categoria", "settings": { "nombre": "Blusas" } },
+        { "type": "categoria", "settings": { "nombre": "Pantalones" } },
+        { "type": "categoria", "settings": { "nombre": "Aretes" } },
+        { "type": "categoria", "settings": { "nombre": "Bolsos" } },
+        { "type": "categoria", "settings": { "nombre": "Accesorios" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

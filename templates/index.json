@@ -49,6 +49,62 @@
         "mobile_media": "prefer_image"
       }
     },
+    "categorias_circulos": {
+      "type": "categorias-circulos",
+      "blocks": {
+        "categoria_1": {
+          "type": "categoria",
+          "settings": {
+            "nombre": "Vestidos"
+          }
+        },
+        "categoria_2": {
+          "type": "categoria",
+          "settings": {
+            "nombre": "Blusas"
+          }
+        },
+        "categoria_3": {
+          "type": "categoria",
+          "settings": {
+            "nombre": "Pantalones"
+          }
+        },
+        "categoria_4": {
+          "type": "categoria",
+          "settings": {
+            "nombre": "Aretes"
+          }
+        },
+        "categoria_5": {
+          "type": "categoria",
+          "settings": {
+            "nombre": "Bolsos"
+          }
+        },
+        "categoria_6": {
+          "type": "categoria",
+          "settings": {
+            "nombre": "Accesorios"
+          }
+        }
+      },
+      "block_order": [
+        "categoria_1",
+        "categoria_2",
+        "categoria_3",
+        "categoria_4",
+        "categoria_5",
+        "categoria_6"
+      ],
+      "settings": {
+        "titulo": "",
+        "link_label": "",
+        "link_url": "",
+        "columnas_desktop": "6",
+        "color_fondo": "#EDEDED"
+      }
+    },
     "capsula": {
       "type": "capsula-semanal",
       "blocks": {
@@ -322,6 +378,7 @@
   },
   "order": [
     "main_slide_PrjPTJ",
+    "categorias_circulos",
     "capsula",
     "ocasion_editorial_PKpajV",
     "ocasion_editorial_9jHbYj",
