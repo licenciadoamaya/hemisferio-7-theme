@@ -56,6 +56,7 @@
           "type": "categoria",
           "settings": {
             "coleccion": "",
+            "imagen": "shopify://shop_images/vestido-rub-con-fondo-transparente.webp",
             "nombre": "Vestidos",
             "url": ""
           }
