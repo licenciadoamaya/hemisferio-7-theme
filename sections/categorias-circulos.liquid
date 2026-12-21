@@ -1,7 +1,7 @@
 {% comment %}
   Fila de categorías en círculos (estilo editorial): imagen recortada sobre fondo gris
-  dentro de un círculo y el nombre debajo. En escritorio caben 6 por fila; en móvil
-  la fila se desliza en horizontal. Cada bloque enlaza a una colección.
+  dentro de un círculo y el nombre debajo. Los círculos se reparten la fila; si con el
+  tamaño mínimo no caben, la fila se desliza en horizontal. Cada bloque enlaza a una colección.
 {% endcomment %}
 
 {%- liquid
@@ -10,7 +10,7 @@
 
 <section
   class="categorias-circulos py-6 md:py-10"
-  style="--cc-cols: {{ columnas }}; --cc-bg: {{ section.settings.color_fondo }};"
+  style="--cc-cols: {{ columnas }}; --cc-min: {{ section.settings.tamano_minimo }}px; --cc-bg: {{ section.settings.color_fondo }};"
   aria-label="{{ section.settings.titulo | default: 'Categorías' | escape }}"
 >
   {%- if section.settings.titulo != blank -%}
@@ -29,7 +29,7 @@
     </div>
   {%- endif -%}
 
-  <ul class="categorias-circulos__lista m-0 flex list-none gap-4 overflow-x-auto px-4 md:gap-[var(--cc-gap)] md:overflow-visible md:px-8">
+  <ul class="categorias-circulos__lista m-0 flex list-none overflow-x-auto px-4 md:px-8">
     {%- for bloque in section.blocks -%}
       {%- liquid
         assign coleccion = bloque.settings.coleccion
@@ -49,7 +49,7 @@
                 | image_url: width: 600
                 | image_tag:
                   widths: '200, 300, 400, 600',
-                  sizes: '(min-width: 768px) calc(100vw / 6), 40vw',
+                  sizes: '(min-width: 768px) 220px, 40vw',
                   loading: 'lazy',
                   alt: nombre,
                   class: 'size-full object-contain transition-transform duration-500 group-hover:scale-105'
@@ -66,16 +66,22 @@
 </section>
 
 {% stylesheet %}
+  /*
+    Ancho automático: cada círculo ocupa su parte de la fila (columnas por fila),
+    pero nunca menos que el tamaño mínimo. Si no caben, la fila se desliza.
+  */
   .categorias-circulos__lista {
-    --cc-gap: 1.875rem;
+    --cc-gap: 1rem;
+    gap: var(--cc-gap);
     scroll-snap-type: x mandatory;
+    scroll-padding-inline: 1rem;
     scrollbar-width: none;
   }
   .categorias-circulos__lista::-webkit-scrollbar {
     display: none;
   }
   .categorias-circulos__item {
-    width: 38vw;
+    width: max(var(--cc-min, 140px), calc((100% - (var(--cc-cols) - 1) * var(--cc-gap)) / var(--cc-cols)));
     scroll-snap-align: start;
   }
   .categorias-circulos__circulo {
@@ -86,11 +92,8 @@
   }
   @media (min-width: 768px) {
     .categorias-circulos__lista {
-      display: grid;
-      grid-template-columns: repeat(var(--cc-cols), minmax(0, 1fr));
-    }
-    .categorias-circulos__item {
-      width: auto;
+      --cc-gap: 1.875rem;
+      scroll-padding-inline: 2rem;
     }
   }
 {% endstylesheet %}
@@ -119,7 +122,7 @@
     {
       "type": "select",
       "id": "columnas_desktop",
-      "label": "Categorías por fila en escritorio",
+      "label": "Categorías por fila (máximo)",
       "options": [
         { "value": "4", "label": "4" },
         { "value": "5", "label": "5" },
@@ -128,6 +131,17 @@
         { "value": "8", "label": "8" }
       ],
       "default": "6"
+    },
+    {
+      "type": "range",
+      "id": "tamano_minimo",
+      "label": "Tamaño mínimo del círculo",
+      "info": "Si los círculos no caben en la fila con este tamaño, la fila se desliza hacia los lados.",
+      "min": 100,
+      "max": 220,
+      "step": 10,
+      "unit": "px",
+      "default": 140
     },
     {
       "type": "color",

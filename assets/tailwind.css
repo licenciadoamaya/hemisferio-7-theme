@@ -2689,9 +2689,6 @@
     .md\:gap-16 {
       gap: calc(var(--spacing) * 16);
     }
-    .md\:gap-\[var\(--cc-gap\)\] {
-      gap: var(--cc-gap);
-    }
     .md\:gap-x-6 {
       column-gap: calc(var(--spacing) * 6);
     }
