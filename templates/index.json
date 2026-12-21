@@ -12,6 +12,23 @@
     "main_slide_PrjPTJ": {
       "type": "main-slide",
       "blocks": {
+        "text_image_pc8cXR": {
+          "type": "text_image",
+          "settings": {
+            "content_layout": "overlay",
+            "split_media_side": "left",
+            "overlay_position": "bottom",
+            "image": "shopify://shop_images/foto-de-la-boutique-adaptada-para-el-banner-de-hemisferio7.png",
+            "eyebrow": "Lanzamiento",
+            "heading": "Un espacio para encontrar tu estilo",
+            "heading_tag": "h2",
+            "text": "<p>Descubre prendas, joyería y accesorios que inspiran nuevas formas de combinar y expresarte.</p>",
+            "text_alignment": "left",
+            "cta_label": "Descubre",
+            "cta_link": "shopify://collections/all",
+            "cta_style": "primary"
+          }
+        },
         "text_image_ULtp3Q": {
           "type": "text_image",
           "settings": {
@@ -48,6 +65,7 @@
         }
       },
       "block_order": [
+        "text_image_pc8cXR",
         "text_image_ULtp3Q",
         "text_image_Lh6G8Q"
       ],
