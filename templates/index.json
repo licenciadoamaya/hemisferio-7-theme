@@ -225,10 +225,10 @@
           "type": "ocasion",
           "settings": {
             "image": "shopify://shop_images/imagen-editorial-para-ocasiones-especiales-inspirada-en-el-vestido-zafira.png",
-            "heading": "Tienes un plan. Tenemos el look",
-            "text": "Vestidos, conjuntos y joyería para darle tu toque a esa ocasión especial.",
-            "cta_label": "Descubrir la selección",
-            "cta_link": "shopify://collections/all",
+            "heading": "A tu manera, en cada plan",
+            "text": "Combina tus prendas favoritas con joyería y accesorios que reflejen tu estilo.",
+            "cta_label": "Explorar vestidos",
+            "cta_link": "shopify://collections/vestidos",
             "image_position": "left"
           }
         }
