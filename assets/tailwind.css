@@ -2296,6 +2296,14 @@
       --tw-shadow: 0 4px 6px -1px var(--tw-shadow-color, rgb(0 0 0 / 0.1)), 0 2px 4px -2px var(--tw-shadow-color, rgb(0 0 0 / 0.1));
       box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
     }
+    .peer-checked\:hover\:bg-brand-ink\/85:is(:where(.peer):checked ~ *):hover {
+      background-color: color-mix(in srgb, #121212 85%, transparent);
+    }
+    @supports (color: color-mix(in lab, red, red)) {
+      .peer-checked\:hover\:bg-brand-ink\/85:is(:where(.peer):checked ~ *):hover {
+        background-color: color-mix(in oklab, var(--color-brand-ink) 85%, transparent);
+      }
+    }
     .hover\:after\:scale-x-100:hover::after {
       content: var(--tw-content);
       --tw-scale-x: 100%;
