@@ -64,9 +64,12 @@
   </header>
 
   {% if section.settings.mostrar_subcategorias %}
-    <div class="mt-10! md:mt-12!">
+    {%- capture subcategorias_html -%}
       {% render 'subcategorias', coleccion: collection, tamano: section.settings.subcategorias_tamano %}
-    </div>
+    {%- endcapture -%}
+    {% if subcategorias_html != blank %}
+      <div class="mt-10! md:mt-12!">{{ subcategorias_html }}</div>
+    {% endif %}
   {% endif %}
 
   {% if section.settings.mostrar_categorias and categorias.size > 0 %}
