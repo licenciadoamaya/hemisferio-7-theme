@@ -1,0 +1,382 @@
+{% comment %}
+  Experiencia en tienda: texto superior, título, descripción y galería tipo Pinterest
+  (columnas de alto libre, cada foto conserva su proporción). Al pulsar una foto se
+  abre ampliada en un visor con flechas y teclado. Pensada para plantillas de página:
+  si el título o la descripción están vacíos usa los de la página.
+{% endcomment %}
+
+{%- liquid
+  assign titulo = section.settings.titulo | default: page.title
+  assign descripcion = section.settings.descripcion
+  if descripcion == blank and section.settings.usar_contenido_pagina
+    assign descripcion = page.content
+  endif
+
+  assign cols = section.settings.columnas_desktop | plus: 0
+  assign ancho_vw = 100 | divided_by: cols
+  assign tamanos = '(min-width: 1024px) ' | append: ancho_vw | append: 'vw, (min-width: 768px) 33vw, '
+  if section.settings.columnas_movil == '1'
+    assign tamanos = tamanos | append: '100vw'
+  else
+    assign tamanos = tamanos | append: '50vw'
+  endif
+
+  assign total = section.blocks.size
+
+  assign clase_alineacion = 'text-center items-center'
+  if section.settings.alineacion == 'left'
+    assign clase_alineacion = 'text-left items-start'
+  endif
+-%}
+
+<section
+  class="experiencia container py-10 md:py-16"
+  style="--exp-cols: {{ cols }}; --exp-cols-movil: {{ section.settings.columnas_movil }}; --exp-gap: {{ section.settings.separacion }}px;"
+  aria-labelledby="experiencia-titulo-{{ section.id }}"
+  data-experiencia
+>
+  <header class="mx-auto mb-8 flex max-w-3xl flex-col gap-4 {{ clase_alineacion }} md:mb-12">
+    {%- if section.settings.eyebrow != blank -%}
+      <p class="m-0 text-[12px] font-semibold tracking-[0.12em] text-brand-primary uppercase">
+        {{ section.settings.eyebrow | escape }}
+      </p>
+    {%- endif -%}
+    {%- if titulo != blank -%}
+      <h1
+        id="experiencia-titulo-{{ section.id }}"
+        class="m-0 font-display text-[28px] leading-tight font-extrabold text-brand-ink md:text-[40px]"
+      >
+        {{ titulo | escape }}
+      </h1>
+    {%- endif -%}
+    {%- if descripcion != blank -%}
+      <div class="experiencia__texto text-[15px] leading-7 text-brand-muted">{{ descripcion }}</div>
+    {%- endif -%}
+  </header>
+
+  {%- if total > 0 -%}
+    <ul class="experiencia__galeria m-0 list-none p-0" role="list">
+      {%- for bloque in section.blocks -%}
+        {%- liquid
+          assign imagen = bloque.settings.imagen
+          assign pie = bloque.settings.pie
+          assign alt = pie | default: bloque.settings.alt | default: titulo
+          if imagen.alt != blank
+            assign alt = imagen.alt
+          endif
+          assign carga = 'lazy'
+          if forloop.index <= 4
+            assign carga = 'eager'
+          endif
+        -%}
+        <li class="experiencia__item" {{ bloque.shopify_attributes }}>
+          <figure class="m-0 flex flex-col gap-2">
+            {%- if imagen != blank -%}
+              <button
+                type="button"
+                class="experiencia__foto group block w-full cursor-zoom-in overflow-hidden border-0 bg-brand-surface p-0 {% if section.settings.redondeado %}rounded-2xl{% endif %}"
+                data-exp-abrir="{{ forloop.index0 }}"
+                data-exp-src="{{ imagen | image_url: width: 2000 }}"
+                data-exp-ancho="{{ imagen.width }}"
+                data-exp-alto="{{ imagen.height }}"
+                data-exp-alt="{{ alt | escape }}"
+                data-exp-pie="{{ pie | escape }}"
+                aria-label="{{ 'experiencia.ampliar' | t: titulo: alt }}"
+              >
+                {{
+                  imagen
+                  | image_url: width: 1200
+                  | image_tag:
+                    widths: '400, 600, 800, 1000, 1200',
+                    sizes: tamanos,
+                    loading: carga,
+                    alt: alt,
+                    class: 'block h-auto w-full transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transition-none'
+                }}
+              </button>
+            {%- else -%}
+              {%- liquid
+                assign resto = forloop.index0 | modulo: 3
+                case resto
+                  when 0
+                    assign proporcion = 'aspect-[3/4]'
+                    assign ilustracion = 'lifestyle-1'
+                  when 1
+                    assign proporcion = 'aspect-square'
+                    assign ilustracion = 'image'
+                  else
+                    assign proporcion = 'aspect-[2/3]'
+                    assign ilustracion = 'lifestyle-2'
+                endcase
+              -%}
+              <div class="{{ proporcion }} w-full overflow-hidden bg-brand-surface {% if section.settings.redondeado %}rounded-2xl{% endif %}">
+                {{ ilustracion | placeholder_svg_tag: 'size-full' }}
+              </div>
+            {%- endif -%}
+
+            {%- if pie != blank and section.settings.mostrar_pies -%}
+              <figcaption class="text-[12px] leading-5 text-brand-muted">{{ pie | escape }}</figcaption>
+            {%- endif -%}
+          </figure>
+        </li>
+      {%- endfor -%}
+    </ul>
+
+    <dialog class="experiencia__visor m-auto max-h-none max-w-none border-0 bg-transparent p-0" data-exp-visor aria-label="{{ titulo | escape }}">
+      <div class="flex h-dvh w-dvw items-center justify-center p-4 md:p-10">
+        <figure class="m-0 flex max-h-full max-w-full flex-col items-center gap-3">
+          <img class="block h-auto max-h-[82dvh] w-auto max-w-full object-contain" width="1200" height="1600" alt="" data-exp-img>
+          <figcaption class="text-center text-[13px] text-white/85" data-exp-pie-visor></figcaption>
+        </figure>
+      </div>
+      <button type="button" class="experiencia__control top-4 right-4" data-exp-cerrar aria-label="{{ 'experiencia.cerrar' | t }}">
+        <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+      {%- if total > 1 -%}
+        <button type="button" class="experiencia__control top-1/2 left-3 -translate-y-1/2" data-exp-paso="-1" aria-label="{{ 'experiencia.anterior' | t }}">
+          <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+        </button>
+        <button type="button" class="experiencia__control top-1/2 right-3 -translate-y-1/2" data-exp-paso="1" aria-label="{{ 'experiencia.siguiente' | t }}">
+          <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+        </button>
+      {%- endif -%}
+    </dialog>
+  {%- endif -%}
+</section>
+
+{% stylesheet %}
+  .experiencia__texto > :first-child {
+    margin-top: 0;
+  }
+  .experiencia__texto > :last-child {
+    margin-bottom: 0;
+  }
+
+  /* Galería tipo Pinterest: columnas de alto libre, cada foto con su proporción. */
+  .experiencia__galeria {
+    columns: var(--exp-cols-movil, 2);
+    column-gap: var(--exp-gap, 16px);
+  }
+  .experiencia__item {
+    break-inside: avoid;
+    margin-bottom: var(--exp-gap, 16px);
+  }
+  @media (min-width: 768px) {
+    .experiencia__galeria {
+      columns: min(3, var(--exp-cols, 3));
+    }
+  }
+  @media (min-width: 1024px) {
+    .experiencia__galeria {
+      columns: var(--exp-cols, 3);
+    }
+  }
+
+  .experiencia__visor::backdrop {
+    background: rgba(18, 18, 18, 0.92);
+  }
+  .experiencia__control {
+    position: fixed;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: 9999px;
+    background: rgba(255, 255, 255, 0.12);
+    color: #fff;
+    cursor: pointer;
+  }
+  .experiencia__control:hover,
+  .experiencia__control:focus-visible {
+    background: rgba(255, 255, 255, 0.24);
+  }
+{% endstylesheet %}
+
+{% javascript %}
+  (() => {
+    document.querySelectorAll('[data-experiencia]').forEach((raiz) => {
+      if (raiz.dataset.experienciaLista === 'true') return;
+      raiz.dataset.experienciaLista = 'true';
+
+      const visor = raiz.querySelector('[data-exp-visor]');
+      if (!visor) return;
+      const fotos = Array.from(raiz.querySelectorAll('[data-exp-abrir]'));
+      const img = visor.querySelector('[data-exp-img]');
+      const pie = visor.querySelector('[data-exp-pie-visor]');
+      let actual = 0;
+      let origen = null;
+
+      const mostrar = (indice) => {
+        actual = (indice + fotos.length) % fotos.length;
+        const foto = fotos[actual];
+        img.width = Number(foto.dataset.expAncho) || 1200;
+        img.height = Number(foto.dataset.expAlto) || 1600;
+        img.src = foto.dataset.expSrc;
+        img.alt = foto.dataset.expAlt || '';
+        pie.textContent = foto.dataset.expPie || '';
+        pie.hidden = !foto.dataset.expPie;
+      };
+
+      raiz.addEventListener('click', (evento) => {
+        const foto = evento.target.closest('[data-exp-abrir]');
+        if (foto) {
+          origen = foto;
+          mostrar(fotos.indexOf(foto));
+          visor.showModal();
+          return;
+        }
+        const paso = evento.target.closest('[data-exp-paso]');
+        if (paso) {
+          mostrar(actual + Number(paso.dataset.expPaso));
+          return;
+        }
+        if (evento.target.closest('[data-exp-cerrar]') || evento.target === visor || evento.target.closest('[data-exp-visor] > div') === evento.target) {
+          visor.close();
+        }
+      });
+
+      visor.addEventListener('keydown', (evento) => {
+        if (fotos.length < 2) return;
+        if (evento.key === 'ArrowRight') mostrar(actual + 1);
+        if (evento.key === 'ArrowLeft') mostrar(actual - 1);
+      });
+
+      visor.addEventListener('close', () => {
+        img.removeAttribute('src');
+        origen?.focus();
+      });
+    });
+  })();
+{% endjavascript %}
+
+{% schema %}
+{
+  "name": "Experiencia en tienda",
+  "tag": "div",
+  "class": "experiencia-seccion",
+  "settings": [
+    { "type": "header", "content": "Texto" },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Texto superior",
+      "default": "Visítanos en Casco Antiguo"
+    },
+    {
+      "type": "text",
+      "id": "titulo",
+      "label": "Título",
+      "info": "Si se deja vacío, usa el título de la página."
+    },
+    {
+      "type": "richtext",
+      "id": "descripcion",
+      "label": "Descripción"
+    },
+    {
+      "type": "checkbox",
+      "id": "usar_contenido_pagina",
+      "label": "Usar el contenido de la página si la descripción está vacía",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "alineacion",
+      "label": "Alineación del texto",
+      "options": [
+        { "value": "left", "label": "Izquierda" },
+        { "value": "center", "label": "Centro" }
+      ],
+      "default": "center"
+    },
+    { "type": "header", "content": "Galería" },
+    {
+      "type": "select",
+      "id": "columnas_desktop",
+      "label": "Columnas en escritorio",
+      "options": [
+        { "value": "2", "label": "2" },
+        { "value": "3", "label": "3" },
+        { "value": "4", "label": "4" },
+        { "value": "5", "label": "5" }
+      ],
+      "default": "4"
+    },
+    {
+      "type": "select",
+      "id": "columnas_movil",
+      "label": "Columnas en móvil",
+      "options": [
+        { "value": "1", "label": "1" },
+        { "value": "2", "label": "2" }
+      ],
+      "default": "2"
+    },
+    {
+      "type": "range",
+      "id": "separacion",
+      "label": "Separación entre fotos",
+      "min": 0,
+      "max": 32,
+      "step": 2,
+      "unit": "px",
+      "default": 12
+    },
+    {
+      "type": "checkbox",
+      "id": "redondeado",
+      "label": "Esquinas redondeadas",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "mostrar_pies",
+      "label": "Mostrar pie de foto bajo cada imagen",
+      "default": false
+    }
+  ],
+  "blocks": [
+    {
+      "type": "foto",
+      "name": "Foto",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "imagen",
+          "label": "Imagen",
+          "info": "Cualquier proporción: vertical, cuadrada u horizontal. La galería respeta la forma de cada foto."
+        },
+        {
+          "type": "text",
+          "id": "pie",
+          "label": "Pie de foto",
+          "info": "Se ve en el visor ampliado y, si lo activas, bajo la imagen."
+        },
+        {
+          "type": "text",
+          "id": "alt",
+          "label": "Texto alternativo",
+          "info": "Describe la foto para lectores de pantalla. Si la imagen ya tiene texto alternativo en Archivos, se usa ese."
+        }
+      ]
+    }
+  ],
+  "max_blocks": 50,
+  "presets": [
+    {
+      "name": "Experiencia en tienda",
+      "blocks": [
+        { "type": "foto" },
+        { "type": "foto" },
+        { "type": "foto" },
+        { "type": "foto" },
+        { "type": "foto" },
+        { "type": "foto" },
+        { "type": "foto" },
+        { "type": "foto" }
+      ]
+    }
+  ]
+}
+{% endschema %}

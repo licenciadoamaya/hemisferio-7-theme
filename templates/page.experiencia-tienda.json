@@ -1,0 +1,75 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "experiencia-tienda",
+      "blocks": {
+        "foto_1": {
+          "type": "foto",
+          "settings": {}
+        },
+        "foto_2": {
+          "type": "foto",
+          "settings": {}
+        },
+        "foto_3": {
+          "type": "foto",
+          "settings": {}
+        },
+        "foto_4": {
+          "type": "foto",
+          "settings": {}
+        },
+        "foto_5": {
+          "type": "foto",
+          "settings": {}
+        },
+        "foto_6": {
+          "type": "foto",
+          "settings": {}
+        },
+        "foto_7": {
+          "type": "foto",
+          "settings": {}
+        },
+        "foto_8": {
+          "type": "foto",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "foto_1",
+        "foto_2",
+        "foto_3",
+        "foto_4",
+        "foto_5",
+        "foto_6",
+        "foto_7",
+        "foto_8"
+      ],
+      "settings": {
+        "eyebrow": "Visítanos en Casco Antiguo",
+        "titulo": "",
+        "descripcion": "",
+        "usar_contenido_pagina": true,
+        "alineacion": "center",
+        "columnas_desktop": "4",
+        "columnas_movil": "2",
+        "separacion": 12,
+        "redondeado": false,
+        "mostrar_pies": false
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

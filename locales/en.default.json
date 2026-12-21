@@ -354,5 +354,11 @@
       "one": "{{ count }} pieza coordinada",
       "other": "{{ count }} piezas coordinadas"
     }
+  },
+  "experiencia": {
+    "ampliar": "Enlarge photo: {{ titulo }}",
+    "cerrar": "Close",
+    "anterior": "Previous photo",
+    "siguiente": "Next photo"
   }
 }

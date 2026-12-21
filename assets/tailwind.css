@@ -15,6 +15,7 @@
     --container-lg: 32rem;
     --container-xl: 36rem;
     --container-2xl: 42rem;
+    --container-3xl: 48rem;
     --container-4xl: 56rem;
     --container-5xl: 64rem;
     --text-xs: 0.75rem;
@@ -359,6 +360,9 @@
   .inline-flex {
     display: inline-flex;
   }
+  .aspect-\[2\/3\] {
+    aspect-ratio: 2/3;
+  }
   .aspect-\[3\/4\] {
     aspect-ratio: 3/4;
   }
@@ -454,9 +458,6 @@
   .h-10 {
     height: calc(var(--spacing) * 10);
   }
-  .h-10\! {
-    height: calc(var(--spacing) * 10) !important;
-  }
   .h-11 {
     height: calc(var(--spacing) * 11);
   }
@@ -496,11 +497,17 @@
   .h-px {
     height: 1px;
   }
+  .max-h-\[82dvh\] {
+    max-height: 82dvh;
+  }
   .max-h-\[100svh\] {
     max-height: 100svh;
   }
   .max-h-\[calc\(100svh-6rem\)\] {
     max-height: calc(100svh - 6rem);
+  }
+  .max-h-full {
+    max-height: 100%;
   }
   .max-h-none {
     max-height: none;
@@ -559,6 +566,9 @@
   .w-\[10\.5rem\] {
     width: 10.5rem;
   }
+  .w-\[11rem\] {
+    width: 11rem;
+  }
   .w-\[18px\] {
     width: 18px;
   }
@@ -583,6 +593,9 @@
   .w-auto {
     width: auto;
   }
+  .w-dvw {
+    width: 100dvw;
+  }
   .w-fit {
     width: fit-content;
   }
@@ -591,6 +604,9 @@
   }
   .max-w-2xl {
     max-width: var(--container-2xl);
+  }
+  .max-w-3xl {
+    max-width: var(--container-3xl);
   }
   .max-w-4xl {
     max-width: var(--container-4xl);
@@ -616,9 +632,6 @@
   .max-w-\[calc\(100vw-2rem\)\] {
     max-width: calc(100vw - 2rem);
   }
-  .max-w-\[min\(100\%\,12rem\)\] {
-    max-width: min(100%, 12rem);
-  }
   .max-w-\[var\(--page-width\)\] {
     max-width: var(--page-width);
   }
@@ -630,6 +643,9 @@
   }
   .max-w-md {
     max-width: var(--container-md);
+  }
+  .max-w-none {
+    max-width: none;
   }
   .max-w-prose {
     max-width: 65ch;
@@ -645,6 +661,9 @@
   }
   .min-w-0 {
     min-width: 0px;
+  }
+  .min-w-10 {
+    min-width: calc(var(--spacing) * 10);
   }
   .flex-1 {
     flex: 1;
@@ -694,6 +713,9 @@
   }
   .cursor-text {
     cursor: text;
+  }
+  .cursor-zoom-in {
+    cursor: zoom-in;
   }
   .resize {
     resize: both;
@@ -2426,15 +2448,23 @@
       transition-property: none;
     }
   }
+  @media (width < 80rem) {
+    .max-xl\:w-10 {
+      width: calc(var(--spacing) * 10);
+    }
+    .max-xl\:justify-center {
+      justify-content: center;
+    }
+    .max-xl\:px-0 {
+      padding-inline: 0px;
+    }
+  }
   @media (width < 48rem) {
     .max-md\:hidden {
       display: none;
     }
     .max-md\:hidden\! {
       display: none !important;
-    }
-    .max-md\:w-10 {
-      width: calc(var(--spacing) * 10);
     }
     .max-md\:w-full {
       width: 100%;
@@ -2444,9 +2474,6 @@
     }
     .max-md\:justify-center {
       justify-content: center;
-    }
-    .max-md\:px-0 {
-      padding-inline: 0px;
     }
     .max-md\:pr-4 {
       padding-right: calc(var(--spacing) * 4);
@@ -2485,16 +2512,6 @@
     }
   }
   @media (width >= 48rem) {
-    .md\:not-sr-only {
-      position: static;
-      width: auto;
-      height: auto;
-      padding: 0;
-      margin: 0;
-      overflow: visible;
-      clip-path: none;
-      white-space: normal;
-    }
     .md\:inset-x-5 {
       inset-inline: calc(var(--spacing) * 5);
     }
@@ -2509,9 +2526,6 @@
     }
     .md\:order-2 {
       order: 2;
-    }
-    .md\:order-3 {
-      order: 3;
     }
     .md\:mx-0 {
       margin-inline: 0px;
@@ -2548,6 +2562,9 @@
     }
     .md\:mb-10 {
       margin-bottom: calc(var(--spacing) * 10);
+    }
+    .md\:mb-12 {
+      margin-bottom: calc(var(--spacing) * 12);
     }
     .md\:mb-14 {
       margin-bottom: calc(var(--spacing) * 14);
@@ -2599,9 +2616,6 @@
     .md\:w-44 {
       width: calc(var(--spacing) * 44);
     }
-    .md\:w-\[32rem\] {
-      width: 32rem;
-    }
     .md\:w-\[min\(40\%\,26rem\)\] {
       width: min(40%, 26rem);
     }
@@ -2617,11 +2631,8 @@
     .md\:max-w-\[18rem\] {
       max-width: 18rem;
     }
-    .md\:max-w-full {
-      max-width: 100%;
-    }
-    .md\:flex-none {
-      flex: none;
+    .md\:max-w-none {
+      max-width: none;
     }
     .md\:grid-cols-2 {
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2659,6 +2670,9 @@
     .md\:justify-between {
       justify-content: space-between;
     }
+    .md\:gap-1\.5 {
+      gap: calc(var(--spacing) * 1.5);
+    }
     .md\:gap-2 {
       gap: calc(var(--spacing) * 2);
     }
@@ -2689,9 +2703,6 @@
     .md\:gap-x-6 {
       column-gap: calc(var(--spacing) * 6);
     }
-    .md\:gap-x-\[clamp\(1\.5rem\,3vw\,3rem\)\] {
-      column-gap: clamp(1.5rem, 3vw, 3rem);
-    }
     .md\:gap-y-10 {
       row-gap: calc(var(--spacing) * 10);
     }
@@ -2713,8 +2724,14 @@
     .md\:p-8 {
       padding: calc(var(--spacing) * 8);
     }
+    .md\:p-10 {
+      padding: calc(var(--spacing) * 10);
+    }
     .md\:px-0 {
       padding-inline: 0px;
+    }
+    .md\:px-3\.5 {
+      padding-inline: calc(var(--spacing) * 3.5);
     }
     .md\:px-6 {
       padding-inline: calc(var(--spacing) * 6);
@@ -2874,6 +2891,9 @@
     .lg\:order-2 {
       order: 2;
     }
+    .lg\:order-3 {
+      order: 3;
+    }
     .lg\:col-span-3 {
       grid-column: span 3 / span 3;
     }
@@ -2898,11 +2918,17 @@
     .lg\:w-full {
       width: 100%;
     }
+    .lg\:max-w-\[32rem\] {
+      max-width: 32rem;
+    }
     .lg\:flex-1 {
       flex: 1;
     }
     .lg\:shrink-0 {
       flex-shrink: 0;
+    }
+    .lg\:basis-auto {
+      flex-basis: auto;
     }
     .lg\:grid-cols-2 {
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2931,6 +2957,9 @@
     .lg\:flex-row {
       flex-direction: row;
     }
+    .lg\:flex-nowrap {
+      flex-wrap: nowrap;
+    }
     .lg\:items-start {
       align-items: flex-start;
     }
@@ -2946,6 +2975,9 @@
     .lg\:gap-16 {
       gap: calc(var(--spacing) * 16);
     }
+    .lg\:gap-x-\[clamp\(1\.25rem\,2\.5vw\,2\.5rem\)\] {
+      column-gap: clamp(1.25rem, 2.5vw, 2.5rem);
+    }
     .lg\:self-start {
       align-self: flex-start;
     }
@@ -2957,6 +2989,16 @@
     }
   }
   @media (width >= 80rem) {
+    .xl\:not-sr-only {
+      position: static;
+      width: auto;
+      height: auto;
+      padding: 0;
+      margin: 0;
+      overflow: visible;
+      clip-path: none;
+      white-space: normal;
+    }
     .xl\:grid-cols-4 {
       grid-template-columns: repeat(4, minmax(0, 1fr));
     }
