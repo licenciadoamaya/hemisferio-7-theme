@@ -16,9 +16,9 @@
       "settings": {
         "asesoria_url": "",
         "favoritos_url": "",
-        "menu": "main-menu",
+        "menu": "hemisferio7-menu",
         "menu_mock": false,
-        "menu_adicional": "menu-principal-categorias",
+        "menu_adicional": "",
         "menu_adicional_texto": "Más categorías",
         "busquedas_sugeridas": "Lino, Vestidos, Camisas, Pantalones, Cápsula",
         "whatsapp_number": "50769485027",
