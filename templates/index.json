@@ -73,7 +73,7 @@
       "name": "Main slide",
       "settings": {
         "aria_label": "Carrusel principal",
-        "height": "medium",
+        "height": "large",
         "autoplay": true,
         "autoplay_speed": 12,
         "loop": true,
