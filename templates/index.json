@@ -95,7 +95,7 @@
             "coleccion": "vestidos",
             "imagen": "shopify://shop_images/vestido-rub-con-fondo-transparente.webp",
             "nombre": "Vestidos",
-            "url": ""
+            "url": "shopify://collections/vestidos"
           }
         },
         "categoria_2": {
