@@ -14,35 +14,67 @@
       "blocks": {
         "foto_1": {
           "type": "foto",
-          "settings": {}
+          "settings": {
+            "imagen": "shopify://shop_images/foto-tienda-hemisferio7-1.webp",
+            "pie": "",
+            "alt": ""
+          }
         },
         "foto_2": {
           "type": "foto",
-          "settings": {}
+          "settings": {
+            "imagen": "shopify://shop_images/foto-tienda-hemisferio7-2.webp",
+            "pie": "",
+            "alt": ""
+          }
         },
         "foto_3": {
           "type": "foto",
-          "settings": {}
+          "settings": {
+            "imagen": "shopify://shop_images/foto-tienda-hemisferio7-3.webp",
+            "pie": "",
+            "alt": ""
+          }
         },
         "foto_4": {
           "type": "foto",
-          "settings": {}
+          "settings": {
+            "imagen": "shopify://shop_images/foto-tienda-hemisferio7-4.webp",
+            "pie": "",
+            "alt": ""
+          }
         },
         "foto_5": {
           "type": "foto",
-          "settings": {}
+          "settings": {
+            "imagen": "shopify://shop_images/foto-tienda-hemisferio7-5.webp",
+            "pie": "",
+            "alt": ""
+          }
         },
         "foto_6": {
           "type": "foto",
-          "settings": {}
+          "settings": {
+            "imagen": "shopify://shop_images/foto-tienda-hemisferio7-6.webp",
+            "pie": "",
+            "alt": ""
+          }
         },
         "foto_7": {
           "type": "foto",
-          "settings": {}
+          "settings": {
+            "imagen": "shopify://shop_images/foto-tienda-hemisferio7-7.webp",
+            "pie": "",
+            "alt": ""
+          }
         },
         "foto_8": {
           "type": "foto",
-          "settings": {}
+          "settings": {
+            "imagen": "shopify://shop_images/foto-tienda-hemisferio7-8.webp",
+            "pie": "",
+            "alt": ""
+          }
         }
       },
       "block_order": [
