@@ -363,43 +363,35 @@
         "tab_dUN4rD": {
           "type": "tab",
           "settings": {
-            "label": "Everyday Essentials",
-            "collection": ""
+            "label": "Ropa",
+            "collection": "ropa"
           }
         },
         "tab_BHLHJ9": {
           "type": "tab",
           "settings": {
-            "label": "Wedding",
-            "collection": ""
+            "label": "Joyería",
+            "collection": "joyeria"
           }
         },
         "tab_GUwjdp": {
           "type": "tab",
           "settings": {
-            "label": "Work Wear",
-            "collection": ""
-          }
-        },
-        "tab_Ea94em": {
-          "type": "tab",
-          "settings": {
-            "label": "It Girl’s Closet",
-            "collection": ""
+            "label": "Accesorios",
+            "collection": "accesorios"
           }
         }
       },
       "block_order": [
         "tab_dUN4rD",
         "tab_BHLHJ9",
-        "tab_GUwjdp",
-        "tab_Ea94em"
+        "tab_GUwjdp"
       ],
       "name": "Alta rotación",
       "settings": {
-        "eyebrow": "",
-        "heading": "Tus esenciales de todos los días",
-        "button_label": "Ver todas las piezas",
+        "eyebrow": "Ropa, joyería y accesorios para combinar a tu manera.",
+        "heading": "Encuentra tu estilo",
+        "button_label": "Explorar categorías",
         "button_style": "outline"
       }
     },
