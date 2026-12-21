@@ -10,6 +10,9 @@
   {% render 'product-variants', product: product, dialog_id: 'size-guide-main' %}
 {% enddoc %}
 
+{%- comment -%} Sin selector si el producto solo tiene la variante "Default Title" {%- endcomment -%}
+{%- unless product.has_only_default_variant -%}
+
 {%- for option in product.options_with_values -%}
   {%- assign option_key = option.name | downcase -%}
   {%- unless option_key contains 'color' or option_key contains 'colour' -%}
@@ -58,3 +61,4 @@
     {%- endif -%}
   {%- endunless -%}
 {%- endfor -%}
+{%- endunless -%}

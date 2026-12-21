@@ -10,6 +10,9 @@
   {% render 'product-color', product: product, color_map: block.settings.color_map %}
 {% enddoc %}
 
+{%- comment -%} Sin selector si el producto solo tiene la variante "Default Title" {%- endcomment -%}
+{%- unless product.has_only_default_variant -%}
+
 {%- assign map_lines = color_map | newline_to_br | split: '<br />' -%}
 
 {%- for option in product.options_with_values -%}
@@ -63,3 +66,4 @@
     </fieldset>
   {%- endif -%}
 {%- endfor -%}
+{%- endunless -%}
