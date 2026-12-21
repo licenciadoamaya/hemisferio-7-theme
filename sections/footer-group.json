@@ -14,7 +14,7 @@
     "footer": {
       "type": "footer",
       "settings": {
-        "menu": "hemisferio7-menu",
+        "menu": "footer",
         "legal_menu": "",
         "tagline": "Describe tu marca en una frase.",
         "newsletter_heading": "Club de novedades",
