@@ -36,7 +36,7 @@
 -%}
 
 <section
-  class="container py-16 md:py-24"
+  class="container pt-10 pb-4 md:pt-14 md:pb-6"
   aria-labelledby="collection-titulos-{{ section.id }}"
 >
   <header class="mx-auto! flex max-w-5xl flex-col items-center text-center">
@@ -68,7 +68,7 @@
       {% render 'subcategorias', coleccion: collection, tamano: section.settings.subcategorias_tamano %}
     {%- endcapture -%}
     {% if subcategorias_html != blank %}
-      <div class="mt-10! md:mt-12!">{{ subcategorias_html }}</div>
+      <div class="mt-8! md:mt-10!">{{ subcategorias_html }}</div>
     {% endif %}
   {% endif %}
 
@@ -105,7 +105,7 @@
 
   {% unless coleccion_vacia %}
   <div
-    class="mt-14! flex flex-wrap items-center gap-x-6 gap-y-4 border-b border-brand-ink/10 pb-8 md:mt-20!"
+    class="mt-8! flex flex-wrap items-center gap-x-6 gap-y-4 border-b border-brand-ink/10 pb-6 md:mt-10!"
   >
     {% if section.settings.mostrar_filtros and hay_panel %}
       <button
