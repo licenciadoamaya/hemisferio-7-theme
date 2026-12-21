@@ -393,7 +393,7 @@
         "tree_side": "right",
         "ancho_imagen": 40,
         "proporcion_desktop": "2/3",
-        "proporcion_movil": "4/3",
+        "proporcion_movil": "2/3",
         "aria_label": "Nuestras tiendas"
       }
     }
