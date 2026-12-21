@@ -20,6 +20,7 @@
       class="flex h-full flex-col text-brand-ink"
       data-cart-drawer-contenido
       data-bolsa-etiqueta="{{ 'encabezado.cart' | t: count: cart.item_count | escape }}"
+      data-bolsa-cantidad="{{ cart.item_count }}"
     >
       <header class="flex shrink-0 items-center justify-between gap-4 border-b border-brand-surface px-5 py-4">
         <h2 id="cart-drawer-titulo" class="m-0 font-display text-[22px] leading-7 font-medium text-brand-ink">
@@ -313,6 +314,9 @@
 
         document.querySelectorAll('[data-bolsa-texto]').forEach((texto) => {
           texto.textContent = fresh.dataset.bolsaEtiqueta;
+        });
+        document.querySelectorAll('[data-bolsa] [data-bolsa-cantidad]').forEach((cantidad) => {
+          cantidad.textContent = fresh.dataset.bolsaCantidad;
         });
       }
 

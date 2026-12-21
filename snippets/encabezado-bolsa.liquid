@@ -1,7 +1,7 @@
 {% doc %}
   Botón de la bolsa con el número de artículos del carrito. Abre <cart-drawer>;
   sin él (página de carrito o sin JavaScript) enlaza a /cart.
-  En móvil muestra solo el icono; el texto queda para lectores de pantalla.
+  Muestra el icono y el número de artículos; "Carrito (n)" queda para lectores de pantalla.
 
   @example
   {% render 'encabezado-bolsa' %}
@@ -9,7 +9,7 @@
 
 <a
   data-bolsa
-  class="inline-flex h-10 items-center gap-2 whitespace-nowrap rounded-full bg-brand-primary px-5 text-xs font-semibold uppercase tracking-[0.14em] text-white! no-underline hover:opacity-90 max-md:w-10 max-md:justify-center max-md:px-0"
+  class="inline-flex h-10 min-w-10 shrink-0 items-center justify-center gap-1 whitespace-nowrap rounded-full bg-brand-primary px-2.5 md:gap-1.5 md:px-3.5 text-xs font-semibold text-white! no-underline tabular-nums hover:opacity-90"
   href="{{ routes.cart_url }}"
 >
   <svg class="h-[18px]! w-[18px] shrink-0" aria-hidden="true" viewBox="0 0 20 20" fill="none">
@@ -27,5 +27,6 @@
     />
   </svg>
 
-  <span class="sr-only md:not-sr-only" data-bolsa-texto>{{ 'encabezado.cart' | t: count: cart.item_count }}</span>
+  <span aria-hidden="true" data-bolsa-cantidad>{{ cart.item_count }}</span>
+  <span class="sr-only" data-bolsa-texto>{{ 'encabezado.cart' | t: count: cart.item_count }}</span>
 </a>

@@ -1,6 +1,6 @@
 {% doc %}
   Enlace para hablar por WhatsApp en forma de píldora con borde.
-  En móvil muestra solo el icono; el texto queda para lectores de pantalla.
+  Hasta 1280px muestra solo el icono; el texto queda para lectores de pantalla.
 
   @param {string} [url] - Destino del enlace; tiene prioridad sobre el número
   @param {string} [whatsapp_number] - Número WhatsApp con prefijo internacional, sin "+"
@@ -21,7 +21,7 @@
 -%}
 
 <a
-  class="inline-flex h-10 items-center gap-2 whitespace-nowrap rounded-full border border-brand-line px-[1.125rem] text-xs font-medium uppercase tracking-[0.12em] text-brand-ink no-underline transition-colors hover:border-brand-ink max-md:w-10 max-md:justify-center max-md:px-0"
+  class="inline-flex h-10 items-center gap-2 whitespace-nowrap rounded-full border border-brand-line px-[1.125rem] text-xs font-medium uppercase tracking-[0.12em] text-brand-ink no-underline transition-colors hover:border-brand-ink max-xl:w-10 max-xl:justify-center max-xl:px-0"
   href="{{ destino | default: '#' }}"
   {% if es_whatsapp %}
     target="_blank"
@@ -37,5 +37,5 @@
     />
   </svg>
 
-  <span class="sr-only md:not-sr-only">{{ 'encabezado.whatsapp_chat' | t }}</span>
+  <span class="sr-only xl:not-sr-only">{{ 'encabezado.whatsapp_chat' | t }}</span>
 </a>
