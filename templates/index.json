@@ -95,7 +95,7 @@
             "coleccion": "vestidos",
             "imagen": "shopify://shop_images/vestido-rub-con-fondo-transparente.webp",
             "nombre": "Vestidos",
-            "url": "shopify://collections/vestidos"
+            "url": ""
           }
         },
         "categoria_2": {
@@ -167,7 +167,7 @@
         "product_iEzUCw": {
           "type": "product",
           "settings": {
-            "product": "",
+            "product": "vestido-rubi-vino-s",
             "eyebrow": "",
             "badge": "",
             "stock_note": "",
@@ -180,7 +180,7 @@
         "product_VGiJi7": {
           "type": "product",
           "settings": {
-            "product": "",
+            "product": "set-nacar-milen-miram-designer",
             "eyebrow": "",
             "badge": "",
             "stock_note": "",
@@ -193,7 +193,7 @@
         "product_QbrrQ4": {
           "type": "product",
           "settings": {
-            "product": "",
+            "product": "set-dunaire",
             "eyebrow": "Destacado",
             "badge": "",
             "stock_note": "",
