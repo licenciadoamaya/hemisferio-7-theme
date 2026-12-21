@@ -1,0 +1,169 @@
+{% comment %}
+  Subcategorías de la colección: fila de círculos con mini foto y nombre.
+  Fuente, en este orden:
+  1. Metacampo de colección `custom.grupo_subcategorias`: referencia a un metaobjeto
+     `grupo_subcategorias` con el campo `colecciones` (lista de colecciones). El
+     listado se mantiene una sola vez y lo comparten varias colecciones (padre e hijas).
+  2. Metacampo de colección `custom.subcategorias` (lista de colecciones), para casos sueltos.
+  Si no hay ninguno, la sección no pinta nada.
+  Estilos: círculos simples o "historias" con anillo resaltado.
+{% endcomment %}
+
+{%- liquid
+  assign grupo = collection.metafields.custom.grupo_subcategorias.value
+  assign subcategorias = grupo.colecciones.value
+  if subcategorias == blank
+    assign subcategorias = collection.metafields.custom.subcategorias.value
+  endif
+-%}
+
+{%- if subcategorias.size > 0 -%}
+  <section
+    class="container pt-0 pb-10 md:pb-14"
+    aria-label="{{ section.settings.titulo | default: 'Subcategorías' | escape }}"
+    style="--sc-size: {{ section.settings.tamano }}px;"
+  >
+    {%- if section.settings.titulo != blank -%}
+      <h2 class="m-0 mb-5 text-center text-[11px] font-semibold uppercase tracking-[0.2em] text-brand-primary md:mb-6">
+        {{ section.settings.titulo | escape }}
+      </h2>
+    {%- endif -%}
+
+    <ul class="subcategories__lista m-0 flex list-none gap-4 overflow-x-auto p-0 md:gap-8">
+      {%- for sub in subcategorias -%}
+        {%- liquid
+          assign imagen = sub.featured_image
+          if imagen == blank
+            assign imagen = sub.products.first.featured_image
+          endif
+          assign es_actual = false
+          if sub.handle == collection.handle
+            assign es_actual = true
+          endif
+        -%}
+        <li class="subcategories__item shrink-0">
+          <a
+            href="{{ sub.url }}"
+            class="group flex flex-col items-center gap-3 text-center text-brand-ink no-underline"
+            {% if es_actual %}aria-current="page"{% endif %}
+          >
+            <span
+              class="subcategories__aro subcategories__aro--{{ section.settings.estilo }}{% if es_actual %} is-actual{% endif %}"
+            >
+              <span class="subcategories__foto block size-full overflow-hidden rounded-full bg-brand-surface">
+                {%- if imagen != blank -%}
+                  {{
+                    imagen
+                    | image_url: width: 300
+                    | image_tag:
+                      widths: '120, 180, 240, 300',
+                      sizes: '(min-width: 768px) 120px, 88px',
+                      loading: 'lazy',
+                      alt: sub.title,
+                      class: 'size-full object-cover transition-transform duration-500 group-hover:scale-105'
+                  }}
+                {%- else -%}
+                  {{ 'collection-1' | placeholder_svg_tag: 'size-full' }}
+                {%- endif -%}
+              </span>
+            </span>
+            <span class="max-w-[var(--sc-size)] text-[12px] leading-4 font-medium tracking-[0.04em] md:text-[13px] md:leading-5 {% if es_actual %}text-brand-primary{% endif %}">
+              {{- sub.title | escape -}}
+            </span>
+          </a>
+        </li>
+      {%- endfor -%}
+    </ul>
+  </section>
+{%- endif -%}
+
+{% stylesheet %}
+  .subcategories__lista {
+    justify-content: safe center;
+    scrollbar-width: none;
+    padding-block: 0.25rem;
+  }
+  .subcategories__lista::-webkit-scrollbar {
+    display: none;
+  }
+  .subcategories__aro {
+    display: block;
+    width: calc(var(--sc-size) * 0.75);
+    aspect-ratio: 1;
+    border-radius: 9999px;
+    transition: transform 0.2s ease;
+  }
+  @media (min-width: 768px) {
+    .subcategories__aro {
+      width: var(--sc-size);
+    }
+  }
+  .subcategories__aro--circulos {
+    padding: 0;
+    border: 1px solid var(--color-brand-line);
+  }
+  .subcategories__aro--circulos.is-actual {
+    border-color: var(--color-brand-primary);
+    box-shadow: 0 0 0 1px var(--color-brand-primary);
+  }
+  .subcategories__aro--historias {
+    padding: 3px;
+    background: conic-gradient(from 200deg, var(--color-brand-primary), var(--color-brand-accent), #e6cf9e, var(--color-brand-primary));
+  }
+  .subcategories__aro--historias .subcategories__foto {
+    border: 3px solid #fff;
+  }
+  .subcategories__aro--historias.is-actual {
+    box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--color-brand-primary);
+  }
+  a:hover > .subcategories__aro {
+    transform: translateY(-2px);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .subcategories__aro {
+      transition: none;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Subcategorías",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Usa el grupo del metacampo de colección \"Grupo de subcategorías\" (custom.grupo_subcategorias). Si no hay grupo, usa la lista \"Subcategorías\" (custom.subcategorias). Sin ninguno, la sección no se muestra."
+    },
+    {
+      "type": "text",
+      "id": "titulo",
+      "label": "Título (opcional)"
+    },
+    {
+      "type": "select",
+      "id": "estilo",
+      "label": "Estilo",
+      "options": [
+        { "value": "circulos", "label": "Círculos" },
+        { "value": "historias", "label": "Historias (anillo resaltado)" }
+      ],
+      "default": "circulos"
+    },
+    {
+      "type": "range",
+      "id": "tamano",
+      "label": "Tamaño del círculo",
+      "min": 72,
+      "max": 160,
+      "step": 8,
+      "unit": "px",
+      "default": 112
+    }
+  ],
+  "presets": [
+    {
+      "name": "Subcategorías"
+    }
+  ]
+}
+{% endschema %}

@@ -93,6 +93,14 @@
         "orden_texto": "Ordenar por:"
       }
     },
+    "subcategories": {
+      "type": "subcategories",
+      "settings": {
+        "titulo": "",
+        "estilo": "circulos",
+        "tamano": 112
+      }
+    },
     "grid_productos": {
       "type": "grid-productos",
       "blocks": {
@@ -169,6 +177,7 @@
   "order": [
     "main",
     "collection_titulos_D7iNpa",
+    "subcategories",
     "grid_productos"
   ]
 }
