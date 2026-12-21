@@ -63,6 +63,12 @@
     {% endif %}
   </header>
 
+  {% if section.settings.mostrar_subcategorias %}
+    <div class="mt-10! md:mt-12!">
+      {% render 'subcategorias', coleccion: collection, tamano: section.settings.subcategorias_tamano %}
+    </div>
+  {% endif %}
+
   {% if section.settings.mostrar_categorias and categorias.size > 0 %}
     <nav class="mt-10! md:mt-14!" aria-label="Categorías">
       <ul class="m-0 flex list-none flex-wrap items-center justify-center gap-3 p-0 md:gap-4">
@@ -381,6 +387,23 @@
       "id": "heading_italic",
       "label": "Texto en cursiva tras el título",
       "info": "Opcional. Se añade al título de la colección."
+    },
+    {
+      "type": "checkbox",
+      "id": "mostrar_subcategorias",
+      "label": "Mostrar subcategorías en círculos",
+      "info": "Se toman del metacampo de colección «Grupo de subcategorías».",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "subcategorias_tamano",
+      "label": "Ancho de cada subcategoría",
+      "min": 72,
+      "max": 160,
+      "step": 8,
+      "unit": "px",
+      "default": 104
     },
     {
       "type": "checkbox",
