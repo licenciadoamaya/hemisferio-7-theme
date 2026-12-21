@@ -567,12 +567,6 @@
   .w-40 {
     width: calc(var(--spacing) * 40);
   }
-  .w-\[10\.5rem\] {
-    width: 10.5rem;
-  }
-  .w-\[11rem\] {
-    width: 11rem;
-  }
   .w-\[18px\] {
     width: 18px;
   }
@@ -584,6 +578,12 @@
   }
   .w-\[calc\(50\%-0\.375rem\)\] {
     width: calc(50% - 0.375rem);
+  }
+  .w-\[clamp\(6rem\,32vw\,10\.5rem\)\] {
+    width: clamp(6rem, 32vw, 10.5rem);
+  }
+  .w-\[clamp\(6rem\,32vw\,11rem\)\] {
+    width: clamp(6rem, 32vw, 11rem);
   }
   .w-\[min\(22rem\,100\%\)\] {
     width: min(22rem, 100%);
