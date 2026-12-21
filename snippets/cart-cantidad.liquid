@@ -4,9 +4,10 @@
 
   @param {number} quantity - Cantidad actual
   @param {string} title - Título del producto (para accesibilidad)
+  @param {number} [max] - Cantidad máxima (stock disponible)
 
   @example
-  {% render 'cart-cantidad', quantity: item.quantity, title: item.product.title %}
+  {% render 'cart-cantidad', quantity: item.quantity, title: item.product.title, max: item.variant.inventory_quantity %}
 {% enddoc %}
 
 <div class="flex h-9 items-center rounded-full bg-white shadow-[0_2px_6px_-1px_rgba(34,30,20,0.06)]">
@@ -23,6 +24,7 @@
     name="updates[]"
     value="{{ quantity }}"
     min="0"
+    {% if max != blank %}max="{{ max }}"{% endif %}
     inputmode="numeric"
     class="h-9 w-8 border-0 bg-transparent p-0 text-center text-[13px] font-semibold text-brand-ink outline-hidden [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none"
     aria-label="{{ 'cart_page.quantity' | t: title: title }}"

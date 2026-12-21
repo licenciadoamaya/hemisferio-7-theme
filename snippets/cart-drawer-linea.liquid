@@ -50,7 +50,13 @@
     {%- endfor -%}
 
     <div class="mt-auto flex items-center justify-between gap-3 pt-2">
-      {% render 'cart-cantidad', quantity: item.quantity, title: item.product.title %}
+      {%- liquid
+        assign qty_max = blank
+        if item.variant.inventory_management == 'shopify' and item.variant.inventory_policy == 'deny'
+          assign qty_max = item.variant.inventory_quantity
+        endif
+      -%}
+      {% render 'cart-cantidad', quantity: item.quantity, title: item.product.title, max: qty_max %}
 
       <a
         href="{{ item.url_to_remove }}"

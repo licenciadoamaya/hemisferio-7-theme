@@ -26,6 +26,7 @@
   class="shop-look container py-12 md:pt-4 md:pb-10"
   aria-labelledby="shop-look-titulo-{{ section.id }}"
   data-currency="{{ cart.currency.iso_code }}"
+  data-money-format="{{ shop.money_format | strip_html | escape }}"
   data-discount="{{ descuento_centimos }}"
   data-cart-add-url="{{ routes.cart_add_url }}.js"
   data-cart-url="{{ routes.cart_url }}"
@@ -320,10 +321,23 @@
       const sticky = root.querySelector('[data-look-sticky]');
       const cta = root.querySelector('[data-look-cta]');
       const descuento = Number(root.dataset.discount) || 0;
-      const formato = new Intl.NumberFormat(document.documentElement.lang || 'es', {
-        style: 'currency',
-        currency: root.dataset.currency || 'EUR'
-      });
+      // Mismo formato que el filtro money de Liquid (Configuración > Moneda de la tienda).
+      const formatoTienda = root.dataset.moneyFormat || '';
+      const miles = (valor, decimales, sepMiles, sepDecimal) => {
+        const [entero, fraccion] = valor.toFixed(decimales).split('.');
+        return entero.replace(/\B(?=(\d{3})+(?!\d))/g, sepMiles) + (fraccion ? sepDecimal + fraccion : '');
+      };
+      const formato = {
+        format: (valor) =>
+          !formatoTienda
+            ? miles(valor, 2, ',', '.') + ' ' + (root.dataset.currency || 'USD')
+            : formatoTienda.replace(/\{\{\s*(\w+)\s*\}\}/, (_, clave) => {
+            if (clave === 'amount_no_decimals') return miles(valor, 0, ',', '.');
+            if (clave === 'amount_with_comma_separator') return miles(valor, 2, '.', ',');
+            if (clave === 'amount_no_decimals_with_comma_separator') return miles(valor, 0, '.', ',');
+            return miles(valor, 2, ',', '.');
+          })
+      };
 
       const seleccionadas = () => piezas.filter((pieza) => pieza.dataset.selected === 'true');
 

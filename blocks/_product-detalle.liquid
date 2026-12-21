@@ -62,9 +62,11 @@
     class ProductDetalle extends HTMLElement {
       connectedCallback() {
         this.variants = JSON.parse(this.dataset.variants || '[]');
+        this.setQuantity(this.querySelector('[data-qty-input]')?.value);
 
         this.addEventListener('change', (event) => {
           if (event.target.matches('[data-option-input]')) this.onOptionChange();
+          if (event.target.matches('[data-qty-input]')) this.setQuantity(event.target.value);
         });
 
         // Con carrito lateral añade por AJAX; sin él, el formulario envía de forma nativa.
@@ -84,7 +86,7 @@
         this.addEventListener('click', (event) => {
           const whatsapp = event.target.closest('[data-whatsapp-buy]');
           if (whatsapp) {
-            const quantity = Math.max(1, Math.floor(Number(this.querySelector('[data-qty-input]')?.value)) || 1);
+            const quantity = this.setQuantity(this.querySelector('[data-qty-input]')?.value);
             whatsapp.href = whatsapp.dataset.whatsappUrl.replace('__CANTIDAD__', String(quantity));
             return;
           }
@@ -92,8 +94,7 @@
           const step = event.target.closest('[data-qty-step]');
           if (step) {
             const input = this.querySelector('[data-qty-input]');
-            const next = Math.max(1, Number(input.value || 1) + Number(step.dataset.qtyStep));
-            input.value = String(next);
+            this.setQuantity(Number(input.value || 1) + Number(step.dataset.qtyStep));
             return;
           }
 
@@ -144,6 +145,18 @@
         }
       }
 
+      /* Ajusta la cantidad entre 1 y el stock disponible (atributo max) y la devuelve. */
+      setQuantity(value) {
+        const input = this.querySelector('[data-qty-input]');
+        if (!input) return 1;
+        const max = Number(input.max) || Infinity;
+        const quantity = Math.min(max, Math.max(1, Math.floor(Number(value)) || 1));
+        input.value = String(quantity);
+        this.querySelector('[data-qty-step="1"]')?.toggleAttribute('disabled', quantity >= max);
+        this.querySelector('[data-qty-step="-1"]')?.toggleAttribute('disabled', quantity <= 1);
+        return quantity;
+      }
+
       selectedVariant() {
         const selected = [];
         this.querySelectorAll('[data-option-input]:checked').forEach((input) => {
@@ -180,8 +193,7 @@
           const current = this.querySelector('[data-dynamic]');
           if (fresh && current) {
             current.innerHTML = fresh.innerHTML;
-            const input = this.querySelector('[data-qty-input]');
-            if (input) input.value = qty;
+            this.setQuantity(qty);
           }
         } catch (error) {
           /* Si falla, la variante ya está en la URL y en el campo id. */

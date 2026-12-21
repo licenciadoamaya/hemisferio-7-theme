@@ -78,7 +78,10 @@
         if (step) {
           const line = step.closest('[data-line]');
           const input = line.querySelector('[data-qty-input]');
-          const next = Math.max(1, Number(input.value || 1) + Number(step.dataset.qtyStep));
+          const max = Number(input.max) || Infinity;
+          const current = Number(input.value || 1);
+          const next = Math.min(max, Math.max(1, current + Number(step.dataset.qtyStep)));
+          if (next === current) return;
           input.value = String(next);
           this.changeLine(line.dataset.key, next);
           return;

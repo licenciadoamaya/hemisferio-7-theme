@@ -2369,6 +2369,9 @@
   .disabled\:text-brand-ink:disabled {
     color: var(--color-brand-ink);
   }
+  .disabled\:opacity-30:disabled {
+    opacity: 30%;
+  }
   .disabled\:opacity-50:disabled {
     opacity: 50%;
   }

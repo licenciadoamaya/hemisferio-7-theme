@@ -13,6 +13,14 @@
 {% enddoc %}
 
 {%- liquid
+  # Máximo: stock disponible menos lo que ya hay en la cesta, solo si Shopify controla
+  # el inventario y no permite vender sin stock.
+  assign qty_max = ''
+  if variant.inventory_management == 'shopify' and variant.inventory_policy == 'deny'
+    assign en_cesta = cart | item_count_for_variant: variant.id
+    assign qty_max = variant.inventory_quantity | minus: en_cesta | at_least: 1
+  endif
+
   assign compra_whatsapp = false
   if variant.available and whatsapp_number != blank
     assign compra_whatsapp = true
@@ -56,7 +64,7 @@
     <div class="flex h-12 shrink-0 items-center rounded-lg bg-white shadow-[0_2px_6px_-1px_rgba(34,30,20,0.05)]">
       <button
         type="button"
-        class="grid size-10 cursor-pointer place-items-center border-0 bg-transparent text-brand-ink outline-hidden"
+        class="grid size-10 cursor-pointer place-items-center border-0 bg-transparent text-brand-ink outline-hidden disabled:cursor-not-allowed disabled:opacity-30"
         data-qty-step="-1"
         aria-label="{{ 'product_page.decrease' | t }}"
       >
@@ -68,6 +76,7 @@
         name="quantity"
         value="1"
         min="1"
+        {% if qty_max != '' %}max="{{ qty_max }}"{% endif %}
         inputmode="numeric"
         class="h-10 w-10 border-0 bg-transparent p-0 text-center text-[13px] font-semibold text-brand-ink outline-hidden [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none"
         aria-label="{{ 'product_page.quantity' | t }}"
@@ -75,7 +84,7 @@
       >
       <button
         type="button"
-        class="grid size-10 cursor-pointer place-items-center border-0 bg-transparent text-brand-ink outline-hidden"
+        class="grid size-10 cursor-pointer place-items-center border-0 bg-transparent text-brand-ink outline-hidden disabled:cursor-not-allowed disabled:opacity-30"
         data-qty-step="1"
         aria-label="{{ 'product_page.increase' | t }}"
       >

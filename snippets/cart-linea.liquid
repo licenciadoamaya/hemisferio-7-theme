@@ -74,7 +74,13 @@
     </div>
 
     <div class="flex justify-center">
-      {% render 'cart-cantidad', quantity: item.quantity, title: item.product.title %}
+      {%- liquid
+        assign qty_max = blank
+        if item.variant.inventory_management == 'shopify' and item.variant.inventory_policy == 'deny'
+          assign qty_max = item.variant.inventory_quantity
+        endif
+      -%}
+      {% render 'cart-cantidad', quantity: item.quantity, title: item.product.title, max: qty_max %}
     </div>
 
     <div class="text-right text-[15px] leading-5 font-semibold text-brand-ink">
