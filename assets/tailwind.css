@@ -2567,9 +2567,6 @@
     .md\:inline {
       display: inline;
     }
-    .md\:aspect-\[3\/2\] {
-      aspect-ratio: 3/2;
-    }
     .md\:aspect-\[3\/4\] {
       aspect-ratio: 3/4;
     }
@@ -2631,9 +2628,6 @@
     }
     .md\:grid-cols-4 {
       grid-template-columns: repeat(4, minmax(0, 1fr));
-    }
-    .md\:grid-cols-\[minmax\(0\,1\.6fr\)_minmax\(0\,1fr\)\] {
-      grid-template-columns: minmax(0,1.6fr) minmax(0,1fr);
     }
     .md\:grid-cols-\[minmax\(0\,1\.15fr\)_minmax\(0\,1fr\)\] {
       grid-template-columns: minmax(0,1.15fr) minmax(0,1fr);
@@ -2825,6 +2819,9 @@
     .md\:text-\[112px\] {
       font-size: 112px;
     }
+    .md\:text-\[clamp\(28px\,3vw\,40px\)\] {
+      font-size: clamp(28px, 3vw, 40px);
+    }
     .md\:leading-5 {
       --tw-leading: calc(var(--spacing) * 5);
       line-height: calc(var(--spacing) * 5);
@@ -2840,6 +2837,10 @@
     .md\:leading-12 {
       --tw-leading: calc(var(--spacing) * 12);
       line-height: calc(var(--spacing) * 12);
+    }
+    .md\:leading-\[1\.2\] {
+      --tw-leading: 1.2;
+      line-height: 1.2;
     }
     .md\:leading-\[44px\] {
       --tw-leading: 44px;

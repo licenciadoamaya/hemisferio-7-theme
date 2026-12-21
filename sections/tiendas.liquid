@@ -6,20 +6,34 @@
 
 {% assign total = section.blocks.size %}
 
+{%- liquid
+  assign ratio_original = section.blocks.first.settings.image.aspect_ratio | default: 0.75
+  assign ratio_movil = section.settings.proporcion_movil
+  if ratio_movil == 'original'
+    assign ratio_movil = ratio_original
+  endif
+  assign tamanos_imagen = '(min-width: 768px) ' | append: section.settings.ancho_imagen | append: 'vw, 100vw'
+  assign ratio_desktop = section.settings.proporcion_desktop
+  if ratio_desktop == 'original'
+    assign ratio_desktop = ratio_original
+  endif
+-%}
+
 <section
   id="tiendas-{{ section.id }}"
   data-tiendas
   class="tiendas tree-host container py-12 md:pt-4 md:pb-10"
   aria-roledescription="carrusel"
   aria-label="{{ section.settings.aria_label | escape }}"
+  style="--tiendas-img: {{ section.settings.ancho_imagen }}%; --tiendas-ratio: {{ ratio_movil }}; --tiendas-ratio-md: {{ ratio_desktop }};"
 >
   {% render 'tree-accent', side: section.settings.tree_side %}
-  <div class="mx-auto grid max-w-[var(--page-width)] items-center gap-8 md:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] md:gap-12">
+  <div class="tiendas__grid mx-auto grid max-w-[var(--page-width)] items-center gap-8 md:gap-12">
     {% comment %} Galería {% endcomment %}
     <div class="relative min-w-0">
       <div
         data-tiendas-track
-        class="tiendas__track flex outline-none aspect-[4/3] snap-x snap-mandatory overflow-x-auto rounded-2xl bg-brand-surface md:aspect-[3/2]"
+        class="tiendas__track flex outline-none snap-x snap-mandatory overflow-x-auto rounded-2xl bg-brand-surface"
         tabindex="0"
       >
         {% for bloque in section.blocks %}
@@ -41,7 +55,7 @@
                 | image_url: width: 1600
                 | image_tag:
                   loading: carga,
-                  sizes: '(min-width: 768px) 60vw, 100vw',
+                  sizes: tamanos_imagen,
                   alt: bloque.settings.name,
                   class: 'absolute inset-0 h-full! w-full object-cover'
               }}
@@ -97,7 +111,7 @@
             <p class="m-0 text-[11px] font-medium tracking-[0.2em] text-brand-primary uppercase">{{ bloque.settings.eyebrow | escape }}</p>
           {% endif %}
 
-          <h2 class="m-0 mt-2 font-display text-[28px] leading-9 font-medium tracking-[-0.01em] text-brand-ink md:text-[40px] md:leading-12">
+          <h2 class="m-0 mt-2 font-display text-[28px] leading-9 font-medium tracking-[-0.01em] text-brand-ink md:text-[clamp(28px,3vw,40px)] md:leading-[1.2]">
             {{ bloque.settings.name | escape }}
           </h2>
 
@@ -140,6 +154,18 @@
 </section>
 
 {% stylesheet %}
+  .tiendas__track {
+    aspect-ratio: var(--tiendas-ratio, 4 / 3);
+  }
+  /* Escritorio: la imagen ocupa el ancho elegido en "Ancho de la imagen"; el texto, el resto. */
+  @media (min-width: 768px) {
+    .tiendas__grid {
+      grid-template-columns: minmax(0, var(--tiendas-img, 60%)) minmax(0, 1fr);
+    }
+    .tiendas__track {
+      aspect-ratio: var(--tiendas-ratio-md, 3 / 2);
+    }
+  }
   .tiendas__track {
     scrollbar-width: none;
     scroll-behavior: smooth;
@@ -261,6 +287,52 @@
         { "value": "right", "label": "Derecha" }
       ],
       "default": "right"
+    },
+    {
+      "type": "range",
+      "id": "ancho_imagen",
+      "label": "Ancho de la imagen en escritorio",
+      "info": "El texto ocupa el resto. En móvil la imagen va arriba a todo el ancho.",
+      "min": 30,
+      "max": 75,
+      "step": 5,
+      "unit": "%",
+      "default": 60
+    },
+    {
+      "type": "select",
+      "id": "proporcion_desktop",
+      "label": "Proporción de la imagen en escritorio",
+      "info": "Original usa la proporción de la primera foto, sin recortarla.",
+      "options": [
+        { "value": "original", "label": "Original de la foto" },
+        { "value": "9/16", "label": "Vertical 9:16" },
+        { "value": "2/3", "label": "Vertical 2:3" },
+        { "value": "3/4", "label": "Vertical 3:4" },
+        { "value": "4/5", "label": "Vertical 4:5" },
+        { "value": "1/1", "label": "Cuadrada 1:1" },
+        { "value": "4/3", "label": "Horizontal 4:3" },
+        { "value": "3/2", "label": "Horizontal 3:2" },
+        { "value": "16/9", "label": "Horizontal 16:9" }
+      ],
+      "default": "3/2"
+    },
+    {
+      "type": "select",
+      "id": "proporcion_movil",
+      "label": "Proporción de la imagen en móvil",
+      "options": [
+        { "value": "original", "label": "Original de la foto" },
+        { "value": "9/16", "label": "Vertical 9:16" },
+        { "value": "2/3", "label": "Vertical 2:3" },
+        { "value": "3/4", "label": "Vertical 3:4" },
+        { "value": "4/5", "label": "Vertical 4:5" },
+        { "value": "1/1", "label": "Cuadrada 1:1" },
+        { "value": "4/3", "label": "Horizontal 4:3" },
+        { "value": "3/2", "label": "Horizontal 3:2" },
+        { "value": "16/9", "label": "Horizontal 16:9" }
+      ],
+      "default": "4/3"
     },
     {
       "type": "text",
