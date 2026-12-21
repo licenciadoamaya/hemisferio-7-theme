@@ -99,9 +99,48 @@
         "redondeado": false,
         "mostrar_pies": false
       }
+    },
+    "contacto": {
+      "type": "contacto-bloques",
+      "blocks": {
+        "whatsapp": {
+          "type": "contacto",
+          "settings": {
+            "tipo": "whatsapp",
+            "texto": "Escríbenos por WhatsApp",
+            "valor": "+507 6948-5027",
+            "mensaje": "Hola, me gustaría ponerme en contacto con la tienda."
+          }
+        },
+        "telefono": {
+          "type": "contacto",
+          "settings": {
+            "tipo": "telefono",
+            "texto": "Llámanos",
+            "valor": "+507 6948-5027"
+          }
+        },
+        "correo": {
+          "type": "contacto",
+          "settings": {
+            "tipo": "correo",
+            "texto": "Escríbenos un correo",
+            "valor": "info@hemisferio7.com.pa"
+          }
+        }
+      },
+      "block_order": [
+        "whatsapp",
+        "telefono",
+        "correo"
+      ],
+      "settings": {
+        "titulo": "Contáctanos"
+      }
     }
   },
   "order": [
-    "main"
+    "main",
+    "contacto"
   ]
 }

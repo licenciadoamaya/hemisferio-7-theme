@@ -1,0 +1,166 @@
+{% comment %}
+  Bloques de contacto cuadrados: WhatsApp, teléfono y correo.
+  Cada bloque muestra icono + texto de contacto + dato visible, y es un enlace
+  directo (wa.me, tel: o mailto:). En móvil se apilan; desde tablet van en fila.
+{% endcomment %}
+
+<section class="container pt-0 pb-6 md:pb-8" aria-label="Contacto">
+  {% if section.settings.titulo != blank %}
+    <h2 class="m-0 mb-5 text-center text-xl font-medium text-brand-ink md:mb-6 md:text-2xl">
+      {{ section.settings.titulo | escape }}
+    </h2>
+  {% endif %}
+
+  <ul
+    class="mx-auto grid max-w-[var(--page-width)] list-none grid-cols-1 justify-items-center gap-4 p-0 sm:grid-cols-2 md:gap-6 lg:grid-cols-3"
+  >
+    {% for bloque in section.blocks %}
+      {%- liquid
+        assign valor = bloque.settings.valor | strip
+        case bloque.settings.tipo
+          when 'whatsapp'
+            assign digitos = valor | remove: '+' | remove: ' ' | remove: '-' | remove: '(' | remove: ')'
+            assign enlace = 'https://wa.me/' | append: digitos
+            if bloque.settings.mensaje != blank
+              assign enlace = enlace | append: '?text=' | append: bloque.settings.mensaje | url_encode
+            endif
+            assign nueva_pestana = true
+          when 'telefono'
+            assign digitos = valor | remove: ' ' | remove: '-' | remove: '(' | remove: ')'
+            assign enlace = 'tel:' | append: digitos
+            assign nueva_pestana = false
+          else
+            assign enlace = 'mailto:' | append: valor
+            assign nueva_pestana = false
+        endcase
+      -%}
+      <li class="w-full max-w-72" {{ bloque.shopify_attributes }}>
+        <a
+          href="{{ enlace }}"
+          {% if nueva_pestana %}target="_blank" rel="noopener"{% endif %}
+          class="group flex aspect-square w-full flex-col items-center justify-center gap-3 rounded-2xl bg-white p-5 text-center no-underline transition-shadow hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary"
+        >
+          <span class="flex size-12 shrink-0 items-center justify-center text-brand-primary md:size-14" aria-hidden="true">
+            <svg
+              class="size-full"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              {% case bloque.settings.tipo %}
+                {% when 'whatsapp' %}
+                  <path d="M3 21l1.65-4.9A8.5 8.5 0 1 1 8 19.4L3 21z" />
+                  <path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1.2-1.4-1.9-1-.9.7a3.6 3.6 0 0 1-1.7-1.7l.7-.9-1-1.9L9 9.5z" />
+                {% when 'telefono' %}
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z" />
+                {% else %}
+                  <rect x="2" y="4" width="20" height="16" rx="2" />
+                  <path d="M22 7l-10 6L2 7" />
+              {% endcase %}
+            </svg>
+          </span>
+
+          <div class="min-w-0 max-w-full">
+            {% if bloque.settings.texto != blank %}
+              <p class="m-0 text-[11px] leading-4 font-medium tracking-[0.08em] text-brand-ink uppercase md:text-[13px] md:leading-5">
+                {{ bloque.settings.texto | escape }}
+              </p>
+            {% endif %}
+            <p class="m-0 mt-1 text-sm leading-5 break-words text-brand-ink/70 group-hover:text-brand-primary md:text-base">
+              {{ valor | escape }}
+            </p>
+          </div>
+        </a>
+      </li>
+    {% endfor %}
+  </ul>
+</section>
+
+{% schema %}
+{
+  "name": "Bloques de contacto",
+  "settings": [
+    {
+      "type": "text",
+      "id": "titulo",
+      "label": "Título",
+      "default": "Contáctanos"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "contacto",
+      "name": "Contacto",
+      "settings": [
+        {
+          "type": "select",
+          "id": "tipo",
+          "label": "Tipo",
+          "options": [
+            { "value": "whatsapp", "label": "WhatsApp" },
+            { "value": "telefono", "label": "Teléfono" },
+            { "value": "correo", "label": "Correo" }
+          ],
+          "default": "whatsapp"
+        },
+        {
+          "type": "text",
+          "id": "texto",
+          "label": "Texto de contacto",
+          "default": "Escríbenos por WhatsApp"
+        },
+        {
+          "type": "text",
+          "id": "valor",
+          "label": "Número o correo visible",
+          "info": "WhatsApp y teléfono: con prefijo internacional, ej. +507 6000-0000.",
+          "default": "+507 6948-5027"
+        },
+        {
+          "type": "textarea",
+          "id": "mensaje",
+          "label": "Mensaje de WhatsApp",
+          "info": "Solo WhatsApp: texto con el que se abre el chat.",
+          "default": "Hola, me gustaría ponerme en contacto con la tienda."
+        }
+      ]
+    }
+  ],
+  "max_blocks": 6,
+  "presets": [
+    {
+      "name": "Bloques de contacto",
+      "blocks": [
+        {
+          "type": "contacto",
+          "settings": {
+            "tipo": "whatsapp",
+            "texto": "Escríbenos por WhatsApp",
+            "valor": "+507 6948-5027",
+            "mensaje": "Hola, me gustaría ponerme en contacto con la tienda."
+          }
+        },
+        {
+          "type": "contacto",
+          "settings": {
+            "tipo": "telefono",
+            "texto": "Llámanos",
+            "valor": "+507 6948-5027"
+          }
+        },
+        {
+          "type": "contacto",
+          "settings": {
+            "tipo": "correo",
+            "texto": "Escríbenos un correo",
+            "valor": "info@hemisferio7.com.pa"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
