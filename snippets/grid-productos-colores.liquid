@@ -7,6 +7,9 @@
   @param {string} [color_map] - Mapping "Nombre:#hex", un color por línea
   @param {string} uid - Identificador único de la tarjeta
 
+  Si el producto no tiene color deja un hueco invisible del mismo alto para que
+  las tarjetas de la fila queden alineadas.
+
   @example
   {% render 'grid-productos-colores', product: product, label: 'Color:', uid: 'abc-123' %}
 {% enddoc %}
@@ -160,6 +163,17 @@
       {%- endfor -%}
     </div>
   </fieldset>
+{%- else -%}
+  {%- comment -%}
+    Sin opción de color: hueco invisible del mismo alto para que tallas y botón
+    queden alineados con las tarjetas que sí tienen color.
+  {%- endcomment -%}
+  <div class="invisible flex flex-col gap-2" aria-hidden="true" data-grid-colores-hueco>
+    {%- if label != blank -%}
+      <span class="text-[10px] font-medium tracking-[0.12em] uppercase">{{ label | escape }}</span>
+    {%- endif -%}
+    <div class="flex"><span class="block size-6"></span></div>
+  </div>
 {%- endunless -%}
 
 {% stylesheet %}
