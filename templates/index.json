@@ -120,6 +120,7 @@
         "link_label": "",
         "link_url": "",
         "columnas_desktop": "6",
+        "tamano_minimo": 140,
         "color_fondo": "#ededed"
       }
     },
@@ -390,6 +391,9 @@
       "name": "Tiendas",
       "settings": {
         "tree_side": "right",
+        "ancho_imagen": 40,
+        "proporcion_desktop": "2/3",
+        "proporcion_movil": "4/3",
         "aria_label": "Nuestras tiendas"
       }
     }
