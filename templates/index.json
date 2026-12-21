@@ -28,10 +28,28 @@
             "cta_link": "shopify://collections",
             "cta_style": "primary"
           }
+        },
+        "text_image_Lh6G8Q": {
+          "type": "text_image",
+          "settings": {
+            "content_layout": "overlay",
+            "split_media_side": "left",
+            "overlay_position": "bottom",
+            "image": "shopify://shop_images/collage-de-productos-de-hemisferio7-con-espacio-para-textos.png",
+            "eyebrow": "HEMISFERIO7",
+            "heading": "Piezas que definen tu estilo",
+            "heading_tag": "h2",
+            "text": "<p>Combina prendas, joyería y accesorios para crear un look muy tuyo.</p>",
+            "text_alignment": "left",
+            "cta_label": "Explorar la colección",
+            "cta_link": "",
+            "cta_style": "primary"
+          }
         }
       },
       "block_order": [
-        "text_image_ULtp3Q"
+        "text_image_ULtp3Q",
+        "text_image_Lh6G8Q"
       ],
       "name": "Main slide",
       "settings": {
