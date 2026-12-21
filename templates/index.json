@@ -92,7 +92,7 @@
         "categoria_1": {
           "type": "categoria",
           "settings": {
-            "coleccion": "",
+            "coleccion": "vestidos",
             "imagen": "shopify://shop_images/vestido-rub-con-fondo-transparente.webp",
             "nombre": "Vestidos",
             "url": ""
@@ -101,7 +101,7 @@
         "categoria_2": {
           "type": "categoria",
           "settings": {
-            "coleccion": "",
+            "coleccion": "blusas-y-camisas",
             "imagen": "shopify://shop_images/blusa-lucia-negra-de-frente-con-fondo-transparente.png",
             "nombre": "Blusas",
             "url": ""
@@ -110,7 +110,7 @@
         "categoria_3": {
           "type": "categoria",
           "settings": {
-            "coleccion": "",
+            "coleccion": "pantalones",
             "imagen": "shopify://shop_images/pantal-n-creta-negro-de-frente-con-fondo-transparente.png",
             "nombre": "Pantalones",
             "url": ""
@@ -119,7 +119,7 @@
         "categoria_4": {
           "type": "categoria",
           "settings": {
-            "coleccion": "",
+            "coleccion": "aretes",
             "imagen": "shopify://shop_images/aretes-cipres-con-fondo-transparente.png",
             "nombre": "Aretes",
             "url": ""
@@ -128,7 +128,7 @@
         "categoria_5": {
           "type": "categoria",
           "settings": {
-            "coleccion": "",
+            "coleccion": "cinturones-y-correas",
             "imagen": "shopify://shop_images/cintur-n-duna-de-frente-con-fondo-transparente.png",
             "nombre": "Cinturones y correas",
             "url": ""
@@ -137,7 +137,7 @@
         "categoria_6": {
           "type": "categoria",
           "settings": {
-            "coleccion": "",
+            "coleccion": "accesorios",
             "imagen": "shopify://shop_images/collar-brisa-con-fondo-transparente.png",
             "nombre": "Accesorios",
             "url": ""
