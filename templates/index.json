@@ -12,6 +12,24 @@
     "main_slide_PrjPTJ": {
       "type": "main-slide",
       "blocks": {
+        "text_image_pc8cXR": {
+          "type": "text_image",
+          "settings": {
+            "content_layout": "overlay",
+            "split_media_side": "left",
+            "overlay_position": "bottom",
+            "image": "shopify://shop_images/foto-de-la-boutique-adaptada-para-el-banner-de-hemisferio7.png",
+            "image_mobile": "shopify://shop_images/foto-completa-de-la-tienda-en-formato-cuadrado.png",
+            "eyebrow": "Lanzamiento",
+            "heading": "Un espacio para encontrar tu estilo",
+            "heading_tag": "h2",
+            "text": "<p>Descubre prendas, joyería y accesorios que inspiran nuevas formas de combinar y expresarte.</p>",
+            "text_alignment": "left",
+            "cta_label": "Descubre",
+            "cta_link": "shopify://collections/all",
+            "cta_style": "primary"
+          }
+        },
         "text_image_ULtp3Q": {
           "type": "text_image",
           "settings": {
@@ -48,6 +66,7 @@
         }
       },
       "block_order": [
+        "text_image_pc8cXR",
         "text_image_ULtp3Q",
         "text_image_Lh6G8Q"
       ],
@@ -60,7 +79,7 @@
         "loop": true,
         "show_arrows": true,
         "show_dots": true,
-        "overlay_opacity": 40,
+        "overlay_opacity": 80,
         "lazy_media": true,
         "pause_offscreen": true,
         "max_autoplay_videos": 1,
@@ -73,7 +92,7 @@
         "categoria_1": {
           "type": "categoria",
           "settings": {
-            "coleccion": "",
+            "coleccion": "vestidos",
             "imagen": "shopify://shop_images/vestido-rub-con-fondo-transparente.webp",
             "nombre": "Vestidos",
             "url": ""
@@ -82,7 +101,7 @@
         "categoria_2": {
           "type": "categoria",
           "settings": {
-            "coleccion": "",
+            "coleccion": "blusas-y-camisas",
             "imagen": "shopify://shop_images/blusa-lucia-negra-de-frente-con-fondo-transparente.png",
             "nombre": "Blusas",
             "url": ""
@@ -91,7 +110,7 @@
         "categoria_3": {
           "type": "categoria",
           "settings": {
-            "coleccion": "",
+            "coleccion": "pantalones",
             "imagen": "shopify://shop_images/pantal-n-creta-negro-de-frente-con-fondo-transparente.png",
             "nombre": "Pantalones",
             "url": ""
@@ -100,7 +119,7 @@
         "categoria_4": {
           "type": "categoria",
           "settings": {
-            "coleccion": "",
+            "coleccion": "aretes",
             "imagen": "shopify://shop_images/aretes-cipres-con-fondo-transparente.png",
             "nombre": "Aretes",
             "url": ""
@@ -109,7 +128,7 @@
         "categoria_5": {
           "type": "categoria",
           "settings": {
-            "coleccion": "",
+            "coleccion": "cinturones-y-correas",
             "imagen": "shopify://shop_images/cintur-n-duna-de-frente-con-fondo-transparente.png",
             "nombre": "Cinturones y correas",
             "url": ""
@@ -118,7 +137,7 @@
         "categoria_6": {
           "type": "categoria",
           "settings": {
-            "coleccion": "",
+            "coleccion": "accesorios",
             "imagen": "shopify://shop_images/collar-brisa-con-fondo-transparente.png",
             "nombre": "Accesorios",
             "url": ""
@@ -148,7 +167,7 @@
         "product_iEzUCw": {
           "type": "product",
           "settings": {
-            "product": "",
+            "product": "vestido-rubi-vino-s",
             "eyebrow": "",
             "badge": "",
             "stock_note": "",
@@ -161,7 +180,7 @@
         "product_VGiJi7": {
           "type": "product",
           "settings": {
-            "product": "",
+            "product": "set-nacar-milen-miram-designer",
             "eyebrow": "",
             "badge": "",
             "stock_note": "",
@@ -174,7 +193,7 @@
         "product_QbrrQ4": {
           "type": "product",
           "settings": {
-            "product": "",
+            "product": "set-dunaire",
             "eyebrow": "Destacado",
             "badge": "",
             "stock_note": "",
