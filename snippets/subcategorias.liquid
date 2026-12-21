@@ -1,0 +1,237 @@
+{% doc %}
+  Subcategorías de una colección en círculos con anillo tipo historias.
+  Fuente, en este orden:
+  1. Metacampo `custom.grupo_subcategorias`: metaobjeto `grupo_subcategorias` con el
+     campo `colecciones`. El listado se mantiene una vez y lo comparten padre e hijas.
+  2. Metacampo `custom.subcategorias` (lista de colecciones), para casos sueltos.
+  Sin ninguno, o si ninguna tiene productos, no pinta nada. Las colecciones sin
+  productos se ocultan solas. Anillo dorado brillante = pendiente; al hacer clic se
+  guarda en sessionStorage y pasa a gris (visto). La colección actual va en el color
+  primario. Las fotos se recortan al centro en formato cuadrado.
+
+  @param {collection} coleccion - Colección de la que se leen las subcategorías
+  @param {number} [tamano] - Ancho de cada círculo en escritorio, en px (por defecto 104)
+  @param {string} [titulo] - Título opcional sobre la fila
+
+  @example
+  {% render 'subcategorias', coleccion: collection, tamano: 104 %}
+{% enddoc %}
+
+{%- liquid
+  assign tamano = tamano | default: 104
+  assign grupo = coleccion.metafields.custom.grupo_subcategorias.value
+  assign subcategorias = grupo.colecciones.value
+  if subcategorias == blank
+    assign subcategorias = coleccion.metafields.custom.subcategorias.value
+  endif
+
+  comment
+    Las subcategorías sin productos publicados no se muestran.
+  endcomment
+  assign visibles = 0
+  for sub in subcategorias
+    if sub.all_products_count > 0
+      assign visibles = visibles | plus: 1
+    endif
+  endfor
+-%}
+
+{%- if visibles > 0 -%}
+  <nav
+    class="subcategories"
+    aria-label="{{ titulo | default: 'Subcategorías' | escape }}"
+    style="--sc-size: {{ tamano }}px;"
+    data-subcategories
+  >
+    {%- if titulo != blank -%}
+      <h2 class="m-0 mb-5 text-center text-[11px] font-semibold uppercase tracking-[0.2em] text-brand-primary md:mb-6">
+        {{ titulo | escape }}
+      </h2>
+    {%- endif -%}
+
+    <ul class="subcategories__lista m-0 flex list-none gap-3 overflow-x-auto p-0 md:gap-6">
+      {%- for sub in subcategorias -%}
+        {%- if sub.all_products_count == 0 -%}{%- continue -%}{%- endif -%}
+        {%- liquid
+          assign imagen = sub.featured_image
+          if imagen == blank
+            assign imagen = sub.products.first.featured_image
+          endif
+          assign es_actual = false
+          if sub.handle == coleccion.handle
+            assign es_actual = true
+          endif
+        -%}
+        <li class="subcategories__item shrink-0">
+          <a
+            href="{{ sub.url }}"
+            class="subcategories__enlace group flex flex-col items-center gap-2.5 text-center text-brand-ink no-underline"
+            data-subcategoria="{{ sub.handle }}"
+            {% if es_actual %}aria-current="page"{% endif %}
+          >
+            <span class="subcategories__aro{% if es_actual %} is-actual{% endif %}">
+              <span class="subcategories__foto">
+                {%- if imagen != blank -%}
+                  {{
+                    imagen
+                    | image_url: width: 320, height: 320, crop: 'center'
+                    | image_tag:
+                      widths: '120, 180, 240, 320',
+                      sizes: '(min-width: 768px) 120px, 90px',
+                      loading: 'lazy',
+                      alt: sub.title
+                  }}
+                {%- else -%}
+                  {{ 'collection-1' | placeholder_svg_tag }}
+                {%- endif -%}
+              </span>
+            </span>
+            <span class="subcategories__nombre text-[12px] leading-4 font-medium tracking-[0.02em] md:text-[13px] md:leading-5{% if es_actual %} text-brand-primary{% endif %}">
+              {{- sub.title | escape -}}
+            </span>
+          </a>
+        </li>
+      {%- endfor -%}
+    </ul>
+  </nav>
+{%- endif -%}
+
+{% stylesheet %}
+  @property --sc-angulo {
+    syntax: '<angle>';
+    inherits: false;
+    initial-value: 0deg;
+  }
+  .subcategories__lista {
+    justify-content: safe center;
+    scrollbar-width: none;
+    padding-block: 0.25rem;
+  }
+  .subcategories__lista::-webkit-scrollbar {
+    display: none;
+  }
+  .subcategories__enlace {
+    width: calc(var(--sc-size) * 0.78);
+  }
+  @media (min-width: 768px) {
+    .subcategories__enlace {
+      width: var(--sc-size);
+    }
+  }
+  /* Círculo con anillo dorado que gira: "pendiente de ver" */
+  .subcategories__aro {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1;
+    padding: 2.5px;
+    border-radius: 50%;
+    background: conic-gradient(
+      from var(--sc-angulo),
+      var(--color-brand-primary),
+      var(--color-brand-accent),
+      #f3dfa8,
+      #fff6dc,
+      #f3dfa8,
+      var(--color-brand-accent),
+      var(--color-brand-primary)
+    );
+    box-shadow: 0 0 10px color-mix(in srgb, var(--color-brand-accent) 35%, transparent);
+    animation: subcategories-brillo 3.5s linear infinite;
+    transition: transform 0.2s ease, box-shadow 0.3s ease;
+  }
+  .subcategories__foto {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    border: 2.5px solid #fff;
+    border-radius: 50%;
+    background: var(--color-brand-surface);
+  }
+  .subcategories__foto img,
+  .subcategories__foto svg {
+    display: block;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover;
+    object-position: center;
+    transition: transform 0.5s ease;
+  }
+  .subcategories__enlace:hover .subcategories__aro {
+    transform: translateY(-2px);
+    box-shadow: 0 0 16px color-mix(in srgb, var(--color-brand-accent) 55%, transparent);
+  }
+  .subcategories__enlace:hover .subcategories__foto img {
+    transform: scale(1.05);
+  }
+  /* Visto: anillo gris, sin brillo */
+  .subcategories__enlace.is-visto .subcategories__aro {
+    background: var(--color-brand-line);
+    box-shadow: none;
+    animation: none;
+  }
+  /* Colección actual: anillo fino en el color primario */
+  .subcategories__enlace .subcategories__aro.is-actual {
+    background: var(--color-brand-primary);
+    box-shadow: none;
+    animation: none;
+  }
+  .subcategories__nombre {
+    display: block;
+    max-width: 100%;
+  }
+  @keyframes subcategories-brillo {
+    to { --sc-angulo: 360deg; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .subcategories__aro,
+    .subcategories__foto img {
+      animation: none;
+      transition: none;
+    }
+  }
+{% endstylesheet %}
+
+{% javascript %}
+  (function () {
+    var CLAVE = 'subcategorias-vistas';
+
+    function leer() {
+      try {
+        return JSON.parse(sessionStorage.getItem(CLAVE)) || [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function guardar(handle) {
+      var vistas = leer();
+      if (vistas.indexOf(handle) === -1) vistas.push(handle);
+      try {
+        sessionStorage.setItem(CLAVE, JSON.stringify(vistas));
+      } catch (e) {}
+    }
+
+    function marcar(raiz) {
+      var vistas = leer();
+      raiz.querySelectorAll('[data-subcategoria]').forEach(function (enlace) {
+        if (vistas.indexOf(enlace.dataset.subcategoria) !== -1) enlace.classList.add('is-visto');
+      });
+    }
+
+    function iniciar() {
+      document.querySelectorAll('[data-subcategories]').forEach(marcar);
+    }
+
+    document.addEventListener('click', function (evento) {
+      var enlace = evento.target.closest('[data-subcategoria]');
+      if (!enlace) return;
+      guardar(enlace.dataset.subcategoria);
+      enlace.classList.add('is-visto');
+    });
+
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', iniciar);
+    else iniciar();
+    document.addEventListener('shopify:section:load', iniciar);
+  })();
+{% endjavascript %}

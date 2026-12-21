@@ -642,9 +642,6 @@
   .max-w-\[var\(--page-width\)\] {
     max-width: var(--page-width);
   }
-  .max-w-\[var\(--sc-size\)\] {
-    max-width: var(--sc-size);
-  }
   .max-w-full {
     max-width: 100%;
   }
@@ -822,6 +819,9 @@
   }
   .gap-2 {
     gap: calc(var(--spacing) * 2);
+  }
+  .gap-2\.5 {
+    gap: calc(var(--spacing) * 2.5);
   }
   .gap-3 {
     gap: calc(var(--spacing) * 3);
