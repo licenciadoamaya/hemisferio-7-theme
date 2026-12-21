@@ -15,7 +15,7 @@
       "type": "footer",
       "settings": {
         "menu": "footer",
-        "legal_menu": "",
+        "legal_menu": "menu-legal",
         "tagline": "Describe tu marca en una frase.",
         "newsletter_heading": "Club de novedades",
         "newsletter_text": "Suscríbete y recibe todas nuestras novedades."
