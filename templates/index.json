@@ -25,7 +25,7 @@
             "heading_tag": "p",
             "text": "<p>Explora nuestra exclusiva colección de diseñadores de alta costura que inspiran nuevas formas de vestir y expresarte.</p>",
             "text_alignment": "left",
-            "cta_label": "Explora",
+            "cta_label": "La selección",
             "cta_link": "shopify://collections/all",
             "cta_style": "primary"
           }
@@ -36,7 +36,7 @@
             "content_layout": "overlay",
             "split_media_side": "right",
             "overlay_position": "left",
-            "image": "shopify://shop_images/propuesta-de-banner-para-hemisferio7-inspirada-en-los-aretes-cipres.png",
+            "image": "shopify://shop_images/Gemini_Generated_Image_f1f6ac16f1570dff.jpg",
             "eyebrow": "HEMISFERIO7",
             "heading": "El detalle que armoniza tu estilo",
             "heading_tag": "p",
@@ -59,7 +59,7 @@
             "heading_tag": "p",
             "text": "<p><br/>La distinción está en los detalles. Descubre nuestra cuidada selección de carteras, bolsos y artículos de cuero que complementan tu estilo con elegancia y personalidad.<br/><br/></p>",
             "text_alignment": "left",
-            "cta_label": "Selecciona",
+            "cta_label": "Hazlo tuyo",
             "cta_link": "",
             "cta_style": "primary"
           }
