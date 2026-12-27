@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "main": {
@@ -21,7 +30,8 @@
           "settings": {
             "tipo": "telefono",
             "texto": "Llámanos",
-            "valor": "+507 6948-5027"
+            "valor": "+507 6948-5027",
+            "mensaje": "Hola, me gustaría ponerme en contacto con la tienda."
           }
         },
         "correo": {
@@ -29,7 +39,8 @@
           "settings": {
             "tipo": "correo",
             "texto": "Escríbenos un correo",
-            "valor": "info@hemisferio7.com.pa"
+            "valor": "h7@hemisferio7.com.pa",
+            "mensaje": "Hola, me gustaría ponerme en contacto con la tienda."
           }
         }
       },
