@@ -23,9 +23,9 @@
             "eyebrow": "Lanzamiento",
             "heading": "Un espacio para descubrir tu estilo",
             "heading_tag": "h2",
-            "text": "<p>Descubre prendas, joyería y accesorios que inspiran nuevas formas de combinar y expresarte.</p>",
+            "text": "<p>Explora nuestra exclusiva colección de diseñadores de alta costura que inspiran nuevas formas de vestir y expresarte.</p>",
             "text_alignment": "left",
-            "cta_label": "Descubre",
+            "cta_label": "Explora",
             "cta_link": "shopify://collections/all",
             "cta_style": "primary"
           }
@@ -40,9 +40,9 @@
             "eyebrow": "HEMISFERIO7",
             "heading": "El detalle que armoniza tu estilo",
             "heading_tag": "h2",
-            "text": "<p>Ropa, joyería y accesorios para crear un look muy tuyo<br/><br/></p>",
+            "text": "<p><strong>Descubre nuestra selección de bisutería y accesorios, diseñados para realzar la elegancia de tus vestidos.</strong><br/><br/></p>",
             "text_alignment": "left",
-            "cta_label": " Explorar la colección",
+            "cta_label": "Descubre",
             "cta_link": "shopify://collections",
             "cta_style": "primary"
           }
@@ -57,9 +57,9 @@
             "eyebrow": "HEMISFERIO7",
             "heading": "Accesorios que realzan tu estilo",
             "heading_tag": "h2",
-            "text": "<p>Combina prendas, joyería y accesorios para crear un look muy tuyo.</p>",
+            "text": "<p><br/>La distinción está en los detalles. Descubre nuestra cuidada selección de carteras, bolsos y artículos de cuero que complementan tu estilo con elegancia y personalidad.<br/><br/></p>",
             "text_alignment": "left",
-            "cta_label": "Explorar la colección",
+            "cta_label": "Selecciona",
             "cta_link": "",
             "cta_style": "primary"
           }
