@@ -26,7 +26,7 @@
   "platform_customizations": {
     "custom_css": [
       ".main-slide__slide .font-display {text-transform: none;}",
-      ".main-slide__slide p.uppercase {font-size: 18px; line-height: 1.4;}"
+      ".main-slide__slide p.uppercase {font-size: 18px; line-height: 1.4; color: #6b471f;}"
     ]
   }
 }
